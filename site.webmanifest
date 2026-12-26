@@ -1,7 +1,7 @@
 {
  "name": "IN-K",
  "short_name": "IN-K",
- "description": "A free guide and community for travelers, foreign residents and Korean friends.",
+ "description": "Trains, trash days, restaurant cards and everyday Korean. Free, in 14 languages.",
  "start_url": "app/",
  "scope": "./",
  "display": "standalone",
@@ -17,6 +17,12 @@
    "src": "icon-512.png",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }

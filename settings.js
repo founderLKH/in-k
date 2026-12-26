@@ -4,7 +4,7 @@
 window.INK_SET = {
 
   // 1. 맨 위에 보이는 공지 한 줄. en은 영어(다른 언어에도 보임), ko는 한국어, link는 누르면 갈 주소
-  notice: { en: "", ko: "", link: "" },
+  notice: { en: "New: the free 2027 Korea cheat sheet. 12 pages, works offline.", ko: "새로 나왔어요! 2027 한국 여행 치트 시트. 12쪽 무료 PDF, 영어예요.", link: "https://founderlkh.github.io/in-k/cheatsheet/" },
 
   // 2. 페이스북 그룹 주소. 넣으면 앱의 글쓰기 양식, 환영 글, 그룹 열기 버튼이 켜집니다.
   group: "",

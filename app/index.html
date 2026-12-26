@@ -920,7 +920,7 @@ function drawFest() {
   $('fmore').textContent = t('more'); $('fmore').onclick = () => { cat = f.cat; drawWords(); go('words'); };
 }
 function drawNotice() {
-  const n = $('notice'), x = SET.notice || {}, words = (S.lang === 'ko' && x.ko) || x.en || x.ko || '', go = /^https:\/\//.test(x.link) ? el('a', '', words) : null; n.hidden = !words; if (go) { go.href = x.link; go.target = '_blank'; go.rel = 'noopener'; } n.replaceChildren(go || words); n.lang = words === x.ko ? 'ko' : 'en';
+  const n = $('notice'), x = SET.notice || {}, words = (S.lang === 'ko' && x.ko) || x.en || x.ko || '', go = /^https:\/\//.test(x.link) ? el('a', '', words) : null; n.hidden = !words; if (go) { go.href = x.link; go.target = '_blank'; go.rel = 'noopener'; } n.replaceChildren(go || words); n.lang = words === x.ko ? 'ko' : 'en'; n.dir = 'auto';
 }
 const social = () => { const l = Object.entries(SET.sns || {}).filter(x => /^https:\/\//.test(x[1])), d = el('div', 'row sns'); l.forEach(([k, u]) => { const a = el('a', 'abtn', k); a.href = u; a.target = '_blank'; a.rel = 'noopener me'; d.append(a); }); return l.length ? d : null; };
 function drawToday() { drawNotice();

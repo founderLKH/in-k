@@ -85,9 +85,10 @@ textarea::placeholder{color:var(--soft);opacity:1}
 .word{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
 .ko{font-family:"Song Myung","Nanum Myeongjo","Apple Myungjo",Batang,serif;font-size:26px;line-height:1.25}
 .rom{color:var(--soft);font-size:15px}
-</style>
+#notice{margin-top:14px;padding:12px 16px;background:#17304f;color:#fff6e2;border-radius:4px;font-weight:600;line-height:1.4}#notice a{color:inherit;text-underline-offset:4px}.sns{margin-top:12px}.agree{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}.agree h4{margin:0}.agree p{margin-top:6px}</style>
 <main>
 <section id="today">
+<p class="in" id="notice" hidden></p>
 <div class="in quick" id="quick" role="group"><div class="tools"></div><button id="tcard" hidden></button><div id="fweek" hidden></div></div>
 <style>
 .wx{padding-block:20px 18px}.about p{margin-top:10px;max-width:62ch}.about h3{line-height:1.3}
@@ -432,12 +433,12 @@ nav button[aria-current]{color:var(--acc);font-weight:600}
 <div id="toast" role="status" hidden></div>
 
 <script src="../config.js"></script>
-<script src="../partners.js"></script>
+<script src="../settings.js"></script>
 <script src="../member.js"></script>
 <script>
 {
 // ===== Things the host can change =====
-const GROUP_URL = '';            // paste the group link here, such as https://www.facebook.com/groups/...
+const SET = window.INK_SET || {}, GROUP_URL = /^https:\/\//.test(SET.group) ? SET.group : '';   // from settings.js on the website
 const OPEN = /^https:\/\//.test(GROUP_URL), HOST = !window.INK_CONFIG || /[?&]host\b/.test(location.search); // HOST: the host's own copy, or ?host after the address, also shows the buttons that copy whole posts
 const FIRST_MONDAY = [2027, 0, 4]; // the first week of the group: 4 January 2027
 const QUESTIONS = [
@@ -918,7 +919,11 @@ function drawFest() {
   $('fsum').textContent = tri('Good to know for the holiday', '연휴에 알아 둘 것', '假期须知'); if (!$('fdet').dataset.s) { $('fdet').dataset.s = 1; $('fdet').open = at(f.day) - dayNo(now()) <= 7; }
   $('fmore').textContent = t('more'); $('fmore').onclick = () => { cat = f.cat; drawWords(); go('words'); };
 }
-function drawToday() {
+function drawNotice() {
+  const n = $('notice'), x = SET.notice || {}, words = (S.lang === 'ko' && x.ko) || x.en || x.ko || '', go = /^https:\/\//.test(x.link) ? el('a', '', words) : null; n.hidden = !words; if (go) { go.href = x.link; go.target = '_blank'; go.rel = 'noopener'; } n.replaceChildren(go || words); n.lang = words === x.ko ? 'ko' : 'en';
+}
+const social = () => { const l = Object.entries(SET.sns || {}).filter(x => /^https:\/\//.test(x[1])), d = el('div', 'row sns'); l.forEach(([k, u]) => { const a = el('a', 'abtn', k); a.href = u; a.target = '_blank'; a.rel = 'noopener me'; d.append(a); }); return l.length ? d : null; };
+function drawToday() { drawNotice();
   $('days').replaceChildren(...CORNERS.map((c, i) => { const b = el('button', '', L(c.day)); b.append(el('small', '', L(c.name))); b.setAttribute('aria-pressed', i === corner); b.onclick = () => { corner = i; drawToday(); }; return b; }));
   $('q').textContent = question(); $('tip').textContent = L(CORNERS[corner].tip);
   $('answer').placeholder = t('ph'); $('answer').setAttribute('aria-label', t('answer'));
@@ -1473,7 +1478,7 @@ $('wall').onclick = () => { wxOpen = !wxOpen; drawWx(); };
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - wxAt > 18e5) loadWx(); });
 const ABOUT = [['Everything in Korea, shared by people who love it.', '한국을 사랑하는 사람들이 나누는 한국의 모든 것.', '热爱韩国的人，一起分享韩国的一切。'], ['A free guide and community for travelers, foreign residents and Korean friends.', '여행자, 한국에 사는 외국인, 한국 친구를 위한 무료 안내와 커뮤니티예요.', '为旅行者、在韩外国人和韩国朋友准备的免费指南与社区。']];
 const bare = x => x.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F]/gu, '').replace(/ {2,}/g, ' ').trim();
-function drawAbout() { ['abh','ab1'].forEach((i, k) => { $(i).textContent = tri(...ABOUT[k]); }); let n = $('trby'); if (!n) { n = el('p', 'note'); n.id = 'trby'; $('ab1').after(n); } n.textContent = /^(en|ko)$/.test(S.lang) ? '' : tri('This text was translated by Claude, not yet checked by a native speaker.', '', '译文由Claude翻译，尚未经母语者校对。'); }
+function drawAbout() { const old = document.querySelector('.sns'), sn = social(); if (old) old.remove(); if (sn) $('ab1').after(sn); ['abh','ab1'].forEach((i, k) => { $(i).textContent = tri(...ABOUT[k]); }); let n = $('trby'); if (!n) { n = el('p', 'note'); n.id = 'trby'; $('ab1').after(n); } n.textContent = /^(en|ko)$/.test(S.lang) ? '' : tri('This text was translated by Claude, not yet checked by a native speaker.', '', '译文由Claude翻译，尚未经母语者校对。'); }
 // ===== Community: 5 boards, 4 online events, 4 meetups, role badges. Nothing here is sent anywhere: posts are copied into the group =====
 const ROLE = {local:['Local','로컬','本地人'], expat:['Expat','거주 외국인','在韩外国人'], visit:['Visitor','여행자','旅行者']};
 const CITY = [['Seoul','서울','首尔'],['Busan','부산','釜山'],['Incheon','인천','仁川'],['Daegu','대구','大邱'],['Daejeon','대전','大田'],['Gwangju','광주','光州'],['Ulsan','울산','蔚山'],['Sejong','세종','世宗'],['Gyeonggi','경기','京畿'],['Gangwon','강원','江原'],['Chungbuk','충북','忠北'],['Chungnam','충남','忠南'],['Jeonbuk','전북','全北'],['Jeonnam','전남','全南'],['Gyeongbuk','경북','庆北'],['Gyeongnam','경남','庆南'],['Jeju','제주','济州']];
@@ -1830,7 +1835,7 @@ function sheet() {
   const a = el('a', 'sheet'), d = el('span'), ok = member(); a.href = ok ? SHEET : SITE + 'cheatsheet/'; if (ok) a.setAttribute('download', ''); a.style.textDecoration = 'none';
   a.innerHTML = '<img src="' + COVER + '" alt="" width="62" height="110">'; d.append(el('b', '', tri('Korea Survival Cheat Sheet', '한국 생존 치트 시트', '韩国生存速查手册')), el('small', '', tri('12 phone pages, no internet needed. PDF in English.', '휴대폰 크기 12쪽, 인터넷 없이 봐요. 영어 PDF예요.', '12页手机大小，无需网络。英文PDF。')), el('em', '', ok ? tri('Download the PDF', 'PDF 내려받기', '下载PDF') : tri('Join and get the PDF', '가입하고 PDF 받기', '加入并获取PDF'))); a.append(d); a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg>'); return a;
 }
-const PARTNER = window.INK_PARTNERS || {}; S.pp = old.pp && typeof old.pp === 'object' ? old.pp : {}; let prepOpen = '';
+const PARTNER = SET.partners || {}; S.pp = old.pp && typeof old.pp === 'object' ? old.pp : {}; let prepOpen = '';
 const PREP = [
  {id:'esim', n:['Get an eSIM or a SIM card','eSIM이나 유심 준비하기','准备eSIM或SIM卡'], t:[['Data only','데이터 전용','仅流量'],['With a 010 number','010 번호 포함','带010号码'],[[['Good for','이런 분','适合'],['Short trips, lower price','짧은 여행, 싼 가격','短途旅行，价格低'],['A week or more, food lovers','일주일 넘게, 맛집 좋아하는 분','一周以上、爱美食的人']],[['Calls and texts','전화와 문자','电话和短信'],['No','안 돼요','不可以'],['Yes','돼요','可以']],[['Waiting lists','맛집 대기','餐厅排队'],['CatchTable Global, or ask the staff','캐치테이블 글로벌, 또는 직원에게','CatchTable Global，或问店员'],['Any tablet at the door','입구의 태블릿 모두','门口的平板都能用']],[['Setup','설치','设置'],['Scan a QR code before you board','비행기 타기 전에 QR 찍기','登机前扫码'],['QR code and a passport check','QR과 여권 확인','扫码并核对护照']]]], l:[[['SIM, eSIM and Wi-Fi','유심, eSIM, 와이파이','SIM卡、eSIM和Wi-Fi'],'travel-sim']], a:['Check that your phone is not locked to your carrier.','휴대폰이 통신사에 잠겨 있지 않은지 확인하세요.','请确认手机没有被运营商锁定。']},
  {id:'train', n:['Plan the ride from the airport','공항에서 가는 길 정하기','安排机场交通'], t:[['Express','직통열차','直达列车'],['All-stop','일반열차','普通列车'],[[['Time','시간','时间'],['43 to 51 min','43~51분','43至51分钟'],['52 to 66 min','52~66분','52至66分钟']],[['Stops','서는 역','停靠站'],['Seoul Station only','서울역만','只到首尔站'],['14, with Hongdae','14곳, 홍대도 서요','14站，包括弘大']],[['Price','요금','票价'],['13,000 won','13,000원','13,000韩元'],['4,750 or 5,350 won','4,750원 또는 5,350원','4,750或5,350韩元']],[['Ticket','타는 법','乘车方式'],['Reserved seat, by QR','지정석, QR 승차권','对号座，QR车票'],['Tap your T-money','티머니 찍기','刷T-money']]]], l:[[['Incheon Airport','인천공항','仁川机场'],'airport']], u:[['Official seat booking','공식 좌석 예매','官方订座'],'https://www.airportrailroad.com/'], a:['Landing late? The last trains leave Incheon before midnight. Check the night bus.','늦게 도착해요? 막차는 자정 전에 떠나요. 심야버스를 확인하세요.','到得很晚？末班车在午夜前从仁川发车，请查看夜间巴士。']},
@@ -2034,7 +2039,19 @@ function joinView() { if (window.INK) return joinSite();
 }
 const joinDraft = {};
 // ===== On IN-K's own website: the real Google login (member.js). On claude.ai window.INK does not exist and joinView stays as it is =====
-let leaving = false;
+let leaving = false, mailAsked = false, mailBusy = false;
+const MAIL = {
+  h: () => tri('Emails from IN-K (optional)', 'IN-K 이메일 (선택)', 'IN-K 的邮件（可选）'),
+  yes: () => tri('I agree to receive advertising emails from IN-K: a starter guide in my first week, then news and offers.', 'IN-K가 보내는 광고성 이메일을 받는 데 동의해요. 첫 주에는 안내가, 그 뒤에는 소식과 혜택이 와요.', '我同意接收 IN-K 的广告邮件：第一周的使用指南，之后是新闻和优惠。'),
+  how: () => tri('We keep your email address, language and the date you agreed, until 30 days after you unsubscribe. Every email has an unsubscribe link. Emails are in English. You can join without this.', '이메일 주소, 언어, 동의한 날짜를 수신을 끊은 뒤 30일까지 보관해요. 메일마다 수신거부 링크가 있어요. 메일은 영어로 와요. 동의하지 않아도 가입할 수 있어요.', '我们会保存你的邮箱、语言和同意日期，直到退订后30天。每封邮件都有退订链接。邮件为英文。不同意也可以加入。'),
+  on: () => tri('IN-K emails are on.', 'IN-K 이메일을 받고 있어요.', 'IN-K 邮件已开启。'), off: () => tri('IN-K emails are off.', 'IN-K 이메일을 받지 않고 있어요.', 'IN-K 邮件已关闭。')
+};
+function setMail(a) { mailBusy = true; drawClub(); return window.INK.mail(a, S.lang).then(x => toast(MAIL[x]()), () => toast(tri('That did not work. Please try again.', '잘 안 됐어요. 다시 해 주세요.', '没有成功，请再试一次。'))).finally(() => { mailBusy = false; drawClub(); }); }
+function mailBox() {
+  const I = window.INK, d = el('div', 'agree'), r = el('div', 'row'), on = I.mailOn, b = el('button', '', on ? tri('Turn off emails', '이메일 그만 받기', '关闭邮件') : tri('I agree. Turn on emails', '동의하고 이메일 받기', '同意并开启邮件')); d.id = 'mailbox'; b.disabled = mailBusy; b.onclick = () => setMail(on ? 'off' : 'on'); r.append(b);
+  if (!mailAsked) { mailAsked = true; I.mail('state').then(() => { if (I.mailOn !== on) drawClub(); }, () => {}); }
+  d.append(el('h4', '', MAIL.h()), ...(on ? [el('p', '', MAIL.on())] : [el('p', '', MAIL.yes()), el('p', 'note', MAIL.how())]), r); return d;
+}
 function joinSite() {
   const I = window.INK, u = I.user, J = joinDraft, box = el('div'), step = (n, h) => { const s = el('div', 'step'), d = el('div'); d.append(el('h4', '', h)); s.append(el('i', '', n), d); box.append(s); return d; };
   const slow = p => p.catch(e => { if (!/popup-closed|cancelled-popup/.test(e && e.code || '')) toast(tri('Google sign-in did not finish. Please try again.', '구글 로그인이 끝나지 않았어요. 다시 해 주세요.', 'Google登录没有完成，请再试一次。')); }).finally(drawClub);
@@ -2048,7 +2065,7 @@ function joinSite() {
     const r = el('div', 'row'), a = el('button', 'main', tri('Write my intro', '자기소개 쓰기', '写自我介绍')), e = el('button', '', tri('Change my badge', '뱃지 바꾸기', '修改徽章')), m = el('div', 'mine');
     a.onclick = () => { follow('club'); clubOpen = 'hi'; go('club', 'club', 'crow-hi'); }; e.onclick = () => visit('badge'); m.append(tag(B.r, badgeName())); if (!OPEN) a.hidden = true; r.append(a, e);
     m.dataset.sheet = 1;
-    box.append(el('h3', '', tri('Welcome to IN-K!', 'IN-K에 오신 것을 환영해요!', '欢迎加入 IN-K！')), m, ...(m.dataset.sheet ? [sheet()] : []), el('p', '', OPEN ? tri('Last step: copy your intro and post it in the group. The host says hello there.', '마지막으로 자기소개를 복사해서 모임에 올려 주세요. 운영자가 맞이해요.', '最后一步：复制自我介绍发到群里，管理员会欢迎你。') : tri('You are a member now. The community opens soon.', '이제 회원이에요. 커뮤니티가 곧 열려요.', '你已经是成员了。社区即将开放。')), r, mine()); return box;
+    box.append(el('h3', '', tri('Welcome to IN-K!', 'IN-K에 오신 것을 환영해요!', '欢迎加入 IN-K！')), m, ...(m.dataset.sheet ? [sheet()] : []), el('p', '', OPEN ? tri('Last step: copy your intro and post it in the group. The host says hello there.', '마지막으로 자기소개를 복사해서 모임에 올려 주세요. 운영자가 맞이해요.', '最后一步：复制自我介绍发到群里，管理员会欢迎你。') : tri('You are a member now. The community opens soon.', '이제 회원이에요. 커뮤니티가 곧 열려요.', '你已经是成员了。社区即将开放。')), r, ...(I.mails ? [mailBox()] : []), mine()); return box;
   }
   box.append(el('h3', '', tri('Join IN-K', 'IN-K 가입하기', '加入 IN-K')), Object.assign(el('p', '', tri('Three short steps. No new password to remember.', '짧은 세 단계예요. 새 비밀번호는 만들지 않아요.', '简单三步，不用再记新密码。')), {style:'margin-top:4px'}));
   const p = step(1, tri('Two promises', '약속 두 가지', '两个约定')), ul = el('ul', 'steps'), rr = el('div', 'row'), rb = el('button', '', tri('Read the guidelines', '이용 규칙 읽기', '阅读守则')), first = () => { if (J.age && J.rules) return true; toast(tri('Please tick both promises first.', '약속 두 가지를 먼저 눌러 주세요.', '请先勾选两个约定。')); $(J.age ? 'j-rules' : 'j-age').focus(); return false; };
@@ -2058,8 +2075,9 @@ function joinSite() {
   const caged = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance|BytedanceWebview|Barcelona|Threads|KAKAOTALK|Line\/|Snapchat|Pinterest/i.test(navigator.userAgent); if (!u && caged) g.append(el('p', 'fine', tri('Google sign-in does not work inside this app. Open this page in your browser from the menu (⋯).', '이 앱 안에서는 구글 로그인이 안 돼요. 메뉴(⋯)에서 브라우저로 열어 주세요.', '此应用内无法使用Google登录，请从菜单（⋯）用浏览器打开本页。')));
   if (u) g.append(mine()); else { const b = el('button', 'main', tri('Continue with Google', '구글 계정으로 계속하기', '使用 Google 账号继续')); b.id = 'j-google'; b.onclick = () => { if (first()) slow(I.signIn()); }; g.append(b, pd); }
   const w = step(3, tri('Who are you?', '나는 누구예요?', '你是？')); w.append(...badgeWho(() => {}));
+  if (I.mails) { const v = step(4, MAIL.h()), l = el('label'), c = el('input'), li = el('li'), q = el('ul', 'steps'); c.type = 'checkbox'; c.id = 'j-mail'; c.checked = !!J.mail; c.onchange = () => { J.mail = c.checked; }; l.append(c, el('span', '', MAIL.yes())); li.append(l); q.append(li); v.append(q, el('p', 'note', MAIL.how())); }
   const done = el('button', 'main', tri('Finish', '가입 마치기', '完成')), r = el('div', 'row'); r.append(done); r.style.marginTop = '4px';
-  done.onclick = () => { if (!first()) return; if (!I.user) { toast(tri('Please continue with Google in step 2.', '2번에서 구글로 계속해 주세요.', '请在第2步使用Google账号继续。')); $('j-google').focus(); return; } if (!badgeOn()) { toast(tri('Choose who you are in step 3.', '3번에서 나는 누구인지 골라 주세요.', '请在第3步选择你的身份。')); return; } S.join = {v:1, at:Date.now()}; S.fw = {}; keep(); drawWeek(); jump = ''; drawClub(); land(); toast(tri('Welcome!', '환영해요!', '欢迎！')); };
+  done.onclick = () => { if (!first()) return; if (!I.user) { toast(tri('Please continue with Google in step 2.', '2번에서 구글로 계속해 주세요.', '请在第2步使用Google账号继续。')); $('j-google').focus(); return; } if (!badgeOn()) { toast(tri('Choose who you are in step 3.', '3번에서 나는 누구인지 골라 주세요.', '请在第3步选择你的身份。')); return; } S.join = {v:1, at:Date.now()}; S.fw = {}; keep(); drawWeek(); jump = ''; const wants = J.mail; J.mail = false; if (wants) mailAsked = true; drawClub(); land(); toast(tri('Welcome!', '환영해요!', '欢迎！')); if (wants) setMail('on'); };
   box.append(r, el('p', 'note', tri('Your badge and your lines stay on this device.', '뱃지와 내가 쓴 글은 이 기기에만 있어요.', '徽章和你写的内容只保存在本设备上。'))); return box;
 }
 if (window.INK) window.INK.on = () => { if (tab === 'club') drawClub(); };

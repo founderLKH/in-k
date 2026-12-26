@@ -415,6 +415,8 @@ nav button[aria-current]{color:var(--acc);font-weight:600}
 @media(max-width:400px){.wdays .deg{font-size:19px;letter-spacing:-.02em}}
 </style>
 <style>
+/* Wide screens: the sun and the moon stand above the outer peaks, clear of the name and the line under it */
+@media(min-width:1350px){[data-tab=today] .moon{transform:translate(104px,162px)}[data-tab=today] .sun{transform:translate(616px,162px)}[data-tab=today] .top p{padding-inline-end:calc(100% - 215px)}}
 /* Arabic: right to left. Maps, pictures, numbers with a sign and Korean words keep their own direction */
 :root[lang=ar] body{font-family:"Noto Sans Arabic","Geeza Pro","SF Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7}:root[lang=ar]{--head:"Noto Naskh Arabic","Geeza Pro","Times New Roman",serif}
 :root[lang=ar] *{letter-spacing:0!important}:root[lang=ar] :is(h2,h3){font-weight:600;line-height:1.45}:root[lang=ar] h2{font-size:clamp(23px,5vw,30px)}:root[lang=ar] :is(.rowhead b,#wcity,.pinhead b){font-weight:600}

@@ -22,5 +22,5 @@ window.INK_SET = {
   },
 
   // 5. 메일 발송 서비스 주소. 있으면 가입 화면에 이메일 수신 동의 칸이 나옵니다. (Claude가 넣습니다)
-  mail: ""
+  mail: "https://script.google.com/macros/s/AKfycbzJQAJAKFYjrxQGMCQE1HdQ0P7Zas8tMbuy_2J3dunA_LATfG06GujtTCEO6pjCwKVT/exec"
 };

@@ -53,6 +53,13 @@ test('no language falls behind: what three languages have, every language has', 
   }
 });
 
+test('translated patterns have a place for every number and name, and nothing odd is left on the screen', () => {
+  for (const f of files.filter(f => /^app\/lang\/.*\.json$/.test(f))) for (const [k, v] of Object.entries(json(f).r || {})) {
+    const holes = k[0] === '^' ? (k.match(/\((?!\?)/g) || []).length : (k.match(/\{#?\}/g) || []).length, used = v.match(/\{\d*\}/g) || [];
+    assert.doesNotMatch(v.replace(/\{\d*\}/g, ''), /[{}]/, `${f}: "${v}"`); assert.equal(new Set(used[0] === '{}' ? used.map((x, i) => i) : used).size, holes, `${f}: "${k}" became "${v}"`);
+  }
+});
+
 test('no link on our pages leads to a missing file', () => {
   const lost = [];
   for (const f of pages) for (const [, u] of read(f).replace(/<script(?![^>]*\ssrc=)[\s\S]*?<\/script>/g, '').matchAll(/(?:src|href)="([^"]+)"/g)) {

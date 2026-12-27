@@ -51,15 +51,27 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.go.outputs.page_url }}
+      url: https://founderlkh.github.io/in-k/
     steps:
+      - id: way
+        name: 저장소의 공개 방식 확인
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          way=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          echo "way=$way" >> "$GITHUB_OUTPUT"
+          if [ "$way" != workflow ]; then echo "::warning title=IN-K publishing::Settings > Pages > Source 를 GitHub Actions 로 바꿔야 검사를 통과한 것만 공개됩니다. 지금은 main이 바로 공개됩니다."; fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.way.outputs.way == 'workflow'
         with:
           persist-credentials: false
       - name: 공개할 파일만 고르기
+        if: steps.way.outputs.way == 'workflow'
         run: rsync -a --exclude='.*' --exclude=/tests --exclude=/docs --exclude=/CLAUDE.md --exclude=/README.md ./ /tmp/site/
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.way.outputs.way == 'workflow'
         with:
           path: /tmp/site
       - id: go
+        if: steps.way.outputs.way == 'workflow'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

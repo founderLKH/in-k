@@ -1,7 +1,7 @@
 {
  "name": "IN-K",
  "short_name": "IN-K",
- "description": "Trains, trash days, restaurant cards and everyday Korean. Free, in 14 languages.",
+ "description": "Trash days for 230 towns, subway times, 418 bus routes and Korean phrases you can show at a restaurant. Free to read in 14 languages, even if you do not join.",
  "start_url": "app/",
  "scope": "./",
  "display": "standalone",

@@ -57,6 +57,11 @@ test('the 14 homepages run the same code', () => {
   const main = inline('index.html').at(-1); for (const l of LANGS) assert.equal(inline(`${l}/index.html`).at(-1), main, `${l}/index.html is different`);
 });
 
+test('the first words count what is really in the app, in all 14 languages', () => {
+  const routes = Object.values(json('app/bus.json').r).reduce((n, to) => n + Object.keys(to).length, 0), towns = (read('app/app.js').match(/\{"s":"[^"]+","n":"[^"]+","e":"/g) || []).length;
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const lead = read(f).match(/<p data-k="lead"[^>]*>([^<]+)</)[1]; for (const n of [towns, routes, LANGS.length + 1]) assert.match(lead, new RegExp(`(?<!\\d)${n}(?!\\d)`), `${f} should say ${n}: "${lead}"`); }
+});
+
 test('the site map lists pages that exist', () => {
   const at = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]); assert.ok(at.length >= 15);
   for (const u of at) { assert.ok(u.startsWith(LIVE), u); const p = u.slice(LIVE.length); assert.ok(fs.existsSync(path.join(ROOT, p === '' || p.endsWith('/') ? p + 'index.html' : p)), u); }

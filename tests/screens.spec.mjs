@@ -45,6 +45,10 @@ test.describe('app', () => {
     await open(page, site, 'today'); await page.evaluate(() => { location.hash = 'trash'; }); await expect(page.locator('#hv-trash')).toBeVisible(); const boxes = page.locator('#hv-trash input:visible, #hv-trash select:visible'); expect(await boxes.count()).toBeGreaterThan(0);
     const box = page.locator('#tsearch'); for (const x of ['<img src=x onerror=alert(1)>', '가'.repeat(5000), '\\', '   ', '🙂🙂', "'; --"]) { await box.fill(x); await fits(page, 'search'); } await expect(page.locator('img[src="x"]')).toHaveCount(0); await box.fill(''); await expect(page.locator('#hv-trash')).toBeVisible();
   });
+});
+
+test.describe('offline', () => {
+  test.use({ serviceWorkers: 'allow' });
   test('works without internet after the first visit', async ({ page, context, site }) => {
     await open(page, site, 'today'); await page.evaluate(() => navigator.serviceWorker.ready); await expect.poll(() => page.evaluate(async () => { const c = await caches.open((await caches.keys())[0] || 'none'), k = (await c.keys()).map(r => new URL(r.url).pathname.split('/in-k/')[1]); return ['app/', 'app/app.js', 'app/weather.json', 'config.js'].filter(x => !k.includes(x)); })).toEqual([]);
     await context.setOffline(true); await page.reload(); await expect(page.locator('#quick')).toBeVisible(); await expect(page.locator('#wx')).toContainText(/°/); await context.setOffline(false);

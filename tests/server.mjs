@@ -10,8 +10,7 @@ export const ROOT = path.resolve(process.env.SITE_DIR || fileURLToPath(new URL('
 export const BASE = '/in-k/', LIVE = 'https://founderlkh.github.io/in-k/';
 const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json', xml: 'application/xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', pdf: 'application/pdf' };
 
-// iphone: hide the prefetch links from the browser and say it does not know them, as Safari does; the page's own fallback must then do the work
-export async function start({ port = 0, iphone = false } = {}) {
+export async function start({ port = 0 } = {}) {
   const seen = [], ready = new Map(); let home = '';
   const server = http.createServer((q, s) => {
     const url = decodeURIComponent(q.url.split('?')[0]); seen.push(url);
@@ -21,7 +20,7 @@ export async function start({ port = 0, iphone = false } = {}) {
     const kind = path.extname(file).slice(1), type = TYPE[kind] || 'application/octet-stream', head = { 'content-type': type, 'cache-control': 'max-age=600' };   // GitHub also keeps files for 10 minutes
     if (!/^(text|application\/(json|xml|manifest))/.test(type)) { s.writeHead(200, head); return s.end(fs.readFileSync(file)); }
     const id = file + fs.statSync(file).mtimeMs;
-    if (!ready.has(id)) { let t = fs.readFileSync(file); if (kind === 'html') t = Buffer.from(String(t).replaceAll(LIVE, home + BASE).replaceAll('https://fonts.googleapis.com/', home + '/_fonts/').replace(iphone ? /rel="prefetch"|rel=prefetch\]|supports\('prefetch'\)/g : /$^/, x => ({ 'rel="prefetch"': 'rel="later"', 'rel=prefetch]': 'rel=later]' })[x] || 'supports(\'later\')')); ready.set(id, zlib.gzipSync(t)); }
+    if (!ready.has(id)) { let t = fs.readFileSync(file); if (kind === 'html') t = Buffer.from(String(t).replaceAll(LIVE, home + BASE).replaceAll('https://fonts.googleapis.com/', home + '/_fonts/')); ready.set(id, zlib.gzipSync(t)); }
     s.writeHead(200, { ...head, 'content-encoding': 'gzip', vary: 'Accept-Encoding' }); s.end(ready.get(id));
   });
   server.on('clientError', (e, socket) => socket.destroy());                       // a closed tab is not a fault

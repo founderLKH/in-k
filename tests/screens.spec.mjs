@@ -16,6 +16,10 @@ test.describe('homepage', () => {
     await settings(page, { notice: { en: 'Shops close for Seollal.', ko: '설날에 쉬어요.', link: 'https://example.com/n' } }); await page.goto(site); await expect(page.locator('#notice a')).toHaveText('Shops close for Seollal.'); await expect(page.locator('#notice a')).toHaveAttribute('href', 'https://example.com/n');
     await page.goto(site + 'ko/'); await expect(page.locator('#notice')).toHaveText('설날에 쉬어요.');
   });
+  test('Korean friends are invited to the group only when there is one', async ({ page, site }) => {
+    const line = page.locator('.kf'), soon = page.locator('.yet'), read = async () => ((await expect(line).toHaveText(/\S{2}/)), line.innerText());
+    for (const p of ['', 'ko/', 'ar/']) { await settings(page, { group: '' }); await page.goto(site + p); await expect(soon).toBeVisible(); const closed = await read(); await settings(page, { group: 'https://example.com/g' }); await page.goto(site + p); await expect(soon).toBeHidden(); await expect(line).not.toHaveText(closed); }
+  });
   test('the most likely next pages are fetched ahead', async ({ page, site, server }) => { server.seen.length = 0; await page.goto(site); await expect.poll(() => ['/in-k/app/', '/in-k/app/app.js', '/in-k/cheatsheet/'].filter(u => !server.seen.includes(u))).toEqual([]); });
 });
 
@@ -28,12 +32,20 @@ test.describe('settings.js', () => {
     await page.goto(site); await expect(page.locator('h1')).toBeVisible(); await expect(page.locator('a[href^="javascript" i]')).toHaveCount(0); for (const v of ['today', 'group', 'prep']) { await open(page, site, v); await expect(page.locator('a[href^="javascript" i]')).toHaveCount(0); }
   });
   test('a partner link always says it is a partner link', async ({ page, site }) => {
-    await settings(page, { partners: { esim_data: ['https://example.com/e', 'Data eSIMs'] } }); await open(page, site, 'prep'); const a = page.locator('a[href="https://example.com/e"]'); await expect(a.first()).toBeVisible(); await expect(page.locator('#help')).toContainText(/Partner/); await expect(page.locator('#help')).toContainText(/commission|small fee/i);
+    await settings(page, { partners: { esim_data: ['https://example.com/e', 'Data eSIMs'] } }); await open(page, site, 'prep'); await page.locator('#prep-esim .phead button').click(); const a = page.locator('a[href="https://example.com/e"]'); await expect(a.first()).toBeVisible(); await expect(page.locator('#help')).toContainText(/Partner/); await expect(page.locator('#help')).toContainText(/commission|small fee/i);
   });
 });
 
 test.describe('app', () => {
   for (const l of ['en', 'ko', 'ar']) for (const v of Object.keys(VIEWS)) test(`${l} ${v}: opens and fits the phone`, async ({ page, site }) => { await open(page, site, v, l); await expect(page.locator('#lang')).toHaveValue(l); await expect.poll(async () => (await page.locator(VIEWS[v]).innerText()).trim().length).toBeGreaterThan(20); if (v === 'join') await expect(page.locator('#j-google')).toBeVisible(); await fits(page, `${l} ${v}`); });
+  for (const [at, links] of [['travel-entry', ['www.k-eta.go.kr', 'www.e-arrivalcard.go.kr']], ['living-study', ['www.topik.go.kr', 'www.studyinkorea.go.kr']], ['living-drive', ['www.safedriving.or.kr']]]) test(`${at}: opens by its address in every language and leads to the official pages`, async ({ page, site }) => {
+    await page.goto(`${site}app/#${at}`); const row = page.locator('#row-' + at.split('-')[1]), pane = page.locator('.pane'), seen = new Set();
+    for (const l of LANGS) { if (l !== 'en') await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('html')).not.toHaveClass(/tl/); await expect(row).toHaveAttribute('aria-expanded', 'true'); for (const h of links) await expect(pane.locator(`a[href="https://${h}"]`)).toBeVisible(); await fits(page, `${l} ${at}`); seen.add(await pane.innerText()); }
+    expect(seen.size).toBe(LANGS.length);
+  });
+  test('the notice about the closed arrival card site goes away by itself', async ({ page, context, site }) => {
+    for (const [day, n] of [['2027-01-06T23:00:00+09:00', 1], ['2027-01-07T00:30:00+09:00', 0]]) { await context.clock.setFixedTime(new Date(day)); await page.goto('about:blank'); await page.goto(`${site}app/#travel-entry`); await expect(page.locator('#row-entry')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane').getByText('closed for maintenance')).toHaveCount(n); }
+  });
   test('all 14 languages load one after another', async ({ page, site }) => {
     await open(page, site, 'today'); const seen = new Set();
     for (const l of [...LANGS.slice(1), 'en']) { await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('html')).not.toHaveClass(/tl/); await quiet(page); seen.add(await page.locator('#nav').innerText()); await fits(page, l); }
@@ -41,6 +53,13 @@ test.describe('app', () => {
   });
   test('the weather is shown on its day, the day after, and never as today when it is old', async ({ page, context, site }) => {
     for (const days of [0, 1, 9]) { await context.clock.setFixedTime(new Date(+NOON + days * 864e5)); await page.goto('about:blank'); await open(page, site, 'today'); if (days < 3) await expect(page.locator('#wx')).toContainText(/−?\d+°/); else await expect(page.locator('#wx')).not.toContainText(/Today\s*−?\d+°/); }
+  });
+  test('the app opens even when what the phone saved is broken, and good notes stay', async ({ page, site }) => {
+    const good = { id: 1, at: 1798000000000, q: 'Q', text: 'my good note' };
+    for (const saved of ['{{{', 'null', '7', '[1]', ...['notes', 'stars', 'steps', 'town', 'air', 'rail', 'badge', 'cd'].flatMap(k => [5, 'x', [null], [1, 'a'], {}].map(v => JSON.stringify({ lang: 'en', [k]: v }))), JSON.stringify({ lang: 'en', notes: [null, 1, { text: 'no date' }, good] })]) {
+      await page.goto(site + 'privacy.html'); await page.evaluate(v => localStorage.setItem('our-haru-v1', v), saved); await page.goto(site + 'app/'); await expect(page.locator('#quick'), saved).toBeVisible();
+    }
+    await expect(page.locator('#notes')).toContainText('my good note'); await expect(page.locator('#notes li')).toHaveCount(1);
   });
   test('odd and very long words in the search do no harm', async ({ page, site }) => {
     await open(page, site, 'today'); await page.evaluate(() => { location.hash = 'trash'; }); await expect(page.locator('#hv-trash')).toBeVisible(); const boxes = page.locator('#hv-trash input:visible, #hv-trash select:visible'); expect(await boxes.count()).toBeGreaterThan(0);

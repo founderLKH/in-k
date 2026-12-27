@@ -58,8 +58,19 @@ test('the 14 homepages run the same code', () => {
 });
 
 test('the first words count what is really in the app, in all 14 languages', () => {
-  const routes = Object.values(json('app/bus.json').r).reduce((n, to) => n + Object.keys(to).length, 0), towns = (read('app/app.js').match(/\{"s":"[^"]+","n":"[^"]+","e":"/g) || []).length;
+  const routes = new Set(Object.entries(json('app/bus.json').r).flatMap(([from, to]) => Object.keys(to).map(x => [from, x].sort().join('>')))).size, towns = (read('app/app.js').match(/\{"s":"[^"]+","n":"[^"]+","e":"/g) || []).length;
   for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const lead = read(f).match(/<p data-k="lead"[^>]*>([^<]+)</)[1]; for (const n of [towns, routes, LANGS.length + 1]) assert.match(lead, new RegExp(`(?<!\\d)${n}(?!\\d)`), `${f} should say ${n}: "${lead}"`); }
+});
+
+test('the description for search engines is one short text, not three', () => {
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const d = (read(f).match(/<meta name="description" content="([^"]+)"/) || [])[1] || ''; assert.ok(d.length > 20 && d.length <= 200, `${f}: ${d.length} letters`); }
+});
+
+test('the guides on entry papers, studying and driving are in all 14 languages', () => {
+  const app = read('app/app.js'), said = [];
+  for (const id of ['entry', 'study', 'drive']) { const parts = app.split(`\n {id:'${id}'`).slice(1).map(x => x.split('\n {id:')[0]); assert.ok(parts.length, id); for (const x of parts) for (const m of x.matchAll(/\['((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)'\]/g)) said.push(m[1].replaceAll('\\u2019', '\u2019')); }
+  assert.ok(said.length > 60, `only ${said.length} sentences found`);
+  for (const l of LANGS.filter(l => !['ko', 'zh', 'tw'].includes(l))) { const d = json(`app/lang/${l}.json`).d, none = said.filter(x => !d[x]); assert.deepEqual(none, [], `${l}: no translation`); for (const x of said) for (const n of x.match(/\d[\d,]*\d|\d/g) || []) assert.ok(d[x].includes(n), `${l}: ${n} is missing in "${d[x]}"`); }
 });
 
 test('the site map lists pages that exist', () => {

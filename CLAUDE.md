@@ -38,4 +38,5 @@
 ## 더 읽을 것
 
 - `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md`: 원칙. 정해지지 않은 것은 지어내지 말고 운영자에게 묻기
+- `docs/DAILY.md`: 매일 보완할 목록과 한 일
 - `node tests/history.mjs 7`: 지난 7일 자동 검사가 걸린 시간과 "됐다 안 됐다" 한 검사

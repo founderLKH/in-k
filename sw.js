@@ -1,5 +1,5 @@
 const C = 'ink-2', FONT = /^fonts\.(googleapis|gstatic)\.com$/;
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['app/', 'app/logo.webp', 'app/weather.json', 'app/bus.json', 'config.js', 'member.js', 'settings.js'])).catch(() => {})); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['app/', 'app/app.js', 'app/logo.webp', 'app/weather.json', 'app/bus.json', 'config.js', 'member.js', 'settings.js'])).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url), own = u.origin === location.origin;

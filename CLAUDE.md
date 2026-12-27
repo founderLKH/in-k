@@ -1,6 +1,6 @@
 # IN-K 홈페이지와 앱 (Claude에게)
 
-운영자 Munger의 사이트입니다. `main`에 올리면 1~2분 뒤 https://founderlkh.github.io/in-k/ 에 나옵니다.
+운영자 Munger의 사이트입니다. `main`에 올리면 자동 검사를 하고, 통과한 것만 3분쯤 뒤 https://founderlkh.github.io/in-k/ 에 나옵니다. 검사에서 걸리면 전의 홈페이지가 그대로 남습니다.
 운영자는 한국어로 부탁합니다. 짧고 쉬운 한국어로 답하고, 고친 뒤에는 무엇이 바뀌었는지 한두 줄로 알려 주세요.
 
 ## 무엇을 고치면 되나
@@ -8,7 +8,8 @@
 | 부탁 | 고칠 파일 |
 | --- | --- |
 | 공지, 그룹 주소, SNS 주소, 제휴 링크 | `settings.js` 하나 |
-| 앱의 내용과 화면 | `app/index.html` (글은 영어, 한국어, 중국어 간체 순서로 붙어 있음) |
+| 앱의 내용과 움직임 | `app/app.js` (글은 영어, 한국어, 중국어 간체 순서로 붙어 있음) |
+| 앱의 틀과 모양 | `app/index.html` |
 | 앱의 다른 언어 | `app/lang/*.json` (영어 문장이 열쇠, 번역이 값) |
 | 홈페이지 | `index.html`과 언어 폴더 13개의 `index.html` (글은 모든 파일의 `const T=` 안에도 있음) |
 | PDF 받는 페이지 | `cheatsheet/index.html` |
@@ -28,6 +29,13 @@
 
 ## 올리기 전에
 
-1. `node --check settings.js`와 `node --check member.js`
-2. 고친 화면을 휴대폰 너비(360px)에서 열어 보고, 오류와 옆으로 넘치는 것이 없는지 보기
-3. `sw.js`는 새 파일을 먼저 읽으므로 보통 고칠 필요가 없음
+1. `cd tests && npm ci` (처음 한 번), `npm test`. 파일, 화면, 가입, 버튼 속도를 봅니다. 자세한 것은 `.claude/skills/verify/SKILL.md`.
+2. 고친 화면을 휴대폰 너비(360px)에서 직접 열어 보기
+3. 새 기능에는 검사도 함께 넣기. 정해진 초만큼 기다리는 검사는 쓰지 않고, 나타나야 할 것이 나타날 때까지 기다리기 (`tests/kit.mjs` 첫 줄의 규칙 세 가지)
+4. 통과시키려고 검사를 지우거나, 건너뛰거나, 기준을 낮추지 않기
+5. `sw.js`는 새 파일을 먼저 읽으므로 보통 고칠 필요가 없음
+
+## 더 읽을 것
+
+- `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md`: 원칙. 정해지지 않은 것은 지어내지 말고 운영자에게 묻기
+- `node tests/history.mjs 7`: 지난 7일 자동 검사가 걸린 시간과 "됐다 안 됐다" 한 검사

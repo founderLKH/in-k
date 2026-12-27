@@ -15,6 +15,7 @@
 | PDF 받는 페이지 | `cheatsheet/index.html` |
 | 개인정보 안내 | `privacy.html` (한국어와 영어를 함께, 시작한 날도 고치기) |
 | 날씨 | `app/weather.json` 은 매일 아침 예약 작업이 바꿈. 손대지 않기 |
+| 방문자 수 | `visit.js`(보내는 쪽), 주소는 `settings.js`의 `visits`. 사람 수만 세고 누구인지는 받지 않음. 받는 것을 늘리려면 운영자에게 먼저 묻고 `privacy.html`부터 고치기 |
 | 로그인과 메일 동의 | `member.js`, 메일은 운영자의 구글 시트 'IN-K 메일'이 보냄 |
 
 ## 지킬 것

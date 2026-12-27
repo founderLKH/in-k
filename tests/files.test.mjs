@@ -20,7 +20,7 @@ test('every script can be read by a browser', () => {
 test('settings.js: the operator can edit it safely', () => {
   const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); const s = w.INK_SET; assert.ok(s, 'INK_SET is missing');
   const web = (v, what) => assert.ok(v === '' || /^https:\/\/\S+$/.test(v), `${what} must start with https:// or be empty, but is "${v}"`);
-  web(s.notice.link, 'notice link'); web(s.group, 'group'); web(s.mail, 'mail'); for (const k in s.sns) web(s.sns[k], k);
+  web(s.notice.link, 'notice link'); web(s.group, 'group'); web(s.mail, 'mail'); web(s.visits || '', 'visits'); for (const k in s.sns) web(s.sns[k], k);
   for (const k in s.partners) if (s.partners[k] !== '') { assert.ok(Array.isArray(s.partners[k]) && s.partners[k].length === 2 && s.partners[k][1], `partner ${k} needs [address, words]`); web(s.partners[k][0], `partner ${k}`); }
 });
 
@@ -85,6 +85,11 @@ test('the guides on entry papers, studying and driving are in all 14 languages',
 test('the site map lists pages that exist', () => {
   const at = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]); assert.ok(at.length >= 15);
   for (const u of at) { assert.ok(u.startsWith(LIVE), u); const p = u.slice(LIVE.length); assert.ok(fs.existsSync(path.join(ROOT, p === '' || p.endsWith('/') ? p + 'index.html' : p)), u); }
+});
+
+test('counting visitors: every page people open can count, and the privacy page says so', () => {
+  for (const f of ['index.html', 'app/index.html', 'cheatsheet/index.html', ...LANGS.map(l => l + '/index.html')]) assert.match(read(f), /<script defer src="(\.\.\/)?visit\.js">/, f);
+  const p = read('privacy.html'); assert.ok(p.includes('방문자 수') && p.includes('Counting visitors') && (p.match(/class="nocount"/g) || []).length === 2); assert.doesNotMatch(read('visit.js'), /cookie\s*=|userAgent|email|getIdToken|randomUUID|Math\.random/);
 });
 
 test('nothing private is in the files', () => {

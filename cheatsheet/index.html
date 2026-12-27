@@ -57,6 +57,7 @@ h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;text-wrap:balance;line
 <script src="../config.js"></script>
 <script src="../settings.js"></script>
 <script src="../member.js"></script>
+<script defer src="../visit.js"></script>
 <script>{
 const $=i=>document.getElementById(i), KEY='our-haru-v1', PDF='Korea_Travel_Survival_CheatSheet_2027.pdf', I=window.INK, box=$('box');
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}, err=t=>{$('err').textContent=t;$('err').hidden=!t};

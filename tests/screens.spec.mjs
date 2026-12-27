@@ -119,3 +119,34 @@ test('the other pages open and fit the phone', async ({ page, site }) => {
   for (const p of ['cheatsheet/', 'privacy.html', '404.html']) { await page.goto(site + p); await expect(page.locator('body')).toHaveText(/\S{3}/); await fits(page, p); }
   await page.goto(site + 'prep/'); await expect(page).toHaveURL(/app\/#prep/); await expect(page.locator('#help')).toBeVisible();
 });
+
+const sameMonth = n => new Date(+NOON + 324e5).toISOString().slice(0, 7) === new Date(+NOON + 324e5 + n * 864e5).toISOString().slice(0, 7);
+test.describe('counting visitors', () => {
+  const HOST = 'https://script.google.com/macros/s/TEST/exec';
+  // one second on the page takes no time here; `ticks` tells when the page has had its three seconds
+  async function counter(page, { visits = HOST, quick = true, more = '' } = {}) {
+    const sent = []; await settings(page, { visits }); await page.route('https://script.google.com/**', r => { sent.push(JSON.parse(r.request().postData())); return r.fulfill({ body: 'ok' }); });
+    if (quick) await page.addInitScript(`window.__countMe = true; window.__ticks = 0; { const every = setInterval; window.setInterval = (f, ms, ...x) => every(() => { f(); if (ms === 1000) window.__ticks++; }, ms === 1000 ? 5 : ms, ...x); setInterval(() => {}, 1000); } ${more}`);
+    return sent;
+  }
+  const waited = page => expect.poll(() => page.evaluate(() => window.__ticks)).toBeGreaterThan(12);
+  const on = async (page, where) => { await page.goto(where); await waited(page); await page.evaluate(() => new Promise(ok => setTimeout(ok))); };
+  test('one person is one person: once a day, and the homepage and the app are told apart', async ({ page, site, context }) => {
+    const sent = await counter(page); await on(page, site + 'ko/'); await on(page, site); await on(page, site + 'app/'); await on(page, site + 'app/#trash');
+    expect(sent).toEqual([{ w: 'home', l: 'ko', d: 1, n: 1, m: 1 }, { w: 'app', l: expect.any(String) }]);
+    await context.clock.setFixedTime(new Date(+NOON + 864e5)); await on(page, site + 'app/'); expect(sent.slice(2)).toEqual([{ w: 'app', l: expect.any(String), d: 1, r: 1, ...(sameMonth(1) ? { b: 1 } : { m: 1 }) }]);
+  });
+  test('nothing is counted without an address, for robots, or when the browser says no', async ({ browser, site }) => {
+    for (const how of [{ visits: '' }, { visits: 'https://example.com/x' }, { quick: false }, { more: "Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });" }, { more: "Object.defineProperty(navigator, 'doNotTrack', { value: '1' });" }, { more: "Storage.prototype.setItem = () => { throw new Error('private window'); };" }]) {
+      const page = await (await browser.newContext()).newPage(), sent = await counter(page, how); if (how.quick === false) { await page.goto(site); await expect(page.locator('h1')).toBeVisible(); expect(await page.evaluate(() => navigator.webdriver)).toBe(true); } else await on(page, site); expect(sent, JSON.stringify(how)).toEqual([]); await page.context().close();
+    }
+  });
+  test('without internet the visit is counted the next time', async ({ page, site }) => {
+    const sent = await counter(page); await page.route('https://script.google.com/**', r => r.abort()); await on(page, site); await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('ink-visit')).day)).toBeUndefined();
+    await page.unroute('https://script.google.com/**'); await page.route('https://script.google.com/**', r => { sent.push(JSON.parse(r.request().postData())); return r.fulfill({ body: 'ok' }); }); await on(page, site); expect(sent).toEqual([{ w: 'home', l: 'en', d: 1, n: 1, m: 1 }]);
+  });
+  test('the privacy page explains it, and one tap stops it', async ({ page, site }) => {
+    const sent = await counter(page); await page.goto(site + 'privacy.html'); const no = page.getByRole('button', { name: 'Do not count this browser' }); await no.click(); await expect(page.getByRole('button', { name: /not counted/ })).toBeVisible(); await expect(page.getByRole('button', { name: /다시 세기/ })).toBeVisible(); await fits(page, 'privacy');
+    await on(page, site); expect(sent).toEqual([]); await on(page, site + '?count'); expect(sent.length).toBe(1);
+  });
+});

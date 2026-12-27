@@ -1,0 +1,66 @@
+# 안내의 출처
+
+앱의 '도움이 필요해요' 안내 네 개가 무엇을 보고 쓴 것인지 적은 목록입니다. 고칠 때는 공식 페이지를 다시 보고, 여기와 앱의 확인 날짜를 함께 고칩니다. 상태는 `현재 시행 / 시행 예정 / 확인 필요`로 나눕니다.
+
+## 물건을 잃어버렸을 때 (`#need-lost`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 경찰민원24에서 습득물 찾기, LOST112 통합 | 현재 시행 (2026년 1월 26일부터) | https://minwon24.police.go.kr , https://www.korea.kr/news/policyNewsView.do?newsId=148969439 |
+| 회사가 7일쯤 보관한 뒤 경찰로, 경찰은 6개월 보관 | 현재 시행 | https://news.seoul.go.kr/traffic/?p=507011 , https://www.junggu.seoul.kr/html/crime-prevention/index.html |
+| 서울 지하철 1577-1234 | 현재 시행 | https://news.seoul.go.kr/traffic/archives/35138 |
+| 카드로 낸 택시 1644-1188 (티머니) | 현재 시행, 서울시 글이 오래되어 다시 볼 것 | https://mediahub.seoul.go.kr/archives/2002840 |
+| 새 여권 번호는 15일 안에 신고 | 현재 시행 (출입국관리법 제35조) | https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=70896 |
+| 외국인등록증 분실 신고, 재발급 35,000원 | 현재 시행 | https://www.hikorea.go.kr , https://www.immigration.go.kr/bbs/immigration/47/574786/artclView.do , https://www.moj.go.kr/bbs/immigration/220/591069/artclView.do |
+| 한국 카드는 한 곳에 신고하면 다른 회사 카드도 함께 | 현재 시행 | https://www.korea.kr/news/policyNewsView.do?newsId=148873247 |
+
+등록증 재발급을 "14일 안에"라고 쓰는 글이 많지만 지금 법에서 그 기한을 확인하지 못해 넣지 않았습니다.
+
+## 밤이나 휴일에 아플 때 (`#need-care`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| E-Gen에서 응급실, 병원, 약국, 달빛어린이병원 찾기, 영어 화면 | 현재 시행 | https://www.e-gen.or.kr |
+| 119, 129에서 문 연 곳 안내 | 현재 시행 | https://m.korea.kr/news/reporterView.do?newsId=148925638 |
+| 밤과 휴일에는 진료비가 더 듦 | 현재 시행 | 보건복지부 안내 (정책브리핑, 야간 가산) |
+| 통역 봉사 1588-5644, 24시간 | 현재 시행 | https://www.korea.net/NewsFocus/Society/view?articleId=188326 |
+
+병원과 약국 이름은 싣지 않습니다. 여는지는 공식 사이트와 전화로 확인하게 합니다.
+
+## 일하다 문제가 생겼을 때 (`#need-job`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 최저임금 2026년 10,320원 | 현재 시행 | https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19744 |
+| 최저임금 2027년 10,700원 | 시행 예정 (2027년 1월 1일) | 같은 글 |
+| 근로계약서를 글로 주기 | 현재 시행 | https://moel.go.kr/mainpop2.do |
+| 월급은 한 달에 한 번 이상, 진정은 노동포털이나 노동청 | 현재 시행 | https://labor.moel.go.kr , https://www.easylaw.go.kr/CSA/template/hwp/csm/2042/3-1-4-6/parsed/content.view.html |
+| 그만두면 14일 안에 | 현재 시행 (근로기준법 제36조) | 국가법령정보센터 |
+| 여권과 외국인등록증을 맡아 두는 것 금지 | 현재 시행 (출입국관리법 제33조의3) | https://elaw.klri.re.kr/kor_service/lawViewMultiContent.do?hseq=70896 |
+| 산재보험은 국적과 상관없이, 4일 이상 치료, 1588-0075 | 현재 시행 | https://www.moel.go.kr/news/enews/explain/enewsView.do?news_seq=14067 , https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20230600836 |
+| 외국인 근로자 상담 1577-0071, 17개 언어, 고용노동부 1350 | 현재 시행 | https://www.moel.go.kr/local/daegu/news/notice/noticeView.do?bbs_seq=20260401120 |
+| AI 노동법 상담, 32개 언어 | 현재 시행 | https://ai.moel.go.kr , https://www.moel.go.kr/local/yeongju/news/notice/noticeView.do?bbs_seq=20251200565 |
+| 비자 상담 1345 | 현재 시행 | https://www.hikorea.go.kr |
+
+산재 정보는 법에 따라 요청이 오면 출입국에 전해질 수 있습니다. 그래서 비자가 끝난 사람은 먼저 1577-0071에 상담하라고 썼습니다.
+
+## 집에 문제가 생겼을 때 (`#need-house`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 이사하기 전에 임차권등기명령 | 현재 시행 | https://www.easylaw.go.kr/CSA/template/hwp/csm/629/5-2-1-1/parsed/content.view.html |
+| 계약이 끝나기 2개월 전까지 알리기 | 현재 시행 (주택임대차보호법 제6조) | 국가법령정보센터 |
+| 주택임대차분쟁조정위원회 | 현재 시행 | https://www.myhome.go.kr/hws/portal/cont/selectHouseMediationProcedures.do |
+| 법률 상담 132 | 현재 시행 | https://housing.seoul.go.kr/site/main/content/sh05_060300 |
+| 전세 사기 상담 1533-8119 | 현재 시행 | https://www.korea.kr/multi/visualNewsView.do?newsId=148956913 |
+
+분쟁조정위원회 전화번호는 공식 페이지에서 확인하지 못해 앱에 넣지 않았습니다. 수리를 누가 하는지는 계약마다 달라 "보통"이라고만 썼습니다.
+
+## 홈페이지의 숫자
+
+| 숫자 | 출처 | 확인한 때 |
+| --- | --- | --- |
+| 쓰레기 요일 230곳 | 각 지역 홈페이지와 알림 | 2026년 12월 26일 |
+| 버스 노선 372개 | 국토교통부 TAGO 자료 | 2026년 12월 28일 시간표 |
+| 맛집 61곳 | 미쉐린 가이드 서울·부산 2026, 트립어드바이저, 트립닷컴 | 2026년 10~12월 |
+| 언어 16개 | 앱의 언어 목록 | 2026년 12월 28일 |

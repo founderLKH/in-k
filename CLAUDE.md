@@ -9,6 +9,7 @@
 | --- | --- |
 | 공지, 그룹 주소, SNS 주소, 제휴 링크 | `settings.js` 하나 |
 | 앱의 내용과 움직임 | `app/app.js` (글은 영어, 한국어, 중국어 간체 순서로 붙어 있음) |
+| '도움이 필요해요' 안내 | `app/app.js`의 `NEED`, 출처는 `docs/SOURCES.md` |
 | 앱의 틀과 모양 | `app/index.html` |
 | 앱의 다른 언어 | `app/lang/*.json` (영어 문장이 열쇠, 번역이 값) |
 | 홈페이지 | `index.html`과 언어 폴더 15개의 `index.html` (글은 모든 파일의 `const T=` 안에도 있음) |
@@ -40,4 +41,5 @@
 
 - `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md`: 원칙. 정해지지 않은 것은 지어내지 말고 운영자에게 묻기
 - `docs/DAILY.md`: 매일 보완할 목록과 한 일
+- `docs/SOURCES.md`: 안내의 출처, 상태, 확인한 날. 도움 안내의 전화나 주소를 바꾸면 여기도 고치기 (검사가 봄)
 - `node tests/history.mjs 7`: 지난 7일 자동 검사가 걸린 시간과 "됐다 안 됐다" 한 검사

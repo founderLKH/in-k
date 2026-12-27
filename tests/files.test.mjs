@@ -89,8 +89,33 @@ test('the guides on entry papers, studying and driving are in every language', (
   for (const l of LANGS.filter(l => !['ko', 'zh', 'tw'].includes(l))) { const d = json(`app/lang/${l}.json`).d, none = said.filter(x => !d[x]); assert.deepEqual(none, [], `${l}: no translation`); for (const x of said) for (const n of x.match(/\d[\d,]*\d|\d/g) || []) assert.ok(d[x].includes(n), `${l}: ${n} is missing in "${d[x]}"`); }
 });
 
+test('every homepage shows the way to the guides, keeps its four promises and says where notes stay', () => {
+  const app = read('app/app.js'), speak = new Set([...app.slice(app.indexOf('const TRTO'), app.indexOf('const TRSAY')).matchAll(/\['(\w+)'/g)].map(m => m[1])); for (const m of app.slice(app.indexOf('const MORE'), app.indexOf('const TRTO')).matchAll(/\['(\w+)','[^']+','[^']+'/g)) speak.add(m[1]);
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) {
+    const h = read(f); for (const to of ['travel-entry', 'airport', 'rail', 'trash', 'living-arc', 'living-study', 'living-work', 'living-tax', 'living-drive', 'numbers', 'need-lost', 'need-care', 'need-job', 'need-house', 'words']) assert.match(h, new RegExp(`href="[^"]*app/#${to}"`), `${f}: no way to #${to}`);
+    const vows = h.match(/<ul class="vows">(.*?)<\/ul>/s)[1]; for (const p of ['p1', 'p2', 'p3', 'p4']) assert.ok(vows.includes(`data-k="${p}"`), `${f}: ${p} is not shown`);
+    assert.match(h, /data-k="keep"[^>]*>[^<]{30,}</, `${f}: nothing about where notes stay`); const many = h.match(/data-k="u_tr28">([^<]+)</)[1]; assert.ok(many.includes(String(speak.size)), `${f}: "${many}" but the translator has ${speak.size}`);
+  }
+});
+
+test('every homepage answers the common questions and marks its own language', () => {
+  for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
+    const h = read(f); for (let i = 1; i <= 8; i++) { const d = h.match(new RegExp(`<details id="q${i}">(.*?)</details>`, 's')); assert.ok(d, `${f}: question ${i}`); assert.match(d[1], /data-k="q\d"[^>]*>[^<]{4,}</); assert.match(d[1], /data-k="a\d"[^>]*>[^<]{15,}</, `${f}: answer ${i}`); }
+    assert.match(h, /href="#q5"/, `${f}: the numbers do not say where they come from`); assert.equal((h.match(/ aria-current="?page/g) || []).length, 1, f); assert.equal((h.match(/<div class="wrap tongues">.*?<\/div>/s)[0].match(/<a /g) || []).length, 16, f);
+  }
+});
+
+test('every guide for a problem has an official page, a number to call, Korean to show, and its source written down', () => {
+  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const LIVING')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 4);
+  for (const g of guides) {
+    const id = g.slice(0, g.indexOf("'")), urls = [...g.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]), tels = [...g.match(/\['tel',\[(.*?)\]\]\]/s)[1].matchAll(/\['([\d-]{3,9})',\[/g)].map(m => m[1]);
+    assert.ok(urls.length > 0 && urls.every(u => /^https:\/\/[\w.-]+\.(go|or)\.kr(\/|$)/.test(u)), `${id}: ${urls}`); assert.ok(tels.length > 1, `${id}: ${tels}`); assert.ok((g.match(/\['say',/g) || []).length > 2, id);
+    for (const x of [...urls, ...tels]) assert.ok(src.includes(x), `${id}: ${x} is not in docs/SOURCES.md`);
+  }
+});
+
 test('the privacy text says the same in Korean, English, Khmer and Burmese', () => {
-  const parts = html => Object.fromEntries([...html.matchAll(/<article lang="(\w+)"[^>]*>(.*?)<\/article>/gs)].map(m => [m[1], [...m[2].matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/gs)].map(x => x[2].replace(/<[^>]+>/g, ' ').replace('koica710047@gmail.com', '').trim())]));   // the address is written in by script on privacy.html
+  const parts = html => Object.fromEntries([...html.matchAll(/<article lang="(\w+)"[^>]*>(.*?)<\/article>/gs)].map(m => [m[1], [...m[2].matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/gs)].map(x => x[2].replace(/<[^>]+>/g, ' ').replace(/\S+@\S+/g, '').trim())]));   // the address is written in by script on privacy.html
   const all = parts(read('privacy.html')); assert.deepEqual(Object.keys(all), ['ko', 'en', 'km', 'my']);
   const facts = t => [...new Set(t.match(/\d+|Munger|Google|GitHub|Firebase|Gmail|LLC|\bIP\b/g) || [])].sort();
   for (const l of ['km', 'my']) {

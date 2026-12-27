@@ -247,7 +247,7 @@ ol{padding-inline-start:1.4em;margin:12px 0 0}ol li{padding-block:5px}
 <div class="in" style="padding-top:26px"><h2 data-t="help">Find it in Korea</h2><div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="find" type="search" autocomplete="off" enterkeyhint="search" maxlength="60"></div></div>
 <div class="in" id="fout" aria-live="polite" hidden></div>
 <div id="hbase"><div class="in"><div class="sos" id="sos"></div><div class="tools" id="tools"></div></div>
-<div class="in block" style="padding-top:18px"><div class="seg" id="who" role="group"></div><div id="hv-travel"></div><div id="hv-living"></div></div></div>
+<div class="in block" style="padding-top:18px"><div class="seg" id="who" role="group"></div><div id="hv-travel"></div><div id="hv-living"></div><div id="hv-need"></div></div></div>
 </div>
 <div class="in block" id="hv-prep" style="padding-top:18px" hidden></div>
 <div class="in block" id="hv-nums" style="padding-top:18px" hidden><h3 data-t="vnums">Phone numbers</h3><ul class="nums" id="nums"></ul><p class="note" data-t="checked">Numbers and hours checked on 26 December 2026.</p></div>
@@ -266,7 +266,7 @@ ol{padding-inline-start:1.4em;margin:12px 0 0}ol li{padding-block:5px}
 #tlist b,.sched b{display:block;font-weight:600;line-height:1.35}#tlist .to{font-weight:500}#tlist .how,.sched .how{color:var(--soft);font-size:15px}
 </style>
 <style>
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px}.seg button{min-height:56px;font-size:18px}.seg button[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:10px 0 6px}.seg button{min-height:56px;padding:6px 8px;font-size:17px;line-height:1.2}@media(max-width:480px){.seg{gap:6px}#who button{padding:6px 2px;font-size:14px}}@media(max-width:345px){#who button{font-size:13px}}.seg button[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
 .rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:16px -6px 4px;padding:0;list-style:none}
 .rail li{position:relative;padding-top:26px;text-align:center;font-size:12px;line-height:1.25;color:var(--soft);overflow-wrap:normal;word-break:keep-all}
 .rail li::before{content:"";position:absolute;top:8px;inset-inline-start:calc(-50% + 7px);inset-inline-end:calc(50% + 7px);height:4px;background:var(--line)}
@@ -340,7 +340,7 @@ ol{padding-inline-start:1.4em;margin:12px 0 0}ol li{padding-block:5px}
 .calc{background:var(--jade);border-radius:4px;padding:14px 16px;margin-top:12px}.calc h4{margin-top:0}.calc .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.calc label{font-size:14px;line-height:1.3;display:grid;align-content:space-between;gap:4px}.calc select{font:inherit;width:100%;min-height:46px;border-radius:4px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);padding:0 8px}.calc output{display:block;margin-top:12px;font-weight:500}
 .show{border-top:1px solid var(--line);padding:18px 0}.show:first-of-type{border-top:0}.show .big{font:400 21px/1.5 "Song Myung","Nanum Myeongjo",serif;background:var(--jade);border-radius:4px;padding:14px 16px;margin-top:10px}.show p{margin-top:10px}.show .chips{margin-bottom:0}
 #card{position:fixed;inset:0;z-index:50;background:#fffdf6;color:#1b1613;display:flex;flex-direction:column;padding:16px max(18px,env(safe-area-inset-left,0px)) 20px;overflow-y:auto}
-#card .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px double #a3301e;padding-bottom:12px}#card .bar span{font-size:15px;font-weight:600;color:#a3301e}#card button{background:#fff;color:#1b1613;border-color:#c9bda6}
+#card .bar{display:flex;align-items:center;gap:8px;border-bottom:3px double #a3301e;padding-bottom:12px}#card .bar span{margin-inline-end:auto;font-size:15px;font-weight:600;color:#a3301e}#card button{background:#fff;color:#1b1613;border-color:#c9bda6}
 #card .msg{flex:1;display:grid;align-content:center;font:400 clamp(27px,7.6vw,44px)/1.55 "Song Myung","Nanum Myeongjo",Batang,serif;padding:22px 0;max-width:22em;margin-inline:auto;width:100%}
 #card small{font-size:14px;line-height:1.5;color:#5d5247;border-top:1px solid #d8ccb4;padding-top:12px}
 .give{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}.give .dots{margin-top:6px}
@@ -358,7 +358,7 @@ nav::before{content:"";position:absolute;inset:auto 0 100%;height:18px;backgroun
 nav{position:relative;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid #262b30;background:var(--bg);padding:4px max(8px,calc(50vw - 340px)) max(6px,env(safe-area-inset-bottom,0px))}
 nav button{border:0;background:none;padding:6px 2px;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);line-height:1.2}
 nav button[aria-current]{color:var(--acc);font-weight:600}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:4px;padding:10px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}
+#toast{z-index:60;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:4px;padding:10px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}
 #toast button{min-height:32px;padding:2px 10px;background:none;border-color:currentColor}
 </style>
 <style>

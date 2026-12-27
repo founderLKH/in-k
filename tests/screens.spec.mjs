@@ -36,12 +36,27 @@ test.describe('settings.js', () => {
   });
 });
 
+test('the homepage opens an answer by its address and by the link under the numbers', async ({ page, site }) => {
+  await page.goto(site + '#q7'); await expect(page.locator('#q7 p')).toBeVisible(); await expect(page.locator('#q1 p')).toBeHidden(); await page.locator('#src').click(); await expect(page.locator('#q5 p')).toBeVisible();
+  for (const l of ['ko', 'ar']) { await page.goto(site); await page.selectOption('#lang', l); await page.locator('#q1 summary').click(); await expect(page.locator('#q1 p')).toBeVisible(); await fits(page, 'home questions ' + l); }
+});
+
 test.describe('app', () => {
   for (const l of ['en', 'ko', 'ar']) for (const v of Object.keys(VIEWS)) test(`${l} ${v}: opens and fits the phone`, async ({ page, site }) => { await open(page, site, v, l); await expect(page.locator('#lang')).toHaveValue(l); await expect.poll(async () => (await page.locator(VIEWS[v]).innerText()).trim().length).toBeGreaterThan(20); if (v === 'join') await expect(page.locator('#j-google')).toBeVisible(); await fits(page, `${l} ${v}`); });
-  for (const [at, links] of [['travel-entry', ['www.k-eta.go.kr', 'www.e-arrivalcard.go.kr']], ['living-study', ['www.topik.go.kr', 'www.studyinkorea.go.kr']], ['living-drive', ['www.safedriving.or.kr']]]) test(`${at}: opens by its address in every language and leads to the official pages`, async ({ page, site }) => {
+  for (const [at, links] of [['travel-entry', ['www.k-eta.go.kr', 'www.e-arrivalcard.go.kr']], ['living-study', ['www.topik.go.kr', 'www.studyinkorea.go.kr']], ['living-drive', ['www.safedriving.or.kr']], ['need-lost', ['minwon24.police.go.kr', 'www.hikorea.go.kr']], ['need-care', ['www.e-gen.or.kr']], ['need-job', ['labor.moel.go.kr', 'ai.moel.go.kr']], ['need-house', ['www.myhome.go.kr/hws/portal/cont/selectHouseMediationProcedures.do']]]) test(`${at}: opens by its address in every language and leads to the official pages`, async ({ page, site }) => {
     await page.goto(`${site}app/#${at}`); const row = page.locator('#row-' + at.split('-')[1]), pane = page.locator('.pane'), seen = new Set();
     for (const l of LANGS) { if (l !== 'en') await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('html')).not.toHaveClass(/tl/); await expect(row).toHaveAttribute('aria-expanded', 'true'); for (const h of links) await expect(pane.locator(`a[href="https://${h}"]`)).toBeVisible(); await fits(page, `${l} ${at}`); seen.add(await pane.innerText()); }
     expect(seen.size).toBe(LANGS.length);
+  });
+  test('words people use when something is wrong lead to the right guide', async ({ page, site }) => {
+    for (const [l, list] of [['en', [['lost passport', 'lost'], ['lost wallet', 'lost'], ['pharmacy at night', 'care'], ['unpaid salary', 'job'], ['deposit not returned', 'house']]], ['ko', [['지갑 분실', 'lost'], ['임금체불', 'job'], ['심야약국', 'care'], ['보증금 집주인', 'house']]], ['vi', [['bị mất ví', 'lost'], ['nợ lương', 'job']]], ['ru', [['не платят', 'job']]]]) {
+      await open(page, site, 'help'); await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', l); await expect(page.locator('html')).not.toHaveClass(/tl/); for (const [q, id] of list) { await page.locator('#find').fill(q); const hit = page.locator('#fout li').first(); await expect(hit, `${l}: ${q}`).toBeVisible(); await quiet(page); await hit.locator('button').click(); await expect(page.locator('#row-' + id), `${l}: ${q}`).toHaveAttribute('aria-expanded', 'true'); await expect(page).toHaveURL(new RegExp(`#need-${id}$`)); }
+    }
+  });
+  test('a Korean sentence can be shown in big letters, copied and closed, and the numbers can be called', async ({ page, site }) => {
+    await page.goto(site + 'app/#need-lost'); await expect(page.locator('.pane a[href="tel:15771234"]')).toBeVisible(); const big = page.getByRole('button', { name: 'Show it big: 지갑을 잃어버렸어요.' }); await big.click();
+    const card = page.getByRole('dialog'); await expect(card.locator('.msg')).toHaveText('지갑을 잃어버렸어요.'); await expect(card.getByRole('button', { name: 'Copy' })).toBeVisible(); await fits(page, 'big card'); await card.getByRole('button', { name: 'Close' }).click(); await expect(card).toHaveCount(0); await expect(big).toBeFocused();
+    await page.locator('#who button', { hasText: 'Living here' }).click(); await expect(page.locator('#hv-need')).toBeHidden(); await expect(page.locator('#hv-living')).toBeVisible(); await page.locator('#who button', { hasText: 'Need help' }).click(); await expect(page.locator('#hv-need')).toBeVisible();
   });
   test('the notice about the closed arrival card site goes away by itself', async ({ page, context, site }) => {
     for (const [day, n] of [['2027-01-06T23:00:00+09:00', 1], ['2027-01-07T00:30:00+09:00', 0]]) { await context.clock.setFixedTime(new Date(day)); await page.goto('about:blank'); await page.goto(`${site}app/#travel-entry`); await expect(page.locator('#row-entry')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane').getByText('closed for maintenance')).toHaveCount(n); }

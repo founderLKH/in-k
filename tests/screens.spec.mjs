@@ -36,6 +36,17 @@ test.describe('settings.js', () => {
   });
 });
 
+test('help is on the first screen, and today shows the weather of the day and the word of the app', async ({ page, context, site }) => {
+  const word = page.locator('#wotd .say1'), sky = page.locator('.sky li');
+  for (const l of ['', 'ko/', 'ar/']) { await page.goto(site + l); for (const i of [0, 1, 2]) await expect(page.locator('.sos a').nth(i)).toBeInViewport({ ratio: 1 }); await expect(word).toHaveText(/[가-힣]/); await expect(sky).toHaveCount(3); await expect(sky.first()).toContainText(/\d°/); await fits(page, 'today ' + l); }
+  for (const days of [0, 1, 9]) { await context.clock.setFixedTime(new Date(+NOON + days * 864e5)); await page.goto('about:blank'); await page.goto(site); await expect(word).toHaveText(/[가-힣]/); await expect(sky).toHaveCount(days < 3 ? 3 : 0); const said = await word.innerText(); await page.goto(site + 'app/#today'); await expect(page.locator('#wotd')).toContainText(said); }
+});
+test('IN-K and every guide can be sent to a friend, without the language of the sender', async ({ page, context, site }) => {
+  await page.addInitScript(() => { window.sent = []; Object.defineProperty(navigator, 'share', { configurable: true, value: async x => { window.sent.push(x.url); } }); });
+  await page.goto(site + 'ko/'); await page.locator('#share').click(); await expect.poll(() => page.evaluate(() => window.sent)).toEqual([site]);
+  await page.goto(site + 'app/#living-arc'); await page.locator('.pane .share').click(); await expect.poll(() => page.evaluate(() => window.sent)).toEqual([site + 'app/#living-arc']);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']); await page.addInitScript(() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })); await page.goto(site); await page.locator('#share').click(); await expect(page.locator('#share')).toHaveText('Link copied'); expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(site); await expect(page.locator('#share')).toHaveText('Send IN-K to a friend');
+});
 test('the homepage opens an answer by its address and by the link under the numbers', async ({ page, site }) => {
   await page.goto(site + '#q7'); await expect(page.locator('#q7 p')).toBeVisible(); await expect(page.locator('#q1 p')).toBeHidden(); await page.locator('#src').click(); await expect(page.locator('#q5 p')).toBeVisible();
   for (const l of ['ko', 'ar']) { await page.goto(site); await page.selectOption('#lang', l); await page.locator('#q1 summary').click(); await expect(page.locator('#q1 p')).toBeVisible(); await fits(page, 'home questions ' + l); }

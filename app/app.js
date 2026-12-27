@@ -1444,6 +1444,12 @@ function blocks(list) {
   }
   return p;
 }
+// The address has no language in it: the friend's own app picks theirs
+function withShare(pane, hash, title) {
+  const r = el('div', 'row'), b = el('button', '', tri('Send this to a friend', '친구에게 보내기', '发给朋友')), url = 'https://founderlkh.github.io/in-k/app/#' + hash; b.className = 'share';
+  b.onclick = async () => { try { if (navigator.share) { await navigator.share({title: 'IN-K', text: title, url}); return; } } catch (e) { if (e && e.name === 'AbortError') return; } copyText(url, 1); };
+  r.append(b); pane.append(r); return pane;
+}
 function openList(list, name, body, small, num) {
   const ul = el('ul', 'rowset');
   list.forEach((x, i) => { const li = el('li'), h = el('button', 'rowhead'), id = name(x).id, on = gOpen === id, d = el('span'); h.id = 'row-' + id; if (num) h.append(el('i', '', i + 1)); else h.style.gridTemplateColumns = 'minmax(0,1fr) 22px'; const b = el('b', small ? 'sm' : '', name(x).n); d.append(b); if (name(x).s) d.append(el('small', '', name(x).s)); h.append(d); h.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7l6 6 6-6"/></svg>'); h.setAttribute('aria-expanded', on);
@@ -1501,8 +1507,8 @@ function drawPrep() {
 function drawGuides() {
   const tr = $('hv-travel'), lv = $('hv-living'), cd = $('hv-cards'), g = x => ({id:x.id, n:tri(...x.n), s:tri(...x.s)});
   const cp = el('button', '', tri('Copy the whole guide', '전체 안내 복사 (영어)', '复制整篇指南（英文）')); cp.onclick = () => copyText(GUIDE_POST); const row = el('div', 'row'); row.append(cp);
-  tr.replaceChildren(prepCard(), sheet(), openList(TRAVEL, g, x => blocks(x.b)), ...(HOST ? [row] : []), checked());
-  lv.replaceChildren(openList(LIVING, g, x => blocks(x.b)), checked()); $('hv-need').replaceChildren(openList(NEED, g, x => blocks(x.b)), el('p', 'note', tri('Checked on 28 December 2026. Rules and prices change, so look at the official page too.','2026년 12월 28일에 확인했어요. 규칙과 요금은 바뀌니 공식 안내도 확인하세요.','于2026年12月28日确认。规定和价格会变，也请查看官方信息。')));
+  tr.replaceChildren(prepCard(), sheet(), openList(TRAVEL, g, x => withShare(blocks(x.b), 'travel-' + x.id, tri(...x.n))), ...(HOST ? [row] : []), checked());
+  lv.replaceChildren(openList(LIVING, g, x => withShare(blocks(x.b), 'living-' + x.id, tri(...x.n))), checked()); $('hv-need').replaceChildren(openList(NEED, g, x => withShare(blocks(x.b), 'need-' + x.id, tri(...x.n))), el('p', 'note', tri('Checked on 28 December 2026. Rules and prices change, so look at the official page too.','2026년 12월 28일에 확인했어요. 규칙과 요금은 바뀌니 공식 안내도 확인하세요.','于2026年12月28日确认。规定和价格会变，也请查看官方信息。')));
   const all = el('button', '', tri('Copy all six cards for a post', '카드 6장 모두 복사 (게시글용)', '复制全部六张（发帖用）')), ar = el('div', 'row'); all.onclick = () => copyText('\u{1F4F1} [Save to Phone] Korea Restaurant Flashcards (Show to Staff!)\n\n' + CARDS.map((c, i) => (i + 1) + '. ' + c.n[0] + '\nEnglish: ' + (c.pick ? c.e.replace('{}', '[Peanuts / Tree Nuts / Shellfish / Eggs / Dairy / Wheat-Gluten]') : c.e) + '\n한국어: "' + (c.pick ? c.k.replace('{}', '[땅콩 / 견과류 / 갑각류(새우·게) / 계란 / 우유 / 밀가루(글루텐)]') : c.k) + '"').join('\n\n') + '\n\n\u{1F4F1} Pro-Tip: Screenshot the cards you need and save them in a "Korea Food" folder on your phone so you can pull them up offline in 2 seconds! Need a custom translation for another allergy or diet? Comment below and our local hosts will translate it for you! \u{1F447}\u{1F4AC}'); ar.append(all);
   cd.replaceChildren(el('h3', '', tri('Cards to show restaurant staff', '식당 직원에게 보여 주는 카드', '给餐厅店员看的卡片')), Object.assign(el('p', '', tri('Show the card to the staff. A screenshot works without internet.', '카드를 직원에게 보여 주세요. 캡처해 두면 인터넷 없이도 쓸 수 있어요.', '把卡片给店员看。截图后没有网络也能用。')), {style:'margin-top:6px'}), ...CARDS.map(c => {
     const b = el('div', 'show'), k = el('div', 'big', cardKo(c)), m = el('p', '', S.lang === 'ko' ? '' : isZh() ? cardZh(c) : S.lang === 'en' ? cardEn(c) : cardTx(c)), r = el('div', 'row'), s = el('button', 'main', tri('Show it big', '크게 보기', '放大显示')), y = el('button', '', t('listen')), q = el('button', '', t('cp')), ok = () => { if (c.pick && !S.al.length) { toast(tri('Choose your allergy first.', '알레르기를 먼저 골라 주세요.', '请先选择过敏原。')); return false; } return true; }; k.lang = 'ko'; b.id = 'show-' + c.id; b.append(el('h4', '', tri(...c.n))); b.firstChild.style.cssText = 'margin:0;font-size:17px';

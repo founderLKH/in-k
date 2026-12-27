@@ -105,6 +105,16 @@ test('every homepage answers the common questions and marks its own language', (
   }
 });
 
+test('every homepage has help at the top, says why it was made, and knows today in its own language', () => {
+  const app = read('app/app.js'), why = new Set();
+  for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
+    const h = read(f), top = h.slice(0, h.indexOf('<main id="home">')); for (const to of ['tel:119', 'tel:112']) assert.ok(top.includes(`href="${to}"`), `${f}: ${to} is not at the top`); assert.match(top, /href="[^"]*app\/#need"/, f); assert.match(h.slice(h.indexOf('<footer')), /href="tel:1330"/, f);
+    const s = h.match(/data-k="story">([^<]{40,})</); assert.ok(s, `${f}: no story`); assert.ok(s[1].includes('IN-K')); why.add(s[1]);
+    const d = json(`today/${l}.json`); assert.deepEqual(Object.keys(d.w).sort(), ['c', 'h', 'm', 'o', 'p', 'r', 's']); assert.deepEqual(d.c.map(x => x[0]), ['서울', '부산', '제주']); assert.ok(d.k.length > 15, l); for (const k of d.k) { assert.equal(k.length, 3); assert.match(k[0], /[가-힣]/); assert.ok(app.includes(`'${k[0]}'`), `${l}: ${k[0]} is not in the app`); }
+  }
+  assert.equal(why.size, 16);
+});
+
 test('every guide for a problem has an official page, a number to call, Korean to show, and its source written down', () => {
   const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const LIVING')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 4);
   for (const g of guides) {

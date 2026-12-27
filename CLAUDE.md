@@ -13,6 +13,8 @@
 | 앱의 틀과 모양 | `app/index.html` |
 | 앱의 다른 언어 | `app/lang/*.json` (영어 문장이 열쇠, 번역이 값) |
 | 홈페이지 | `index.html`과 언어 폴더 15개의 `index.html` (글은 모든 파일의 `const T=` 안에도 있음) |
+| 홈페이지의 '오늘' | 날씨는 `app/weather.json`, 오늘의 한국어는 `today/*.json` (앱의 `WORDS`와 순서가 같아야 함) |
+| 운영자가 만든 이유 | 홈페이지의 `story`. 운영자가 한 말이므로 뜻을 바꾸거나 보태지 않기 |
 | PDF 받는 페이지 | `cheatsheet/index.html` |
 | 개인정보 안내 | `privacy.html` (한국어, 영어, 캄보디아어, 미얀마어를 함께, 시작한 날도 고치기). `km/index.html`과 `my/index.html` 안에도 같은 글이 있음 |
 | 날씨 | `app/weather.json` 은 매일 아침 예약 작업이 바꿈. 손대지 않기 |

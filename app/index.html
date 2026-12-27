@@ -2,7 +2,7 @@
 <html lang="en" data-tab="today">
 <head>
 <meta charset="utf-8">
-<title>IN-K app: a guide to Korea in 14 languages</title>
+<title>IN-K app: a guide to Korea in 16 languages</title>
 <meta name="claude:search" content="IN-K (first called Our Haru): everything in Korea for foreign residents, travelers and Korean friends. One search box finds travel guides (maps, money, SIM, taxis, delivery), living guides (residence card, bank, housing, clinics, visas), where to eat in 12 cities, restaurant cards, trash sorting, Korean phrases and help numbers. Also community boards, events, meetups, badges, a three-step join screen, subway and train timetables, buses between cities, airport routes, trash days for 230 towns, translator, daily weather map, diary. English, Korean, Simplified Chinese (中文).">
 <meta name="description" content="Weather, trash days for 230 towns, subway and train timetables, buses between cities, places to eat, airport routes, help numbers and everyday Korean for travelers and foreign residents in Korea.">
 <link rel="canonical" href="https://founderlkh.github.io/in-k/app/">
@@ -413,8 +413,11 @@ nav button[aria-current]{color:var(--acc);font-weight:600}
 :root:is([lang=vi],[lang=ru],[lang=mn],[lang=uz]) body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}:root:is([lang=vi],[lang=ru],[lang=mn],[lang=uz]){--head:"Noto Serif",Georgia,"Times New Roman",serif}
 :root[lang=th] body{font-family:"Noto Sans Thai","Sukhumvit Set",Thonburi,"Leelawadee UI",system-ui,sans-serif;line-height:1.7}:root[lang=th]{--head:"Noto Serif Thai","Noto Sans Thai",Thonburi,serif}
 :root[lang=ne] body{font-family:"Noto Sans Devanagari","Kohinoor Devanagari",Mangal,system-ui,sans-serif;line-height:1.7}:root[lang=ne]{--head:"Noto Serif Devanagari","Noto Sans Devanagari","Kohinoor Devanagari",serif}
-:root:is([lang=ja],[lang=vi],[lang=ru],[lang=mn],[lang=uz],[lang=th],[lang=ne]) :is(h2,h3){font-weight:600;line-height:1.35}:root:is([lang=ja],[lang=vi],[lang=ru],[lang=mn],[lang=uz],[lang=th],[lang=ne]) h2{font-size:clamp(22px,5vw,29px)}
-:root:is([lang=ja],[lang=vi],[lang=ru],[lang=mn],[lang=uz],[lang=th],[lang=ne]) :is(.rowhead b,#wcity){font-weight:600}
+:root[lang=km] body{font-family:"Noto Sans Khmer","Khmer Sangam MN","Khmer UI","Leelawadee UI",system-ui,sans-serif;line-height:1.75;overflow-wrap:break-word}:root[lang=km]{--head:"Noto Serif Khmer","Noto Sans Khmer","Khmer MN",serif}
+:root[lang=my] body{font-family:"Noto Sans Myanmar","Myanmar Sangam MN","Myanmar Text",Padauk,system-ui,sans-serif;line-height:1.85;overflow-wrap:break-word}:root[lang=my]{--head:"Noto Serif Myanmar","Noto Sans Myanmar","Myanmar MN",serif}
+:root:is([lang=km],[lang=my]) :is(h1,h2,h3,button,select,.btn){line-height:1.6}
+:root:is([lang=ja],[lang=vi],[lang=ru],[lang=mn],[lang=uz],[lang=th],[lang=ne],[lang=km],[lang=my]) :is(h2,h3){font-weight:600;line-height:1.35}:root:is([lang=ja],[lang=vi],[lang=ru],[lang=mn],[lang=uz],[lang=th],[lang=ne],[lang=km],[lang=my]) h2{font-size:clamp(22px,5vw,29px)}
+:root:is([lang=ja],[lang=vi],[lang=ru],[lang=mn],[lang=uz],[lang=th],[lang=ne],[lang=km],[lang=my]) :is(.rowhead b,#wcity){font-weight:600}
 :root[lang=ja] #nav button{white-space:nowrap;letter-spacing:-.04em}:root[lang=ja] #nav span{white-space:nowrap}#trmore{grid-column:span 2}
 @media(max-width:400px){.wdays .deg{font-size:19px;letter-spacing:-.02em}}
 </style>

@@ -9,7 +9,7 @@ import { ROOT, LIVE } from './server.mjs';
 const SKIP = new Set(['.git', '.github', '.claude', 'node_modules', 'tests', 'docs']);
 const all = (d = ROOT) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => SKIP.has(e.name) ? [] : e.isDirectory() ? all(path.join(d, e.name)) : [path.relative(ROOT, path.join(d, e.name)).split(path.sep).join('/')]);
 const files = all(), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), json = f => JSON.parse(read(f));
-const pages = files.filter(f => f.endsWith('.html')), LANGS = ['ar', 'fil', 'id', 'ja', 'ko', 'mn', 'ne', 'ru', 'th', 'tw', 'uz', 'vi', 'zh'];
+const pages = files.filter(f => f.endsWith('.html')), LANGS = ['ar', 'fil', 'id', 'ja', 'km', 'ko', 'mn', 'my', 'ne', 'ru', 'th', 'tw', 'uz', 'vi', 'zh'];
 const inline = f => [...read(f).matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 
 test('every script can be read by a browser', () => {
@@ -69,11 +69,11 @@ test('no link on our pages leads to a missing file', () => {
   assert.deepEqual(lost, []);
 });
 
-test('the 14 homepages run the same code', () => {
+test('all homepages run the same code', () => {
   const main = inline('index.html').at(-1); for (const l of LANGS) assert.equal(inline(`${l}/index.html`).at(-1), main, `${l}/index.html is different`);
 });
 
-test('the first words count what is really in the app, in all 14 languages', () => {
+test('the first words count what is really in the app, in every language', () => {
   const routes = new Set(Object.entries(json('app/bus.json').r).flatMap(([from, to]) => Object.keys(to).map(x => [from, x].sort().join('>')))).size, towns = (read('app/app.js').match(/\{"s":"[^"]+","n":"[^"]+","e":"/g) || []).length;
   for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const lead = read(f).match(/<p data-k="lead"[^>]*>([^<]+)</)[1]; for (const n of [towns, routes, LANGS.length + 1]) assert.match(lead, new RegExp(`(?<!\\d)${n}(?!\\d)`), `${f} should say ${n}: "${lead}"`); }
 });
@@ -82,7 +82,7 @@ test('the description for search engines is one short text, not three', () => {
   for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const d = (read(f).match(/<meta name="description" content="([^"]+)"/) || [])[1] || ''; assert.ok(d.length > 20 && d.length <= 200, `${f}: ${d.length} letters`); }
 });
 
-test('the guides on entry papers, studying and driving are in all 14 languages', () => {
+test('the guides on entry papers, studying and driving are in every language', () => {
   const app = read('app/app.js'), said = [];
   for (const id of ['entry', 'study', 'drive']) { const parts = app.split(`\n {id:'${id}'`).slice(1).map(x => x.split('\n {id:')[0]); assert.ok(parts.length, id); for (const x of parts) for (const m of x.matchAll(/\['((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)'\]/g)) said.push(m[1].replaceAll('\\u2019', '\u2019')); }
   assert.ok(said.length > 60, `only ${said.length} sentences found`);

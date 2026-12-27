@@ -46,7 +46,7 @@ test.describe('app', () => {
   test('the notice about the closed arrival card site goes away by itself', async ({ page, context, site }) => {
     for (const [day, n] of [['2027-01-06T23:00:00+09:00', 1], ['2027-01-07T00:30:00+09:00', 0]]) { await context.clock.setFixedTime(new Date(day)); await page.goto('about:blank'); await page.goto(`${site}app/#travel-entry`); await expect(page.locator('#row-entry')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane').getByText('closed for maintenance')).toHaveCount(n); }
   });
-  test('all 14 languages load one after another', async ({ page, site }) => {
+  test('all languages load one after another', async ({ page, site }) => {
     await open(page, site, 'today'); const seen = new Set();
     for (const l of [...LANGS.slice(1), 'en']) { await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('html')).not.toHaveClass(/tl/); await quiet(page); seen.add(await page.locator('#nav').innerText()); await fits(page, l); }
     expect(seen.size).toBeGreaterThanOrEqual(13);

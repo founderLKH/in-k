@@ -25,5 +25,5 @@ window.INK_SET = {
   mail: "https://script.google.com/macros/s/AKfycbzJQAJAKFYjrxQGMCQE1HdQ0P7Zas8tMbuy_2J3dunA_LATfG06GujtTCEO6pjCwKVT/exec",
 
   // 6. 방문자 수를 세는 주소. 비어 있으면 세지 않습니다. (Claude가 넣습니다)
-  visits: ""
+  visits: "https://script.google.com/macros/s/AKfycbxQA8DWT9BgVUL-u6ZV3T-r4H6R4G1JnGpMg5SwhfA5TjG7ciCFRZvIMIUOxM3yBF72/exec"
 };

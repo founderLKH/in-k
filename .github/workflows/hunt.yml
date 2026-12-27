@@ -1,0 +1,37 @@
+# 매주 월요일 아침, 같은 검사를 20번씩 되풀이해 "됐다 안 됐다" 하는 검사를 찾습니다. 공개에는 영향이 없습니다.
+name: 흔들리는 검사 찾기
+on:
+  schedule:
+    - cron: '23 21 * * 0'          # 월요일 06:23 (한국 시간)
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hunt:
+    name: 되풀이 (${{ matrix.part }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: hunt-screens, run: --project=screens --repeat-each=20 --workers=5 --timeout=60000 }
+          - { part: hunt-speed, run: --project=speed --repeat-each=3 }
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
+      - run: npx playwright test --retries=0 ${{ matrix.run }}
+        env:
+          PART: ${{ matrix.part }}

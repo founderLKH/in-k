@@ -1,0 +1,12 @@
+{
+  "name": "in-k-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "files": "node --test files.test.mjs",
+    "screens": "playwright test",
+    "test": "npm run files && npm run screens",
+    "serve": "node server.mjs"
+  },
+  "devDependencies": { "@playwright/test": "1.63.0" }
+}

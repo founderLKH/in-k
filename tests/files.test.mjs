@@ -1,0 +1,72 @@
+// Checks that need no browser: they read the files themselves and finish in about a second.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { ROOT, LIVE } from './server.mjs';
+
+const SKIP = new Set(['.git', '.github', '.claude', 'node_modules', 'tests', 'docs']);
+const all = (d = ROOT) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => SKIP.has(e.name) ? [] : e.isDirectory() ? all(path.join(d, e.name)) : [path.relative(ROOT, path.join(d, e.name)).split(path.sep).join('/')]);
+const files = all(), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), json = f => JSON.parse(read(f));
+const pages = files.filter(f => f.endsWith('.html')), LANGS = ['ar', 'fil', 'id', 'ja', 'ko', 'mn', 'ne', 'ru', 'th', 'tw', 'uz', 'vi', 'zh'];
+const inline = f => [...read(f).matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+
+test('every script can be read by a browser', () => {
+  for (const f of files.filter(f => f.endsWith('.js'))) assert.doesNotThrow(() => new vm.Script(read(f), { filename: f }), f);
+  for (const f of pages) inline(f).forEach((s, i) => assert.doesNotThrow(() => new vm.Script(s, { filename: `${f} script ${i + 1}` })));
+});
+
+test('settings.js: the operator can edit it safely', () => {
+  const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); const s = w.INK_SET; assert.ok(s, 'INK_SET is missing');
+  const web = (v, what) => assert.ok(v === '' || /^https:\/\/\S+$/.test(v), `${what} must start with https:// or be empty, but is "${v}"`);
+  web(s.notice.link, 'notice link'); web(s.group, 'group'); web(s.mail, 'mail'); for (const k in s.sns) web(s.sns[k], k);
+  for (const k in s.partners) if (s.partners[k] !== '') { assert.ok(Array.isArray(s.partners[k]) && s.partners[k].length === 2 && s.partners[k][1], `partner ${k} needs [address, words]`); web(s.partners[k][0], `partner ${k}`); }
+});
+
+test('weather.json: complete and believable', () => {
+  const w = json('app/weather.json'), cities = Object.entries(w.c); assert.match(w.at, /^20\d\d-\d\d-\d\dT\d\d:\d\d$/); assert.ok(cities.length >= 45, `only ${cities.length} places`);
+  for (const [n, days] of cities) for (const [low, high, rainAm, skyAm, rainPm, skyPm] of days) {
+    for (const t of [low, high]) assert.ok(t === null || (t >= -35 && t <= 42), `${n}: ${t} degrees`); if (low !== null && high !== null) assert.ok(low <= high, `${n}: low ${low}, high ${high}`);
+    for (const r of [rainAm, rainPm]) assert.ok(r === null || (r >= 0 && r <= 100), `${n}: ${r}%`); for (const s of [skyAm, skyPm]) assert.match(s, /^([cpo][hmrs]?)?$/, n);
+  }
+  for (const l of ['ko', 'en', 'zh']) assert.equal(typeof w.head[l], 'string'); for (const t of Object.values(w.head)) assert.doesNotMatch(t, /[<>]|http/);
+});
+
+test('every data file opens', () => { for (const f of files.filter(f => /\.(json|webmanifest)$/.test(f))) assert.doesNotThrow(() => json(f), f); });
+
+test('translations keep the Korean sentences and the phone numbers', () => {
+  const korean = s => s.match(/[가-힣]+/g) || [], numbers = s => s.match(/(?<![\d.,])\d{3,4}(?![\d.,년]|-\d)/g) || [];
+  for (const f of files.filter(f => /^app\/lang\/.*\.json$/.test(f))) for (const [k, v] of Object.entries(json(f).d || {})) {
+    assert.ok(typeof v === 'string' && v.trim(), `${f}: nothing for "${k}"`); if (k.startsWith('@')) continue;
+    const have = new Set(korean(v)); for (const w of korean(k)) assert.ok(have.has(w), `${f}: "${w}" is missing in "${v}"`);
+    if (/call|phone|emergenc|119|1330|1345/i.test(k)) for (const n of numbers(k)) assert.ok(v.includes(n), `${f}: ${n} is missing in "${v}"`);
+  }
+});
+
+test('no link on our pages leads to a missing file', () => {
+  const lost = [];
+  for (const f of pages) for (const [, u] of read(f).replace(/<script(?![^>]*\ssrc=)[\s\S]*?<\/script>/g, '').matchAll(/(?:src|href)="([^"]+)"/g)) {
+    let p = u.startsWith(LIVE) ? u.slice(LIVE.length) : u.startsWith('/in-k/') ? u.slice(6) : /^([a-z]+:|#|\/\/)/i.test(u) ? null : path.posix.join(path.posix.dirname(f), u); if (p === null) continue;
+    p = decodeURIComponent(p.replace(/[#?].*$/, '')); if (p === '' || p === '.' || p === './' || p.endsWith('/')) p = path.posix.join(p, 'index.html'); if (!fs.existsSync(path.join(ROOT, p))) lost.push(`${f} -> ${u}`);
+  }
+  assert.deepEqual(lost, []);
+});
+
+test('the 14 homepages run the same code', () => {
+  const main = inline('index.html').at(-1); for (const l of LANGS) assert.equal(inline(`${l}/index.html`).at(-1), main, `${l}/index.html is different`);
+});
+
+test('the site map lists pages that exist', () => {
+  const at = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]); assert.ok(at.length >= 15);
+  for (const u of at) { assert.ok(u.startsWith(LIVE), u); const p = u.slice(LIVE.length); assert.ok(fs.existsSync(path.join(ROOT, p === '' || p.endsWith('/') ? p + 'index.html' : p)), u); }
+});
+
+test('nothing private is in the files', () => {
+  const words = [[/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'a private key'], [/\bgh[pousr]_[A-Za-z0-9]{30,}/, 'a GitHub token'], [/\bAKIA[0-9A-Z]{16}\b/, 'an Amazon key'], [/"private_key"\s*:/, 'a service account'], [/(?<![\d-])(?:\+?82[- ]?)?0?10[-. ]\d{4}[-. ]\d{4}(?!\d)/, 'a mobile number']];
+  for (const f of files.filter(f => /\.(html|js|json|md|xml|webmanifest)$/.test(f) && !f.startsWith('lib/'))) for (const [re, what] of words) { const hit = read(f).match(re); assert.ok(!hit, `${f} holds ${what}`); }
+  for (const f of files) assert.doesNotMatch(f, /(^|\/)(\.env|.*\.(pem|key|p12)|credentials.*\.json|service-account.*\.json)$/, f);
+  const keys = files.filter(f => f.endsWith('.js') && !f.startsWith('lib/')).flatMap(f => (read(f).match(/AIza[\w-]{30,}/g) || []).map(k => [f, k])); assert.ok(keys.every(([f]) => f === 'config.js') && keys.length <= 1, 'a Google key outside config.js');
+});
+
+test('agreeing to e-mails is never decided for the reader', () => { for (const f of pages.concat('app/app.js').filter(f => files.includes(f))) assert.doesNotMatch(read(f), /<input[^>]*id="(mail|j-mail|ok|age)"[^>]*\schecked/, f); });

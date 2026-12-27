@@ -1,0 +1,87 @@
+import { test, expect, LANGS, NOON, fits, quiet, settings, login } from './kit.mjs';
+
+const VIEWS = { today: '#today', words: '#words', join: '#cbody', group: '#club', prep: '#help', rail: '#hv-rail', bus: '#hv-bus', airport: '#hv-air', eat: '#hv-eat', trash: '#hv-trash', cards: '#hv-cards', numbers: '#hv-nums' };
+const open = async (page, site, view, lang) => { if (lang) await page.addInitScript(l => { if (!localStorage.getItem('our-haru-v1')) localStorage.setItem('our-haru-v1', JSON.stringify({ lang: l })); }, lang); await page.goto(`${site}app/#${view}`); await expect(page.locator(VIEWS[view])).toBeVisible(); };
+
+test.describe('homepage', () => {
+  for (const l of LANGS) test(`${l}: opens, reads in its own language, fits the phone`, async ({ page, site }) => {
+    await page.goto(site + (l === 'en' ? '' : l + '/')); await expect(page.locator('h1')).toHaveText(/\S{2}/); await expect(page.locator('#lang')).toHaveValue(l);
+    await expect(page.locator('html')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${l} at ${w}`); }
+  });
+  test('choosing a language opens that page, and the app follows', async ({ page, site }) => {
+    await page.goto(site); await page.selectOption('#lang', 'ja'); await expect(page).toHaveURL(site + 'ja/'); await page.locator('.go a').first().click(); await expect(page.locator('#today')).toBeVisible(); await expect(page.locator('#lang')).toHaveValue('ja');
+  });
+  test('the blue bar shows the notice and leads where settings.js says', async ({ page, site }) => {
+    await settings(page, { notice: { en: 'Shops close for Seollal.', ko: '설날에 쉬어요.', link: 'https://example.com/n' } }); await page.goto(site); await expect(page.locator('#notice a')).toHaveText('Shops close for Seollal.'); await expect(page.locator('#notice a')).toHaveAttribute('href', 'https://example.com/n');
+    await page.goto(site + 'ko/'); await expect(page.locator('#notice')).toHaveText('설날에 쉬어요.');
+  });
+  test('the most likely next pages are fetched ahead', async ({ page, site, server }) => { server.seen.length = 0; await page.goto(site); await expect.poll(() => ['/in-k/app/', '/in-k/app/app.js', '/in-k/cheatsheet/'].filter(u => !server.seen.includes(u))).toEqual([]); });
+});
+
+test.describe('settings.js', () => {
+  for (const [name, value] of [['is empty', {}], ['is missing or broken', null]]) test(`${name}: the homepage and the app still work`, async ({ page, site }) => {
+    await settings(page, value); await page.goto(site); await expect(page.locator('h1')).toBeVisible(); await expect(page.locator('#notice')).toBeHidden(); await open(page, site, 'today'); await expect(page.locator('#notice')).toBeHidden(); await expect(page.locator('#quick')).toBeVisible();
+  });
+  test('an unsafe address is never turned into a link', async ({ page, site }) => {
+    await settings(page, { notice: { en: 'x', link: 'javascript:alert(1)' }, group: 'javascript:alert(1)', sns: { YouTube: 'javascript:alert(1)' }, partners: { esim_data: ['javascript:alert(1)', 'x'] } });
+    await page.goto(site); await expect(page.locator('h1')).toBeVisible(); await expect(page.locator('a[href^="javascript" i]')).toHaveCount(0); for (const v of ['today', 'group', 'prep']) { await open(page, site, v); await expect(page.locator('a[href^="javascript" i]')).toHaveCount(0); }
+  });
+  test('a partner link always says it is a partner link', async ({ page, site }) => {
+    await settings(page, { partners: { esim_data: ['https://example.com/e', 'Data eSIMs'] } }); await open(page, site, 'prep'); const a = page.locator('a[href="https://example.com/e"]'); await expect(a.first()).toBeVisible(); await expect(page.locator('#help')).toContainText(/Partner/); await expect(page.locator('#help')).toContainText(/commission|small fee/i);
+  });
+});
+
+test.describe('app', () => {
+  for (const l of ['en', 'ko', 'ar']) for (const v of Object.keys(VIEWS)) test(`${l} ${v}: opens and fits the phone`, async ({ page, site }) => { await open(page, site, v, l); await expect(page.locator('#lang')).toHaveValue(l); await expect.poll(async () => (await page.locator(VIEWS[v]).innerText()).trim().length).toBeGreaterThan(20); if (v === 'join') await expect(page.locator('#j-google')).toBeVisible(); await fits(page, `${l} ${v}`); });
+  test('all 14 languages load one after another', async ({ page, site }) => {
+    await open(page, site, 'today'); const seen = new Set();
+    for (const l of [...LANGS.slice(1), 'en']) { await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('html')).not.toHaveClass(/tl/); await quiet(page); seen.add(await page.locator('#nav').innerText()); await fits(page, l); }
+    expect(seen.size).toBeGreaterThanOrEqual(13);
+  });
+  test('the weather is shown on its day, the day after, and never as today when it is old', async ({ page, context, site }) => {
+    for (const days of [0, 1, 9]) { await context.clock.setFixedTime(new Date(+NOON + days * 864e5)); await page.goto('about:blank'); await open(page, site, 'today'); if (days < 3) await expect(page.locator('#wx')).toContainText(/−?\d+°/); else await expect(page.locator('#wx')).not.toContainText(/Today\s*−?\d+°/); }
+  });
+  test('odd and very long words in the search do no harm', async ({ page, site }) => {
+    await open(page, site, 'today'); await page.evaluate(() => { location.hash = 'trash'; }); await expect(page.locator('#hv-trash')).toBeVisible(); const boxes = page.locator('#hv-trash input:visible, #hv-trash select:visible'); expect(await boxes.count()).toBeGreaterThan(0);
+    const box = page.locator('#tsearch'); for (const x of ['<img src=x onerror=alert(1)>', '가'.repeat(5000), '\\', '   ', '🙂🙂', "'; --"]) { await box.fill(x); await fits(page, 'search'); } await expect(page.locator('img[src="x"]')).toHaveCount(0); await box.fill(''); await expect(page.locator('#hv-trash')).toBeVisible();
+  });
+  test('works without internet after the first visit', async ({ page, context, site }) => {
+    await open(page, site, 'today'); await page.evaluate(() => navigator.serviceWorker.ready); await expect.poll(() => page.evaluate(async () => { const c = await caches.open((await caches.keys())[0] || 'none'), k = (await c.keys()).map(r => new URL(r.url).pathname.split('/in-k/')[1]); return ['app/', 'app/app.js', 'app/weather.json', 'config.js'].filter(x => !k.includes(x)); })).toEqual([]);
+    await context.setOffline(true); await page.reload(); await expect(page.locator('#quick')).toBeVisible(); await expect(page.locator('#wx')).toContainText(/°/); await context.setOffline(false);
+  });
+});
+
+test.describe('joining', () => {
+  const begin = async (page, site, o) => { const sent = await login(page, o); await open(page, site, 'join'); await expect(page.locator('#j-google')).toBeVisible(); return sent; };
+  test('no box is ticked beforehand, and the promises are needed', async ({ page, site }) => {
+    await begin(page, site); for (const id of ['#j-age', '#j-rules', '#j-mail']) await expect(page.locator(id)).not.toBeChecked(); await page.click('#j-google'); await expect(page.locator('#toast')).toContainText('tick both promises'); await expect(page.locator('#j-google')).toBeVisible();
+  });
+  const member = async page => { await page.check('#j-age'); await page.check('#j-rules'); await page.click('#j-google'); await expect(page.locator('#cbody')).toContainText('mina@example.com'); await page.getByRole('button', { name: 'I am visiting, or planning to' }).click(); };
+  const finish = async page => { await page.getByRole('button', { name: 'Finish' }).click(); await expect(page.locator('#cbody')).toContainText('Welcome to IN-K!'); };
+  test('joining works without agreeing to e-mails, and none is asked for', async ({ page, site }) => {
+    const sent = await begin(page, site); await member(page); await finish(page); await expect(page.locator('#mailbox')).toContainText('I agree. Turn on emails'); expect(sent.filter(a => a === 'on')).toEqual([]);
+  });
+  test('e-mails start only after the box is ticked, and stop with one tap', async ({ page, site }) => {
+    const sent = await begin(page, site); await member(page); await page.check('#j-mail'); await finish(page); await expect(page.locator('#mailbox')).toContainText('IN-K emails are on.'); expect(sent.filter(a => a === 'on')).toHaveLength(1);
+    await page.getByRole('button', { name: 'Turn off emails' }).click(); await expect(page.locator('#mailbox')).toContainText('I agree. Turn on emails'); expect(sent.at(-1)).toBe('off');
+  });
+  test('when the mail service is down, joining still works and nothing is claimed', async ({ page, site }) => {
+    await begin(page, site, { mail: 'down' }); await member(page); await page.check('#j-mail'); await finish(page); await expect(page.locator('#toast')).toContainText('That did not work'); await expect(page.locator('#mailbox')).toContainText('I agree. Turn on emails');
+  });
+  test('closing the Google window halfway changes nothing, and trying twice works', async ({ page, site }) => {
+    await begin(page, site); await page.check('#j-age'); await page.check('#j-rules'); await page.evaluate(() => { window.__refuse = 'auth/popup-closed-by-user'; }); await page.click('#j-google'); await expect(page.locator('#j-google')).toBeVisible(); await expect(page.locator('#j-age')).toBeChecked();
+    await page.evaluate(() => { window.__refuse = ''; }); await page.click('#j-google'); await expect(page.locator('#cbody')).toContainText('mina@example.com');
+  });
+  test('leaving asks once more, then deletes the account', async ({ page, site }) => {
+    await begin(page, site); await page.check('#j-age'); await page.check('#j-rules'); await page.click('#j-google'); await page.getByRole('button', { name: 'Leave IN-K' }).click(); expect(await page.evaluate(() => window.__deleted)).toBe(0); await page.getByRole('button', { name: 'Press again to delete your account' }).click(); await expect(page.locator('#j-google')).toBeVisible(); expect(await page.evaluate(() => window.__deleted)).toBe(1);
+  });
+  test('the cheat sheet page: both boxes needed, e-mails optional, then the PDF', async ({ page, site }) => {
+    const sent = await login(page); await page.goto(site + 'cheatsheet/'); await expect(page.locator('#mailrow')).toBeVisible(); await expect(page.locator('#mail')).not.toBeChecked(); await page.click('#go'); await expect(page.locator('#err')).toContainText('tick both boxes'); await page.check('#age'); await page.check('#ok');
+    const got = page.waitForEvent('download'); await page.click('#go'); expect((await got).suggestedFilename()).toBe('Korea_Travel_Survival_CheatSheet_2027.pdf'); await expect(page.locator('#box')).toContainText('You are in.'); expect(sent.filter(a => a === 'on')).toEqual([]);
+  });
+});
+
+test('the other pages open and fit the phone', async ({ page, site }) => {
+  for (const p of ['cheatsheet/', 'privacy.html', '404.html']) { await page.goto(site + p); await expect(page.locator('body')).toHaveText(/\S{3}/); await fits(page, p); }
+  await page.goto(site + 'prep/'); await expect(page).toHaveURL(/app\/#prep/); await expect(page.locator('#help')).toBeVisible();
+});

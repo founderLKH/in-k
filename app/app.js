@@ -397,6 +397,10 @@ const ICON = {
 const svg = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>';
 const $ = i => document.getElementById(i);
 const bidi = x => typeof x === 'string' && S.lang === 'ar' && !x.includes('\u2066') ? x.replace(/(?<!\d)\d{2,4}-\d{3,4}(?:-\d{4})?(?!\d)|[\u2212-]\d+\u00b0|[A-Za-z0-9][A-Za-z0-9.&\u2019 -]*\+(?!\w)/g, '\u2066$&\u2069') : x;
+// A phone number in the text is a call button, also in guides that are added later
+const TEL=/(?<![\w.,:\/#~\u2212-])(?:119|112|114|118|120|129|132|182|1330|1339|1345|1350|1355|1[568]\d\d-\d{4}|0\d{1,2}-\d{3,4}(?:-\d{4})?)(?![\w~:\/]|-\d|[.,]\d)/g;
+function dial(root,rx=TEL){const w=document.createTreeWalker(root,4),all=[];while(w.nextNode()){const n=w.currentNode;if(n.data.search(rx)>=0&&!n.parentElement.closest('a,button,summary,select,textarea,script,style,svg'))all.push(n)}
+for(const n of all){const out=[];let at=0;for(const m of n.data.matchAll(rx)){const a=document.createElement('a');a.className='dial';a.dir='ltr';a.href='tel:'+m[0].replace(/-/g,'');a.textContent=m[0];out.push(n.data.slice(at,m.index),a);at=m.index+m[0].length}n.replaceWith(...out,n.data.slice(at))}}
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = bidi(text); return e; };
 
 // ===== Saved state (this device only) =====
@@ -623,7 +627,7 @@ function drawTown() {
     box.append(el('p', '', t('apt')));
   }
   const c = el('p'), tel = (n, text) => { const l = el('a', '', text || n); l.href = 'tel:' + n; return l; };
-  if (x.t) c.append(t('call'), tel(x.t), S.lang === 'ko' && x.o ? ' (' + x.o + ')' : '', isZh() ? '。' : '. ', t('other')); else c.append(t('callno') + ' ', t('other'));
+  if (x.t) c.append(t('call'), tel(x.t), S.lang === 'ko' && x.o ? ' (' + x.o + ')' : '', isZh() ? '。' : '. ', t('other')); else { c.append(t('callno') + ' ', t('other')); dial(c, /110/g); }   // 110 is also "60 to 110 min", so only here
   box.append(c);
   const when = pick(['January','February','March','April','May','June','July','August','September','October','November','December'][+x.d.slice(2) - 1] + ' 20' + x.d.slice(0, 2), '20' + x.d.slice(0, 2) + '년 ' + (+x.d.slice(2)) + '월');
   if (a.length) box.append(el('p', 'note', x.f ? t('fromweb') : x.d < '2501' ? t('fromold') + when + t('fromold2') : t('from') + when + dot()));
@@ -949,12 +953,13 @@ function drawHelp() {
   $('nums').replaceChildren(...NUMS.map(n => { const li = el('li'), a = el('a', n[5] ? 'hot' : ''); a.href = 'tel:' + n[0].replace('-', ''); const d = el('span', '', pick(n[1], n[2])); d.append(el('small', '', pick(n[3], n[4]))); a.append(el('b', '', n[0]), d); li.append(a); return li; }));
 }
 const TABS = [['today','today'],['words','wnav'],['club','club'],['haru','haru'],['help','helpn']];
-// Names after #: #today #words #club #haru #help, the club's own (CVIEW), PLACE, and #travel, #living or #need, with -item to open one (#travel-card)
+// Names after #: #today #words #club #haru #help, the club's own (CVIEW), PLACE, and #travel, #living or #need, with -item to open one (#travel-card), and #find/words
 const follow = h => {
   const c = CVIEW.find(v => v[2] === h), g = /^(travel|living|need)(?:-(\w+))?$/.exec(h); jump = '';
   if (c) { tab = 'club'; clubView = c[0]; return true; }
   if (g) { tab = 'help'; view = 'home'; whoTab = g[1]; gOpen = g[2] || ''; $('find').value = ''; jump = g[2] ? 'row-' + g[2] : 'who'; return true; }
   const pp = /^prep-(\w+)$/.exec(h); if (pp) { tab = 'help'; view = 'prep'; prepOpen = pp[1]; jump = 'prep-' + pp[1]; return true; }
+  if (h.startsWith('find/')) { try { found = decodeURIComponent(h.slice(5)).slice(0, 60); } catch (e) { found = ''; } tab = 'help'; view = 'home'; $('find').value = found; return true; }   // a question typed on the homepage
   if (Object.hasOwn(PLACE, h)) { tab = 'help'; view = PLACE[h]; return true; }
   if (TABS.some(x => x[0] === h)) { tab = h; if (h === 'help') { view = 'home'; $('find').value = found; } return true; }
   return false;
@@ -1611,8 +1616,8 @@ function index() {
   return INDEX = out;
 }
 const SKIP = new Set('how to the a an in of for is are do i my can what where when with and korea korean 어떻게 방법 한국 한국에서 하는 하는법 법 怎么 如何 在 的 韩国'.split(' '));
-// Japanese and Thai are written without spaces, so the browser cuts them into words
-function words(q, ws) { if (!/^(ja|th)$/.test(S.lang) || !/[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]/.test(q) || !Intl.Segmenter) return ws; const out = [...new Intl.Segmenter(S.lang, {granularity:'word'}).segment(q.toLowerCase())].filter(x => x.isWordLike && !/^[\u3040-\u309f]{1,2}$/.test(x.segment)).map(x => x.segment); return out.length ? out : ws; }
+// Japanese, Thai and Chinese are written without spaces, so the browser cuts them into words
+function words(q, ws) { if (!/^(ja|th|zh|tw)$/.test(S.lang) || !/[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]/.test(q) || !Intl.Segmenter) return ws; const out = [...new Intl.Segmenter(S.lang, {granularity:'word'}).segment(q.toLowerCase())].filter(x => x.isWordLike && !/^([\u3040-\u309f]{1,2}|[了吗嗎呢的啊吧])$/.test(x.segment)).map(x => x.segment); return out.length ? out : ws; }
 const arab = x => x.replace(/[\u064b-\u0652\u0640\u200e\u2066-\u2069]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 function lookup(q) { if (S.lang === 'ar') q = arab(q);
   const all = q.toLowerCase().split(/[\s,.?!·、，。？！]+/).filter(Boolean), ws = all.filter(w => !SKIP.has(w)), use = words(q, ws.length ? ws : all), whole = plain(q);
@@ -1909,6 +1914,7 @@ $('lang').replaceChildren(...LANGS.map(x => { const o = opt(x[0], x[1]); o.lang 
 asker.then(f => { filler = f; drawFill(); });
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({draft: $('answer').value, corner, cat, tab, view, q: $('find').value, find: $('tsearch').value, say: $('trin').value, got: trGot}));
+new MutationObserver(m => { for (const x of m) for (const n of x.addedNodes) if (n.isConnected) dial(n.nodeType === 3 ? n.parentNode : n); }).observe(document.querySelector('main'), {childList: true, subtree: true});
 const start = d => { if (d && typeof d === 'object') { if (d.draft) S.draft = d.draft; if (d.corner in CORNERS) corner = +d.corner; if (d.cat) cat = d.cat; } if (!follow(location.hash.slice(1)) && d) { follow(d.tab); if (VIEWS.includes(d.view)) view = d.view; } if (d && d.find) $('tsearch').value = d.find; if (d && d.q) $('find').value = d.q; if (d && d.say) $('trin').value = d.say; if (d && Array.isArray(d.got) && d.got.length === 3) trGot = d.got.map(String); $('answer').value = S.draft; draw(); if (loaded) land(); if (!HOME.test(S.lang)) setLang(S.lang); };
 hot?.ready ? hot.ready(start) : start(hot?.data);
 loadWx();

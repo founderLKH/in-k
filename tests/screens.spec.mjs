@@ -44,8 +44,31 @@ test('help is on the first screen, and today shows the weather of the day and th
 test('IN-K and every guide can be sent to a friend, without the language of the sender', async ({ page, context, site }) => {
   await page.addInitScript(() => { window.sent = []; Object.defineProperty(navigator, 'share', { configurable: true, value: async x => { window.sent.push(x.url); } }); });
   await page.goto(site + 'ko/'); await page.locator('#share').click(); await expect.poll(() => page.evaluate(() => window.sent)).toEqual([site]);
-  await page.goto(site + 'app/#living-arc'); await page.locator('.pane .share').click(); await expect.poll(() => page.evaluate(() => window.sent)).toEqual([site + 'app/#living-arc']);
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']); await page.addInitScript(() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })); await page.goto(site); await page.locator('#share').click(); await expect(page.locator('#share')).toHaveText('Link copied'); expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(site); await expect(page.locator('#share')).toHaveText('Send IN-K to a friend');
+  await page.goto(site + 'app/#living-arc'); await page.locator('.pane .share').click(); await expect.poll(() => page.evaluate(() => window.sent)).toEqual(['https://founderlkh.github.io/in-k/app/#living-arc']);
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']); await page.addInitScript(() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })); await page.goto(site); await page.locator('#share').click(); await expect(page.locator('#share')).toHaveText('주소를 복사했어요'); expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(site); await expect(page.locator('#share')).toHaveText('친구에게 보내기');
+});
+test('the plain address opens in English, and their own language is one tap away', async ({ browser, site }) => {
+  for (const [locale, l, own] of [['vi-VN', 'vi', 'Tiếng Việt'], ['ko-KR', 'ko', '한국어'], ['zh-TW', 'tw', '繁體中文']]) {
+    const c = await browser.newContext({ locale, viewport: { width: 360, height: 760 } }), p = await c.newPage(), html = p.locator('html'), mine = p.locator('#mine');
+    await p.goto(site); await expect(html).toHaveAttribute('lang', 'en'); await expect(p.locator('#lang')).toHaveValue('en'); await expect(mine).toHaveText(own); for (const w of [320, 360]) { await p.setViewportSize({ width: w, height: 760 }); await fits(p, locale + ' first visit at ' + w); expect(await p.evaluate(() => document.querySelector('#mine').getBoundingClientRect().top === document.querySelector('#lang').getBoundingClientRect().top)).toBe(true); }
+    await p.locator('.go a').first().click(); await expect(p.locator('#today')).toBeVisible(); await expect(p.locator('#lang')).toHaveValue('en');   // the app opens in the same language
+    await p.goto(site); await mine.click(); await expect(p).toHaveURL(site + l + '/'); await expect(mine).toBeHidden(); await p.goto(site); await expect(p.locator('#lang')).toHaveValue(l); await expect(mine).toBeHidden(); await c.close();   // a choice is kept
+  }
+});
+test('the examples in the search box find a guide in every language', async ({ page, site }) => {
+  test.setTimeout(60000);
+  for (const l of LANGS) for (const n of [0, 1]) {
+    await page.goto(site + (l === 'en' ? '' : l + '/')); const box = page.locator('#ask input'), q = (await box.getAttribute('placeholder')).replace('…', '').split(/km|th/.test(l) ? / / : /, |[、،]\s?|၊ /)[n]; if (!q) continue;
+    await box.fill(q); await box.press('Enter'); await expect(page.locator('#find')).toHaveValue(q); await expect(page.locator('#fout li button').first(), `${l}: ${q}`).toBeVisible();
+  }
+});
+test('a phone number in the text can be tapped to call, in every language', async ({ page, site }) => {
+  test.setTimeout(60000);
+  const left = root => page.locator(root).evaluate(r => { const out = [], w = document.createTreeWalker(r, 4); while (w.nextNode()) { const n = w.currentNode; if (n.parentElement.closest('a,button,summary,select,textarea,script,style,svg')) continue; for (const m of n.data.matchAll(/(?<![\w.,-])(?:11[24589]|1[23][0-9]|13[345]\d|1[568]\d\d-\d{4}|0\d{1,2}-\d{3,4}(?:-\d{4})?)(?![\w]|-\d|[.,]\d)/g)) out.push(n.data.slice(Math.max(0, m.index - 20), m.index + 20)); } return out; });
+  const calls = async root => { const a = await page.locator(root + ' a.dial').evaluateAll(l => l.map(e => [e.textContent, e.getAttribute('href'), e.nextSibling?.textContent || ''])); for (const [n, to, next] of a) { expect(to).toBe('tel:' + n.replace(/-/g, '')); expect(next, `${n} is an amount, not a phone number`).not.toMatch(/^\s?(min|분|分|km|cm|원|won)/); } return a.map(x => x[0]).sort().join(' '); };
+  for (const l of LANGS) { await page.goto(site + (l === 'en' ? '' : l + '/')); await expect(page.locator('#home a.dial').first()).toHaveAttribute('href', 'tel:1345'); expect(await left('body'), l).toEqual([]); await calls('body'); }
+  const same = {}; for (const at of ['living-med', 'living-tax', 'living-pass', 'need-job', 'need-house', 'travel-taxi']) { await page.goto(`${site}app/#${at}`); for (const l of LANGS) { await page.selectOption('#lang', l); await expect(page.locator('html')).not.toHaveClass(/tl/); await expect(page.locator('.pane a.dial').first()).toBeVisible(); expect(await left('.pane'), `${at} ${l}`).toEqual([]); const c = await calls('.pane'); expect(same[at] ??= c, `${at} ${l}`).toBe(c); } }
+  await page.goto(site + 'app/#living-med'); for (const b of await page.locator('.pane .say button').all()) expect((await b.boundingBox()).width).toBeGreaterThanOrEqual(44);
 });
 test('the homepage opens an answer by its address and by the link under the numbers', async ({ page, site }) => {
   await page.goto(site + '#q7'); await expect(page.locator('#q7 p')).toBeVisible(); await expect(page.locator('#q1 p')).toBeHidden(); await page.locator('#src').click(); await expect(page.locator('#q5 p')).toBeVisible();

@@ -115,6 +115,10 @@ test('every homepage has help at the top, says why it was made, and knows today 
   assert.equal(why.size, 16);
 });
 
+test('the Traditional Chinese pages have no Simplified characters left', () => {
+  for (const f of ['tw/index.html', 'today/tw.json']) { const t = read(f).replace(/<script.*?<\/script>/gs, '').replace(/<option[^]*?<\/option>|lang="zh-Hans"[^>]*>[^<]*|<[^>]+>/g, ''); assert.equal((t.match(/[丢补挂权雇债劳辞却赁讼硕课厂毕顿遗浏览弃审这个们说语么经国时间东车门让还钱银证请问给从两发现实业务动员应该对关开电话]/g) || []).join(''), '', f); }
+});
+
 test('every guide for a problem has an official page, a number to call, Korean to show, and its source written down', () => {
   const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const LIVING')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 4);
   for (const g of guides) {

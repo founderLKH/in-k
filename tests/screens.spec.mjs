@@ -85,6 +85,10 @@ test.describe('joining', () => {
   });
 });
 
+test('with the login switched off, the PDF page says so and the app stays open', async ({ page, site }) => {
+  await page.route('**/config.js', r => r.fulfill({ contentType: 'text/javascript', body: "window.INK_CONFIG = { firebase: { apiKey: '' }, contact: '', operator: 'Munger' };" }));
+  await page.goto(site + 'cheatsheet/'); await expect(page.locator('#go')).toBeDisabled(); await expect(page.locator('#box')).toContainText('Joining is closed for a moment'); await fits(page, 'cheat sheet'); await page.locator('#box').getByRole('link', { name: 'open the app' }).click(); await expect(page.locator('#quick')).toBeVisible();
+});
 test('the other pages open and fit the phone', async ({ page, site }) => {
   for (const p of ['cheatsheet/', 'privacy.html', '404.html']) { await page.goto(site + p); await expect(page.locator('body')).toHaveText(/\S{3}/); await fits(page, p); }
   await page.goto(site + 'prep/'); await expect(page).toHaveURL(/app\/#prep/); await expect(page.locator('#help')).toBeVisible();

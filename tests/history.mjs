@@ -13,12 +13,13 @@ for (const r of runs) for (let a = 1; a <= r.run_attempt; a++) {
   for (const j of checks) {
     if (j.conclusion === 'cancelled' || j.conclusion === 'skipped') { unread.push(`${where} ${j.name}: ${j.conclusion}`); continue; }
     const id = j.check_run_url.split('/').pop(), line = gh(`repos/${REPO}/check-runs/${id}/annotations?per_page=100`).find(x => x.title === 'IN-K checks'); if (!line) { unread.push(`${where} ${j.name}: ${j.conclusion}, no summary (stopped before the checks ended?)`); continue; }
-    const s = JSON.parse(line.message); for (const f of s.flaky) note(f, where);
-    for (const f of s.failed) { const k = r.head_sha + '|' + f; byCommit.set(k, { f, where, sha: r.head_sha }); }
-    byCommit.set(r.head_sha + '#' + s.part, [...(byCommit.get(r.head_sha + '#' + s.part) || []), { failed: new Set(s.failed), where }]);
+    let s; try { s = JSON.parse(line.message); } catch { unread.push(`${where} ${j.name}: ${j.conclusion}, the summary is cut off`); continue; }
+    if (s.cut) unread.push(`${where} ${j.name}: ${s.cut} checks failed, only ${s.failed.length} are named here; open the log`);
+    for (const f of s.flaky) note(f, where);
+    const k = r.head_sha + '#' + s.part.replace('hunt-', ''); if (!s.cut) byCommit.set(k, [...(byCommit.get(k) || []), { failed: new Set(s.failed), where }]);      // the weekly hunt and the ordinary check look at the same files
   }
 }
-for (const [k, list] of byCommit) if (k.includes('#')) for (const x of list) for (const f of x.failed) if (list.some(y => !y.failed.has(f))) note(f, `${x.where}: failed here, passed in another run of the same files`);
+for (const list of byCommit.values()) for (const x of list) for (const f of x.failed) if (list.some(y => !y.failed.has(f))) note(f, `${x.where}: failed here, passed in another run of the same files`);
 const t = rows.map(r => r.minutes).sort((a, b) => a - b), p90 = t.length ? t[Math.ceil(t.length * .9) - 1] : null;
 console.log(`Runs since ${since.slice(0, 10)}: ${runs.length} in all, ${rows.length} with finished checks, ${rows.filter(r => !r.ok).length} of them failed`);
 console.log(p90 === null ? 'No finished checks yet' : `Nine out of ten finished within ${p90.toFixed(1)} minutes (goal 5.0) ${p90 <= 5 ? 'GOAL MET' : 'TOO SLOW'}; slowest ${t.at(-1).toFixed(1)}`);

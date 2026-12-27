@@ -71,6 +71,7 @@ else if(I){addEventListener('load',()=>I.load().catch(()=>{}));
 $('go').onclick=async()=>{if(!$('age').checked||!$('ok').checked){err('Please tick both boxes first.');$($('age').checked?'ok':'age').focus();return}err('');$('go').disabled=true;
 try{await I.signIn();const s=read();s.join={v:1,at:Date.now()};s.fw={pdf:1};const wants=!$('mailrow').hidden&&$('mail').checked;localStorage.setItem(KEY,JSON.stringify(s));done(true);if(wants){const m=el('small','','Turning on emails…');box.append(m);I.mail('on',s.lang||'en').then(()=>{m.textContent='IN-K emails are on. You can stop any time.'},()=>{m.textContent='Emails could not be turned on. You can do it later on the Join screen in the app.'})}}
 catch(e){$('go').disabled=false;if(!/popup-closed|cancelled-popup/.test(e&&e.code||''))err('Google sign-in did not finish. Please try again.')}}}
+else{$('go').disabled=true;$('go').textContent='Joining is closed for a moment';const p=el('small','','Please come back a little later. The app is open without joining: '),a=el('a','','open the app');a.href='../app/';p.append(a);box.append(p)}
 }</script>
 </body>
 </html>

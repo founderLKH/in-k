@@ -13,7 +13,7 @@ const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=u
 export async function start({ port = 0 } = {}) {
   const seen = [], ready = new Map(); let home = '';
   const server = http.createServer((q, s) => {
-    const url = decodeURIComponent(q.url.split('?')[0]); seen.push(url);
+    let url; try { url = decodeURIComponent(q.url.split('?')[0]); } catch { s.writeHead(400); return s.end(); } seen.push(url);
     if (url.startsWith('/_fonts/')) { s.writeHead(200, { 'content-type': 'text/css', 'cache-control': 'private, max-age=86400' }); return s.end('/* the checks do not need the fonts */'); }
     let file = url.startsWith(BASE) ? path.normalize(path.join(ROOT, url.slice(BASE.length))) : ''; if (file && url.endsWith('/')) file = path.join(file, 'index.html');
     if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) { s.writeHead(404, { 'content-type': 'text/plain' }); return s.end('not found'); }

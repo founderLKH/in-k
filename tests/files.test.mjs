@@ -44,6 +44,15 @@ test('translations keep the Korean sentences and the phone numbers', () => {
   }
 });
 
+test('no language falls behind: what three languages have, every language has', () => {   // names of places may stay in English letters
+  const all = files.filter(f => /^app\/lang\/.*\.json$/.test(f)).map(f => [f, json(f)]).filter(([, j]) => j.d), seen = {};
+  assert.ok(all.length >= 10);
+  for (const part of ['d', 'r', 'k']) {
+    for (const [, j] of all) for (const k of Object.keys(j[part] || {})) seen[part + k] = (seen[part + k] || 0) + 1;
+    for (const [f, j] of all) { const gone = Object.keys(seen).filter(k => k[0] === part && seen[k] >= 3 && (part !== 'd' || /(^|[\s(])[a-z]{2,}/.test(k.slice(1))) && !(k.slice(1) in (j[part] || {}))); assert.deepEqual(gone.slice(0, 5), [], `${f}: ${gone.length} texts would be shown in English`); }
+  }
+});
+
 test('no link on our pages leads to a missing file', () => {
   const lost = [];
   for (const f of pages) for (const [, u] of read(f).replace(/<script(?![^>]*\ssrc=)[\s\S]*?<\/script>/g, '').matchAll(/(?:src|href)="([^"]+)"/g)) {

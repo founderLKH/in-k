@@ -3,8 +3,10 @@
 // 누구나 볼 수 있는 파일입니다. 비밀번호, 전화번호, 집 주소는 절대 적지 않습니다.
 window.INK_SET = {
 
-  // 1. 맨 위에 보이는 공지 한 줄. en은 영어(다른 언어에도 보임), ko는 한국어, link는 누르면 갈 주소
-  notice: { en: "New: the free 2027 Korea cheat sheet. 12 pages, works offline.", ko: "새로 나왔어요! 2027 한국 여행 치트 시트. 12쪽 무료 PDF, 영어예요.", link: "https://founderlkh.github.io/in-k/cheatsheet/" },
+  // 1. 맨 위에 보이는 공지 한 줄. en은 영어(적지 않은 언어에도 보임), ko는 한국어, km은 캄보디아어, my는 미얀마어, link는 누르면 갈 주소. 공지를 바꾸면 네 언어를 함께 바꾸거나, km과 my를 지우면 영어가 보입니다.
+  notice: { en: "New: the free 2027 Korea cheat sheet. 12 pages, works offline.", ko: "새로 나왔어요! 2027 한국 여행 치트 시트. 12쪽 무료 PDF, 영어예요.",
+            km: "ថ្មី៖ ឯកសារណែនាំអំពីកូរ៉េ 2027 ឥតគិតថ្លៃ។ PDF 12 ទំព័រ ជាភាសាអង់គ្លេស មើលបានដោយគ្មានអ៊ីនធឺណិត។",
+            my: "အသစ်- ကိုရီးယား 2027 အခမဲ့ လမ်းညွှန်။ အင်္ဂလိပ်ဘာသာ PDF 12 မျက်နှာ၊ အင်တာနက် မလိုပါ။", link: "https://founderlkh.github.io/in-k/cheatsheet/" },
 
   // 2. 페이스북 그룹 주소. 넣으면 앱의 글쓰기 양식, 환영 글, 그룹 열기 버튼이 켜집니다.
   group: "",

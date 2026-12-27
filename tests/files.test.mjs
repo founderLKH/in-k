@@ -89,6 +89,16 @@ test('the guides on entry papers, studying and driving are in every language', (
   for (const l of LANGS.filter(l => !['ko', 'zh', 'tw'].includes(l))) { const d = json(`app/lang/${l}.json`).d, none = said.filter(x => !d[x]); assert.deepEqual(none, [], `${l}: no translation`); for (const x of said) for (const n of x.match(/\d[\d,]*\d|\d/g) || []) assert.ok(d[x].includes(n), `${l}: ${n} is missing in "${d[x]}"`); }
 });
 
+test('the privacy text says the same in Korean, English, Khmer and Burmese', () => {
+  const parts = html => Object.fromEntries([...html.matchAll(/<article lang="(\w+)"[^>]*>(.*?)<\/article>/gs)].map(m => [m[1], [...m[2].matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/gs)].map(x => x[2].replace(/<[^>]+>/g, ' ').replace('koica710047@gmail.com', '').trim())]));   // the address is written in by script on privacy.html
+  const all = parts(read('privacy.html')); assert.deepEqual(Object.keys(all), ['ko', 'en', 'km', 'my']);
+  const facts = t => [...new Set(t.match(/\d+|Munger|Google|GitHub|Firebase|Gmail|LLC|\bIP\b/g) || [])].sort();
+  for (const l of ['km', 'my']) {
+    assert.equal(all[l].length, all.en.length, `${l}: a part is missing`); all.en.forEach((t, i) => { const has = facts(all[l][i]); for (const f of facts(t)) assert.ok(has.includes(f), `${l}: part ${i + 1} should say ${f}`); });
+    const own = parts(read(`${l}/index.html`)); assert.equal(Object.keys(own)[0], l, `${l}/index.html should show its own language first`); assert.deepEqual(own[l], all[l], `${l}: the homepage and privacy.html differ`);
+  }
+});
+
 test('the site map lists pages that exist', () => {
   const at = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]); assert.ok(at.length >= 15);
   for (const u of at) { assert.ok(u.startsWith(LIVE), u); const p = u.slice(LIVE.length); assert.ok(fs.existsSync(path.join(ROOT, p === '' || p.endsWith('/') ? p + 'index.html' : p)), u); }
@@ -96,7 +106,7 @@ test('the site map lists pages that exist', () => {
 
 test('counting visitors: every page people open can count, and the privacy page says so', () => {
   for (const f of ['index.html', 'app/index.html', 'cheatsheet/index.html', ...LANGS.map(l => l + '/index.html')]) assert.match(read(f), /<script defer src="(\.\.\/)?visit\.js">/, f);
-  const p = read('privacy.html'); assert.ok(p.includes('방문자 수') && p.includes('Counting visitors') && (p.match(/class="nocount"/g) || []).length === 2); assert.doesNotMatch(read('visit.js'), /cookie\s*=|userAgent|email|getIdToken|randomUUID|Math\.random/);
+  const p = read('privacy.html'); assert.ok(p.includes('방문자 수') && p.includes('Counting visitors') && p.includes('ការរាប់ចំនួនអ្នកចូលមើល') && p.includes('ဝင်ကြည့်သူဦးရေ ရေတွက်ခြင်း') && (p.match(/class="nocount"/g) || []).length === 4); assert.doesNotMatch(read('visit.js'), /cookie\s*=|userAgent|email|getIdToken|randomUUID|Math\.random/);
 });
 
 test('nothing private is in the files', () => {

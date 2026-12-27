@@ -5,7 +5,8 @@
   const url = (window.INK_SET || {}).visits, KEY = 'ink-visit', here = /\/app\//.test(location.pathname) ? 'app' : /\/cheatsheet\//.test(location.pathname) ? 'pdf' : 'home';
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, write = o => { try { localStorage.setItem(KEY, JSON.stringify(o)); return true; } catch (e) { return false; } };
   const ask = new URLSearchParams(location.search); if (ask.has('nocount')) write({off:1}); if (ask.has('count')) write({});
-  const words = b => { const ko = b.closest('[lang]').lang === 'ko', off = !!read().off; b.textContent = off ? (ko ? '이 브라우저는 세지 않아요. 다시 세기' : 'This browser is not counted. Count it again') : (ko ? '이 브라우저는 세지 않기' : 'Do not count this browser'); b.setAttribute('aria-pressed', off); };
+  const SAY = {en:['Do not count this browser', 'This browser is not counted. Count it again'], ko:['이 브라우저는 세지 않기', '이 브라우저는 세지 않아요. 다시 세기'], km:['កុំរាប់កម្មវិធីរុករកនេះ', 'កម្មវិធីរុករកនេះមិនត្រូវបានរាប់ទេ។ រាប់ឡើងវិញ'], my:['ဤဘရောက်ဇာကို မရေတွက်ရန်', 'ဤဘရောက်ဇာကို မရေတွက်ပါ။ ပြန်လည်ရေတွက်ရန်']};
+  const words = b => { const off = !!read().off; b.textContent = (SAY[b.closest('[lang]').lang] || SAY.en)[+off]; b.setAttribute('aria-pressed', off); };
   for (const b of document.querySelectorAll('.nocount')) { words(b); b.addEventListener('click', () => { write(read().off ? {} : {off:1}); document.querySelectorAll('.nocount').forEach(words); }); }   // on the privacy page
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url || '') || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || (navigator.webdriver && !window.__countMe)) return;
   const count = async () => {

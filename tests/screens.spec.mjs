@@ -61,6 +61,12 @@ test.describe('app', () => {
     }
     await expect(page.locator('#notes')).toContainText('my good note'); await expect(page.locator('#notes li')).toHaveCount(1);
   });
+  test('the translator offers Khmer, Burmese and other languages of people in Korea, and sends the right one', async ({ page, context, site }) => {
+    await open(page, site, 'words'); const more = page.locator('#trmore'), gone = []; await context.route('https://translate.google.com/**', r => { gone.push(new URL(r.request().url()).searchParams.get('tl')); return r.fulfill({ body: 'ok' }); });
+    for (const l of ['km', 'my', 'si', 'bn', 'lo', 'ur', 'hi', 'kk', 'ky', 'fr', 'de', 'es', 'pt', 'ms']) await expect(more.locator(`option[value="${l}"]`)).toHaveCount(1);
+    for (const l of ['km', 'ur', 'es']) { await more.selectOption(l); await expect(page.locator('#trto button[aria-pressed="true"]')).toHaveCount(1); await page.locator('#trin').fill('안녕하세요'); const [tab] = await Promise.all([page.waitForEvent('popup'), page.locator('#trgo').click()]); await tab.waitForLoadState(); await tab.close(); expect(gone.at(-1)).toBe(l); }
+    await page.reload(); await expect(page.locator('#trto button[aria-pressed="true"]')).toHaveText('Español'); await fits(page, 'translator');
+  });
   test('odd and very long words in the search do no harm', async ({ page, site }) => {
     await open(page, site, 'today'); await page.evaluate(() => { location.hash = 'trash'; }); await expect(page.locator('#hv-trash')).toBeVisible(); const boxes = page.locator('#hv-trash input:visible, #hv-trash select:visible'); expect(await boxes.count()).toBeGreaterThan(0);
     const box = page.locator('#tsearch'); for (const x of ['<img src=x onerror=alert(1)>', '가'.repeat(5000), '\\', '   ', '🙂🙂', "'; --"]) { await box.fill(x); await fits(page, 'search'); } await expect(page.locator('img[src="x"]')).toHaveCount(0); await box.fill(''); await expect(page.locator('#hv-trash')).toBeVisible();

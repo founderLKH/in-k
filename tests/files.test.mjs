@@ -219,6 +219,23 @@ test('nothing private is in the files', () => {
 
 test('agreeing to e-mails is never decided for the reader', () => { for (const f of pages.concat('app/app.js').filter(f => files.includes(f))) assert.doesNotMatch(read(f), /<input[^>]*id="(mail|j-mail|ok|age)"[^>]*\schecked/, f); });
 
+test('the open map has all its names in 16 languages, and its drawing library comes with its licence', () => {
+  const w = {}; vm.runInNewContext(read('map/names.js'), { window: w }); const n = w.INK_NAMES; assert.deepEqual(Object.keys(n).sort(), ['en', ...LANGS].sort()); const keys = Object.keys(n.en); assert.equal(keys.length, 19); assert.deepEqual({ ...n.en }, Object.fromEntries(keys.map(k => [k, k])));
+  const letters = { ko: /[가-힣]/, ja: /[ぁ-んァ-ヶ一-龥]/, zh: /[一-龥]/, tw: /[一-龥]/, th: /[ก-๙]/, ru: /[а-яё]/i, mn: /[а-яёөү]/i, ne: /[\u0900-\u097f]/, km: /[\u1780-\u17ff]/, my: /[\u1000-\u109f]/, ar: /[\u0600-\u06ff]/ };
+  for (const l in n) { assert.deepEqual(Object.keys(n[l]), keys, l); for (const k of keys) assert.match(n[l][k], letters[l] || /^[A-Z][a-z]+$/, `${l}: ${k}`); }
+  assert.match(read('map/lib/LICENSE.txt'), /MapLibre/); for (const f of ['maplibre-gl.mjs', 'maplibre-gl-worker.mjs', 'maplibre-gl.css']) assert.ok(files.includes('map/lib/' + f), f); assert.match(read('privacy.html'), /OpenFreeMap/);
+});
+
+test('no two pictures in the app share a name', () => {
+  const app = read('app/app.js'), part = app.slice(app.indexOf('const ICON = {')).split('\n};')[0], names = [...part.matchAll(/^ {2}(\w+):'</gm)].map(m => m[1]); assert.ok(names.length > 12); assert.deepEqual(names, [...new Set(names)]); for (const [, k] of app.matchAll(/svg\('(\w+)'\)/g)) assert.ok(names.includes(k), k);
+});
+
+test('a phone can install the app: name, colours, start page and icons that exist', () => {
+  const m = json('site.webmanifest'); assert.equal(m.name, 'IN-K: Korea Life & Travel Guide'); assert.equal(m.short_name, 'IN-K'); assert.equal(m.display, 'standalone'); assert.equal(m.scope, './'); assert.equal(m.start_url, 'app/'); assert.equal(m.theme_color, '#102b45');
+  for (const i of m.icons) { assert.ok(files.includes(i.src), i.src); const b = fs.readFileSync(path.join(ROOT, i.src)); assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes, i.src); } for (const s of ['192x192', '512x512']) assert.ok(m.icons.some(i => i.sizes === s)); assert.ok(m.icons.some(i => i.purpose === 'maskable'));
+  const app = read('app/app.js'); for (const s of m.shortcuts) { const id = s.url.match(/^app\/#(?:\w+-)?(\w+)$/)[1]; assert.ok(app.includes(`'${id}'`), s.url); }
+});
+
 test('the real map inside the page: keys only from settings.js, and no question about where the visitor is', () => {
   const m = read('map/index.html'), regions = [...m.match(/const AT = \{(.*?)\};/s)[1].matchAll(/(\w+):\[([\d.]+),([\d.]+),(\d+)\]/g)], app = read('app/app.js'), city = [...app.slice(app.indexOf('const CITY = [')).split('];')[0].matchAll(/\['(\w+)','/g)].map(x => x[1]).sort();
   assert.deepEqual(regions.map(r => r[1]).sort(), city); for (const [, k, lat, lng] of regions) assert.ok(lat > 33 && lat < 39 && lng > 126 && lng < 130, k);

@@ -12,7 +12,9 @@
 | '도움이 필요해요', '유학을 준비해요' 안내 | `app/app.js`의 `NEED`, `STUDY`, 출처는 `docs/SOURCES.md` |
 | '나의 첫 30일'과 집 계약 전 체크리스트 | `app/app.js`의 `LIVING` 안 `'check'`. 항목의 짧은 이름(`sim` 등)은 체크 기록의 열쇠라 바꾸지 않기 |
 | 대한민국 지도 | `app/app.js`의 `KMAP`(모양), `SIGHTS`(가 볼 곳), `NEARBY`(생활 장소), `mapUrl`(네이버지도, 카카오맵, 티맵 주소). 위치는 묻지 않기 |
-| 화면 안의 진짜 지도 | `settings.js`의 `maps`에 운영자가 자기 키를 넣은 회사만 켜짐. 지도 화면은 `map/index.html`. 누르기 전에는 지도 회사에 아무것도 보내지 않기 |
+| 화면 안의 진짜 지도 | 지도 화면은 `map/index.html`. 첫 버튼 '내 언어로'는 키가 필요 없는 공개 지도(OpenFreeMap, 그리는 도구는 `map/lib/`의 MapLibre). 지역 이름은 `map/names.js`. 네이버, 카카오, 티맵은 `settings.js`의 `maps`에 운영자가 자기 키를 넣은 회사만 켜짐. 누르기 전에는 지도 회사에 아무것도 보내지 않기. 바다와 나라 이름은 지도 자료의 것을 쓰지 않기(동해, 독도는 우리 말로) |
+| 가 볼 곳과 지역의 이름 | `app/app.js`의 `SIGHTS`(한국어, 영어, 중국어)와 `app/lang/*.json`(영어 이름이 열쇠) |
+| 휴대폰에 설치하는 정보 | `site.webmanifest`(이름, 색, 바로가기). 설치 버튼은 앱의 `install()` |
 | 바뀔 수 있는 규칙과 금액 | `docs/facts.json`. `node tests/facts.mjs`가 오늘 확인할 것을 알려 줌. 앱에 새 금액, 비율, 연도를 넣으면 여기에도 넣기(검사가 봄) |
 | 안내 아래의 확인한 날과 공식 페이지 | `app/app.js`의 `SRC`. 안내를 다시 확인하면 날짜를 고치고 `docs/SOURCES.md`도 고치기 |
 | 앱의 틀과 모양 | `app/index.html` |

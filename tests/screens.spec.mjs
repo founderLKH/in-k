@@ -172,6 +172,19 @@ test.describe('app', () => {
   });
 });
 
+test('IN-K can be put on the home screen: the phone\'s own window when there is one, the two taps when not, and no offer once it is there', async ({ page, site }) => {
+  const asked = () => page.evaluate(() => { const e = new Event('beforeinstallprompt'); window.__asked = 0; e.prompt = async () => { window.__asked++; }; e.userChoice = Promise.resolve({ outcome: 'accepted' }); dispatchEvent(e); });
+  const row = page.locator('#sets li button').first(), how = page.locator('#howin');
+  await page.goto(site + 'app/#haru'); await expect(row).toContainText('home screen'); await expect(how).toBeEmpty();
+  await asked(); await row.click(); await expect.poll(() => page.evaluate(() => window.__asked)).toBe(1); await expect(how).toBeEmpty();   // Android: its own window, once
+  await row.click(); await expect(how).toContainText('Add to Home screen');                                                                 // after that, the steps
+  for (const [l, word] of [['ko', '홈 화면에 추가'], ['ar', 'الشاشة الرئيسية']]) { await page.selectOption('#lang', l); await expect(row).toContainText(l === 'ko' ? '홈 화면' : 'الرئيسية'); await row.click(); await expect(how).toContainText(word); await fits(page, `${l} home screen`); }
+  await page.addInitScript(() => Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1' }));
+  await page.evaluate(() => localStorage.clear()); await page.reload(); await row.click(); await expect(how).toContainText('Safari');  // iPhone: Share, then Add to Home Screen
+  await page.addInitScript(() => { const m = matchMedia; window.matchMedia = q => q.includes('standalone') ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : m(q); });
+  await page.reload(); await expect(page.locator('#sets li').first()).not.toContainText('home screen'); await expect(page.locator('#sets li').first()).toContainText('badge');   // opened from the home screen: no offer
+});
+
 test.describe('offline', () => {
   test.use({ serviceWorkers: 'allow' });
   test('works without internet after the first visit', async ({ page, context, site }) => {
@@ -265,13 +278,34 @@ const SDK = {
 const mapStands = async page => { const asked = []; for (const k in SDK) await page.route(SDK[k][0], r => { asked.push(r.request().url()); return r.fulfill({ contentType: 'text/javascript', body: SDK[k][1] }); }); return asked; };
 const MAPKEYS = { naver: 'testnaver1', kakao: 'testkakao1', tmap: 'testtmap1' };
 
-test('without a key there is no real map, and no map company hears of the visitor', async ({ page, site }) => {
-  const asked = await mapStands(page); await page.goto(site); await expect(page.locator('#kmap .kmap')).toBeVisible(); await expect(page.locator('#live')).toBeHidden();
-  await page.goto(site + 'app/#map'); await expect(page.locator('#hv-map .kmap')).toBeVisible(); await expect(page.getByRole('button', { name: 'Show the map here' })).toHaveCount(0); expect(asked).toEqual([]);
+// The open map: the drawing library and its map data are stand-ins too. They keep what our page asked for: which names, which places, where the map starts
+const OPENMAP = { version: 8, glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: { openmaptiles: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' } }, layers: [{ id: 'water', type: 'fill', source: 'openmaptiles', 'source-layer': 'water' },
+  ...[['water_name_point_label', 'water_name'], ['water_name_line_label', 'water_name'], ['poi_r1', 'poi'], ['label_town', 'place'], ['label_state', 'place'], ['label_city', 'place'], ['label_country_1', 'place']].map(([id, from]) => ({ id, type: 'symbol', source: 'openmaptiles', 'source-layer': from, filter: ['==', ['get', 'class'], 'x'], layout: { 'text-field': ['coalesce', ['get', 'name_en'], ['get', 'name']] } }))] };
+const openStand = async page => { const asked = []; await page.route('https://tiles.openfreemap.org/**', r => { asked.push(r.request().url()); return r.fulfill({ json: OPENMAP, headers: { 'access-control-allow-origin': '*' } }); });
+  await page.route('**/map/lib/maplibre-gl.mjs', r => r.fulfill({ contentType: 'text/javascript', body: `export class NavigationControl {} export class Map { constructor(o) { window.made = { ...o, container: 0 }; this.touchZoomRotate = { disableRotation() {} }; } addControl() {} on() {} }` })); return asked; };
+const openFrame = page => page.frame({ url: u => u.search.includes('m=open') })?.evaluate(() => window.made).catch(() => null);
+
+test('the map inside the page speaks the reader\'s language, needs no key, and loads only after a tap', async ({ page, site }) => {
+  const asked = await openStand(page), others = await mapStands(page); await page.goto(site); const box = page.locator('#live'), b = box.getByRole('button'); await expect(b).toHaveText(['In my language']); await expect(box.locator('iframe')).toHaveCount(0); expect(asked).toEqual([]);
+  await b.click(); await expect(b).toHaveAttribute('aria-pressed', 'true'); await expect.poll(() => openFrame(page)).toBeTruthy(); let m = await openFrame(page); expect(m.bounds).toBeTruthy(); await expect(box.locator('iframe')).toHaveAttribute('title', 'Map of Korea'); await fits(page, 'the homepage with the open map');
+  for (const [l, tile, seoul, dokdo] of [['ko', 'name:ko', '서울', '독도'], ['ja', 'name:ja', 'ソウル', '独島'], ['tw', 'name:zh-Hant', '首爾', '獨島'], ['th', 'name:th', 'โซล', 'ทกโด'], ['my', 'name:en', 'ဆိုးလ်', 'ဒုတ်ဒို'], ['ar', 'name:ar', 'سيول', 'دوكدو'], ['vi', 'name:vi', 'Seoul', 'Dokdo']]) {
+    await page.goto(`${site}map/?m=open&at=Busan&l=${l}`); await page.waitForFunction(() => window.made); m = await page.evaluate(() => window.made); expect(m.center).toEqual([129.0756, 35.1796]); expect(m.zoom).toBe(10); const s = m.style;
+    const names = s.sources.ink.data.features.map(f => f.properties.n); expect(names, l).toContain(seoul); expect(names, l).toContain(dokdo); expect(names).toHaveLength(20); expect(s.glyphs).toBeUndefined();
+    expect(s.layers.map(x => x.id)).toEqual(['water', 'water_name_line_label', 'poi_r1', 'label_town', 'label_city', 'ink', 'ink-sea']);   // no country names, no names of seas, and our own regions instead of the map's
+    for (const x of s.layers.filter(x => /^(poi|label)/.test(x.id))) expect(x.layout['text-field'][1], l).toEqual(['get', tile]); expect(JSON.stringify(s.layers.find(x => x.id === 'label_town').filter)).toContain('독도');
+  }
+  expect(others).toEqual([]); await expect(page.locator('#no')).toBeHidden();
+  await page.route('https://tiles.openfreemap.org/**', r => r.abort()); await page.goto(site + 'map/?m=open&l=en'); await expect(page.getByRole('link', { name: 'OpenStreetMap' })).toHaveAttribute('href', /^https:\/\/www\.openstreetmap\.org\/#map=/);   // no internet, or the map service is down
+});
+
+test('places to see have a name in the reader\'s language, with the English and Korean names of the signs', async ({ page, site }) => {
+  for (const [l, name, en] of [['th', 'พระราชวังคยองบกกุง', 1], ['ru', 'Дворец Кёнбоккун', 1], ['vi', 'Cung Gyeongbokgung', 1], ['en', 'Gyeongbokgung Palace', 0], ['ko', '경복궁', 0]]) {
+    await page.goto(site + 'app/#map-Seoul'); await page.selectOption('#lang', l); const li = page.locator('#hv-map .eats li').first(); await expect(li.locator('b')).toHaveText(name); await expect(li.locator('.enname')).toHaveCount(en); await expect(li.locator('.ko')).toHaveCount(l === 'ko' ? 0 : 1); await fits(page, l + ' places to see');
+  }
 });
 
 test('with the keys, the maps of NAVER, Kakao and TMAP open inside the homepage, and only after a tap', async ({ page, site }) => {
-  await settings(page, { notice: {}, sns: {}, partners: {}, maps: MAPKEYS }); const asked = await mapStands(page); await page.goto(site + 'ko/'); const box = page.locator('#live'); await expect(box).toBeVisible(); await expect(box.getByRole('button')).toHaveText(['NAVER', 'Kakao', 'TMAP']); await expect(box.locator('iframe')).toHaveCount(0); expect(asked).toEqual([]);
+  await settings(page, { notice: {}, sns: {}, partners: {}, maps: MAPKEYS }); const asked = await mapStands(page); await page.goto(site + 'ko/'); const box = page.locator('#live'); await expect(box).toBeVisible(); await expect(box.getByRole('button')).toHaveText(['내 언어로', 'NAVER', 'Kakao', 'TMAP']); await expect(box.locator('iframe')).toHaveCount(0); expect(asked).toEqual([]);
   for (const [name, made, language] of [['NAVER', ['naver', 36.2, 127.9, 7], 'language=ko'], ['Kakao', ['kakao', 36.2, 127.9, 13], ''], ['TMAP', ['tmap', 36.2, 127.9, 7], '']]) {
     const b = box.getByRole('button', { name }); await b.click(); await expect(b).toHaveAttribute('aria-pressed', 'true'); const kind = made[0];
     await expect.poll(() => page.frame({ url: u => u.search.includes('m=' + kind) })?.evaluate(() => window.made).catch(() => null)).toEqual(made); expect(asked.at(-1)).toContain(MAPKEYS[kind]); expect(asked.at(-1)).toContain(language);
@@ -280,8 +314,15 @@ test('with the keys, the maps of NAVER, Kakao and TMAP open inside the homepage,
 });
 
 test('the real map in the app opens at the chosen region, and a map that does not come leaves a way out', async ({ page, site }) => {
-  await settings(page, { notice: {}, sns: {}, partners: {}, maps: { ...MAPKEYS, tmap: '' } }); const asked = await mapStands(page); await page.goto(site + 'app/#map-Busan'); await page.getByRole('button', { name: 'Show the map here' }).click();
+  await settings(page, { notice: {}, sns: {}, partners: {}, maps: { ...MAPKEYS, tmap: '' } }); const asked = await mapStands(page); await page.goto(site + 'app/#map-Busan'); const live = page.locator('.livemap'); await expect(live.getByRole('button')).toHaveText(['In my language', 'Naver Map', 'KakaoMap']); await live.getByRole('button', { name: 'Naver Map' }).click();
   const at = kind => page.frame({ url: u => u.search.includes('m=' + kind) }); await expect.poll(() => at('naver')?.evaluate(() => window.made).catch(() => null)).toEqual(['naver', 35.1796, 129.0756, 11]); expect(asked[0]).toContain('language=en'); await fits(page, 'the app with a map');
-  await page.unroute(SDK.kakao[0]); await page.route(SDK.kakao[0], r => r.abort()); await page.locator('.mapapp').getByRole('button', { name: 'KakaoMap' }).click(); const out = page.frameLocator('iframe.live').getByRole('link', { name: 'KakaoMap' }); await expect(out).toBeVisible(); await expect(out).toHaveAttribute('href', 'https://map.kakao.com/');
-  await page.locator('.mapapp').getByRole('button', { name: 'TMAP' }).click(); await expect(page.locator('iframe.live')).toHaveCount(0);
+  await page.unroute(SDK.kakao[0]); await page.route(SDK.kakao[0], r => r.abort()); await live.getByRole('button', { name: 'KakaoMap' }).click(); const out = page.frameLocator('iframe.live').getByRole('link', { name: 'KakaoMap' }); await expect(out).toBeVisible(); await expect(out).toHaveAttribute('href', 'https://map.kakao.com/');
+});
+
+test('without internet the app says what still works, and says nothing when it is back', async ({ page, site, context }) => {
+  await page.goto(site + 'app/'); const p = page.locator('#off'); await expect(p).toBeHidden(); await context.setOffline(true); await expect(p).toBeVisible(); await expect(p).toContainText('offline'); await fits(page, 'the offline line'); await page.selectOption('#lang', 'ko'); await expect(p).toContainText('인터넷'); await context.setOffline(false); await expect(p).toBeHidden();
+});
+
+test('the questions under the guidelines open the introduction with that question in it', async ({ page, site }) => {
+  await settings(page, { group: 'https://www.facebook.com/groups/example', notice: {}, sns: {}, partners: {}, maps: {} }); await page.goto(site + 'app/#group'); const q = page.locator('.starts button').first(), words = await q.textContent(); await q.click(); await expect(page.locator('#cbody textarea').first()).toHaveValue(words);
 });

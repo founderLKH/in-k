@@ -5,31 +5,58 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>IN-K map</title>
-<!-- One real map from NAVER, Kakao or TMAP. The homepage and the app show this page in a frame, and only after a tap.
-     ?m=naver|kakao|tmap &at=region &l=language. The keys are in settings.js (maps). It does not ask where the visitor is. -->
+<!-- One real map. The homepage and the app show this page in a frame, and only after a tap.
+     ?m=open|naver|kakao|tmap &at=region &l=language. It does not ask where the visitor is.
+     open: OpenFreeMap (OpenStreetMap data) drawn with MapLibre from lib/. No key, and names in the reader's language.
+     naver, kakao, tmap: only with the key in settings.js (maps). -->
 <style>html,body,#m{margin:0;height:100%}#m{background:#ece5d6}#no{position:fixed;inset:0;display:grid;place-content:center;font:600 18px/1.4 system-ui,sans-serif;color:#1f4f43;background:#f6efdc}#no[hidden]{display:none}</style>
 </head>
 <body>
 <div id="m"></div>
 <a id="no" target="_blank" rel="noopener" hidden></a>
 <script src="../settings.js"></script>
+<script src="names.js"></script>
 <script>
-const q = new URLSearchParams(location.search), kind = q.get('m'), key = ((window.INK_SET || {}).maps || {})[kind] || '', L = {ko:'ko', ja:'ja', zh:'zh', tw:'zh'}[q.get('l')] || 'en';
+const q = new URLSearchParams(location.search), kind = q.get('m'), lang = q.get('l'), key = ((window.INK_SET || {}).maps || {})[kind] || '', L = {ko:'ko', ja:'ja', zh:'zh', tw:'zh'}[lang] || 'en';
 const AT = {Seoul:[37.5665,126.978,11],Busan:[35.1796,129.0756,11],Incheon:[37.4563,126.7052,11],Daegu:[35.8714,128.6014,11],Daejeon:[36.3504,127.3845,11],Gwangju:[35.1595,126.8526,11],Ulsan:[35.5384,129.3114,11],Sejong:[36.48,127.289,11],Gyeonggi:[37.4138,127.2,9],Gangwon:[37.8228,128.1555,8],Chungbuk:[36.8,127.7,9],Chungnam:[36.5184,126.8,9],Jeonbuk:[35.7175,127.153,9],Jeonnam:[34.8679,126.991,9],Gyeongbuk:[36.4919,128.8889,8],Gyeongnam:[35.4606,128.2132,9],Jeju:[33.38,126.55,10]};
 const [lat, lng, zoom] = Object.hasOwn(AT, q.get('at')) ? AT[q.get('at')] : [36.2, 127.9, 7];
 const KIND = {
+  open: ['OpenStreetMap', 'https://www.openstreetmap.org/#map=' + zoom + '/' + lat + '/' + lng],
   naver: ['NAVER Map', 'https://map.naver.com/', 'https://oapi.map.naver.com/openapi/v3/maps.js?language=' + L + '&ncpKeyId='],
   kakao: ['KakaoMap', 'https://map.kakao.com/', 'https://dapi.kakao.com/v2/maps/sdk.js?autoload=false&appkey='],
   tmap: ['TMAP', 'https://www.tmap.co.kr/', 'https://apis.openapi.sk.com/tmap/vectorjs?version=1&appKey=']
 }, one = Object.hasOwn(KIND, kind) && KIND[kind];
-function sorry() { const a = document.getElementById('no'); a.textContent = (one || KIND.naver)[0] + ' ↗'; a.href = (one || KIND.naver)[1]; a.hidden = false; }   // the map did not come: a way to the company's own page
+function sorry() { const a = document.getElementById('no'); a.textContent = (one || KIND.open)[0] + ' ↗'; a.href = (one || KIND.open)[1]; a.hidden = false; }   // the map did not come: a way to the map's own page
 window.navermap_authFailure = sorry;                                       // NAVER calls this when the key or the address is wrong
-if (one && /^[\w-]{6,80}$/.test(key)) document.write('<script src="' + one[2] + key + '"><\/script>');   // written while the page is being read, because TMAP's file writes more scripts itself
+if (kind !== 'open' && one && /^[\w-]{6,80}$/.test(key)) document.write('<script src="' + one[2] + key + '"><\/script>');   // written while the page is being read, because TMAP's file writes more scripts itself
 </script>
 <script>
 const box = document.getElementById('m');
+// The open map. Its data has names in ten of our languages (HAVE). The 17 regions, Ulleungdo and Dokdo are our own words in all 16 (names.js), so nobody sees a map without their language
+const HAVE = {ko:['ko'], ja:['ja'], zh:['zh-Hans','zh'], tw:['zh-Hant','zh'], vi:['vi'], th:['th'], id:['id'], ru:['ru'], ar:['ar']};
+async function open() {
+  const style = await (await fetch('https://tiles.openfreemap.org/styles/bright')).json(), {Map, NavigationControl} = await import('./lib/maplibre-gl.mjs'), css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = 'lib/maplibre-gl.css'; document.head.append(css);
+  const own = window.INK_NAMES, mine = own[lang] || own.en, get = k => ['get', k], ko = ['coalesce', get('name'), ''], name = ['coalesce', ...(HAVE[lang] || []).map(x => get('name:' + x)), get('name:en'), get('name_en'), get('name:latin'), get('name')];
+  const cities = ['서울','부산','인천','대구','대전','광주','울산'].flatMap(x => [x, x + '광역시', x + '특별시']).concat('세종', '세종시', '세종특별자치시');
+  const keep = l => ['all', ...(l.filter ? [l.filter] : []), ['!', ['in', '독도', ko]], ['!', ['in', '竹島', ko]], ['!', ['in', '울릉도', ko]], ['!', ['in', ko, ['literal', cities]]]];
+  style.layers = style.layers.filter(l => !/^label_(country|state)/.test(l.id) && (l['source-layer'] !== 'water_name' || l.id === 'water_name_line_label')).map(l => {
+    const text = l.layout && l.layout['text-field']; if (!text || !JSON.stringify(text).includes('"name')) return l;
+    if (l['source-layer'] === 'water_name') return {...l, filter: ['all', ...(l.filter ? [l.filter] : []), ['==', get('class'), 'lake']], layout: {...l.layout, 'text-field': name}};
+    return {...l, ...(l['source-layer'] === 'place' ? {filter: keep(l)} : {}), layout: {...l.layout, 'text-field': name}};
+  });
+  delete style.glyphs;   // every letter is drawn with the phone's own fonts: all 16 scripts, and nothing more to download
+  const point = (n, c, small) => ({type:'Feature', properties:{n, small}, geometry:{type:'Point', coordinates:c}});
+  style.sources.ink = {type:'geojson', data:{type:'FeatureCollection', features:[...Object.entries(AT).map(([k, [a, b]]) => point(mine[k], [b, a], 0)), point(mine.Ulleungdo, [130.87, 37.5], 1), point(mine.Dokdo, [131.8665, 37.2418], 1), point(lang === 'ko' ? '동해' : 'East Sea', [130.6, 38.3], 2)]}};
+  style.layers.push({id:'ink', type:'symbol', source:'ink', maxzoom:12, filter:['<', get('small'), 2], layout:{'text-field':get('n'), 'text-size':['interpolate', ['linear'], ['zoom'], 5, 13, 10, 20], 'text-font':['Noto Sans Bold'], 'text-variable-anchor':['center','bottom','top','left','right'], 'text-radial-offset':.3, 'text-padding':1}, paint:{'text-color':'#17304f', 'text-halo-color':'#fff', 'text-halo-width':1.6}},
+    {id:'ink-sea', type:'symbol', source:'ink', maxzoom:9, filter:['==', get('small'), 2], layout:{'text-field':get('n'), 'text-size':14, 'text-font':['Noto Sans Italic']}, paint:{'text-color':'#2f5f86', 'text-halo-color':'#fff', 'text-halo-width':1}});
+  const map = new Map({container:box, style, ...(Object.hasOwn(AT, q.get('at')) ? {center:[lng, lat], zoom:zoom - 1} : {bounds:[[125.9, 33.1], [131.95, 38.6]], fitBoundsOptions:{padding:{top:14, bottom:52, left:6, right:14}}}), maxBounds:[[121.5, 31.5], [134.5, 40.2]], dragRotate:false, touchPitch:false, attributionControl:{compact:true}});
+  map.touchZoomRotate.disableRotation(); map.addControl(new NavigationControl({showCompass:false}));
+  map.on('error', e => { if (e.sourceId === 'openmaptiles' && !e.tile) sorry(); }); window.inkMap = map;
+}
 try {
-  if (!one || !key) sorry();
+  if (kind === 'open') open().catch(sorry);
+  else if (!one || !key) sorry();
   else if (kind === 'naver') new naver.maps.Map(box, {center:new naver.maps.LatLng(lat, lng), zoom, zoomControl:true});
   else if (kind === 'kakao') kakao.maps.load(() => { const map = new kakao.maps.Map(box, {center:new kakao.maps.LatLng(lat, lng), level:20 - zoom}); map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT); });
   else new Tmapv3.Map('m', {center:new Tmapv3.LatLng(lat, lng), width:'100%', height:'100%', zoom});

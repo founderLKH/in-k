@@ -132,6 +132,9 @@
 | 카카오맵 열기 `https://map.kakao.com/link/search/검색어` | 카카오맵 공식 안내의 바로가기 주소 | https://apis.map.kakao.com/web/guide/ |
 | 티맵 열기 `tmap://search?name=검색어`, 앱 `com.skt.tmap.ku`, `id431589174` | 휴대폰 앱만 열림. 공식 안내 글은 찾지 못함 **[확인 필요: 실제 아이폰과 갤럭시에서 눌러 보기]** | https://apps.apple.com/kr/app/id431589174 , https://play.google.com/store/apps/details?id=com.skt.tmap.ku |
 | 티맵은 한국어와 영어 | 현재 (앱스토어 설명) | https://apps.apple.com/kr/app/id431589174 |
+| 화면 안의 공개 지도 | OpenFreeMap. 무료, 가입과 키 없음, 영리 목적 가능, 출처 표시 필요(지도 아래에 저절로 나옴). 멈춰도 보상이 없는 무료 서비스라, 안 열리면 OpenStreetMap 링크를 보여 줌. 접속 기록에 IP를 남기지 않고 오류 기록에만 남으며 7일 뒤 지움 | https://openfreemap.org , https://openfreemap.org/privacy/ |
+| 지도 그리는 도구 | MapLibre GL JS 6.23.1 (BSD-3-Clause). `map/lib/`에 그대로 둠 | https://www.npmjs.com/package/maplibre-gl |
+| 지도 앱의 언어 | 네이버지도 앱: 한국어, 영어, 일본어, 중국어. 카카오맵 앱: 한국어, 영어. 두 회사의 컴퓨터용 웹 지도는 한국어가 기본 | https://apps.apple.com/kr/app/id311867728 |
 | 가 볼 만한 곳의 이름 | 이름만 적음. 여는 시간과 요금은 적지 않고 지도 앱에서 보게 함 | https://korean.visitkorea.or.kr |
 
 IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 스스로 찾는 것입니다. 화면 안의 진짜 지도(`map/index.html`)는 운영자가 자기 키를 `settings.js`의 `maps`에 넣은 회사만 켜집니다. 사용법의 출처: 네이버 https://navermaps.github.io/maps.js.ncp/docs/tutorial-2-Getting-Started.html (한국어, 영어, 중국어, 일본어 지도), 카카오 https://apis.map.kakao.com/web/guide/ (하루 300,000번까지 무료, 계정의 첫 앱만), 티맵 https://tmapapi.tmapmobility.com/terms.html (지도 보기 하루 100,000번까지 무료).

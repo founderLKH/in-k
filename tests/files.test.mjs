@@ -175,8 +175,8 @@ test('the old address of the cheat sheet leads to the page, and every link to th
   for (const f of ['app/app.js', 'cheatsheet/index.html', 'index.html', ...LANGS.map(l => `${l}/index.html`)]) for (const m of read(f).matchAll(/[\w./]*\w\.pdf/g)) assert.ok(m[0].endsWith('Korea_Travel_Survival_CheatSheet_2027.pdf'), `${f}: ${m[0]}`);
 });
 
-test('beside the contact address: how we reply, or that it is not decided yet, and where to send a wrong translation', () => {
-  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f); assert.match(h, /id="reply">\[[^\]]{8,}\]</, f); assert.match(h, /<details id="q3">.*?<a (?=[^>]*#contact)(?=[^>]*data-k="wrong")[^>]*>[^<]{4,}<\/a>.*?<\/details>/s, f); assert.match(h, /<div id="contact">.*?class="contact">.*?data-k="wrongc"/s, f); }
+test('beside the contact address: how and when we reply, and where to send a wrong translation', () => {
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f); assert.match(h, /id="reply">[^<\[]*24[^<\[]*</, f); assert.match(h, /<details id="q3">.*?<a (?=[^>]*#contact)(?=[^>]*data-k="wrong")[^>]*>[^<]{4,}<\/a>.*?<\/details>/s, f); assert.match(h, /<div id="contact">.*?class="contact">.*?data-k="wrongc"/s, f); }
 });
 
 test('the privacy text says the same in Korean, English, Khmer and Burmese', () => {

@@ -103,7 +103,7 @@ test('the map of Korea: a region, a town and a map app lead to the right address
 });
 test('the old cheat sheet address opens the page, and a wrong translation can be reported', async ({ page, site }) => {
   await page.goto(site + 'cheatsheet.html'); await expect(page).toHaveURL(/\/cheatsheet\/$/); await expect(page.locator('#go')).toBeVisible();
-  await page.goto(site + '#q3'); await page.locator('#q3 a[href="#contact"]').click(); await expect(page.locator('#contact')).toBeInViewport(); await expect(page.locator('#contact .contact')).toHaveText(/@/); await expect(page.locator('#reply')).toContainText('To be confirmed');
+  await page.goto(site + '#q3'); await page.locator('#q3 a[href="#contact"]').click(); await expect(page.locator('#contact')).toBeInViewport(); await expect(page.locator('#contact .contact')).toHaveText(/@/); await expect(page.locator('#reply')).toHaveText('Write in any language. We reply in your language within 24 hours.');
 });
 test('the examples in the search box find a guide in every language', async ({ page, site }) => {
   test.setTimeout(60000);

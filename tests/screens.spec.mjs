@@ -87,7 +87,7 @@ test('the first 30 days: ticks stay on the phone, and the way there and back is 
   await page.goto(site + 'app/#help'); await page.locator('#find').fill('checklist first week'); await expect(page.locator('#fout')).toContainText('First 7 days, first 30 days'); for (const n of ['119', '112', '1330', '1345']) await expect(page.locator(`#sos a[href="tel:${n}"]`)).toHaveCount(1);
 });
 test('everything to tap in the lists of the homepage is large enough for a thumb', async ({ page, site }) => {
-  for (const l of ['', 'ko/', 'my/', 'ar/']) { await page.goto(site + l); const small = await page.locator('.sos a, .go a, .need a, .more a, .first a, .joinrow a, .joinrow button').evaluateAll(a => a.map(e => [e.textContent.trim(), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44)); expect(small, l).toEqual([]); }
+  for (const l of ['', 'ko/', 'my/', 'ar/']) { await page.goto(site + l); await page.locator('#q3 summary').click(); const small = await page.locator('[data-k=wrong], .sos a, .go a, .need a, .more a, .first a, .joinrow a, .joinrow button').evaluateAll(a => a.map(e => [e.textContent.trim(), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44)); expect(small, l).toEqual([]); }
 });
 test('the map of Korea: a region, a town and a map app lead to the right address, in every language', async ({ page, site, server }) => {
   test.setTimeout(60000); const first = page.locator('#hv-map .near a').first(), decoded = async l => decodeURIComponent(await l.getAttribute('href'));

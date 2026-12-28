@@ -1269,6 +1269,21 @@ const TRAVEL = [
   ['table',[[['Olive Young','올리브영','Olive Young'],['Skincare and make-up. Popular small buys: sheet masks, hand cream, lip balm, sunscreen. Read the ingredients, and start with a small amount if a product is new to you.','기초 화장품과 색조. 작은 선물로 마스크팩, 핸드크림, 립밤, 선크림이 인기예요. 전성분을 확인하고, 처음 쓰는 제품은 조금만 먼저 써 보세요.','护肤和彩妆。面膜、护手霜、润唇膏、防晒霜都是常见的小礼物。请看成分表，第一次用的产品先少量试用。']],[['Daiso','다이소','大创 Daiso'],['Cheap travel helpers: umbrella, hand warmers, travel bottles, plug adapter, laundry bag.','싸고 쓸모 있는 여행용품: 우산, 핫팩, 여행용 병, 어댑터, 세탁망.','便宜实用的旅行用品：雨伞、暖宝宝、分装瓶、转换插头、洗衣袋。']],[['Pharmacy (\uc57d)','약국','药店（약）'],['Look for the green or red sign \uc57d. Plasters, blister pads, pain patches, travel sickness pills. Tell the pharmacist about allergies and other medicine.','초록이나 빨간 간판의 약. 밴드, 물집 밴드, 파스, 멀미약. 알레르기와 먹는 약을 약사에게 말해요.','找绿色或红色的“약”字招牌。创可贴、水泡贴、膏药、晕车药。请告诉药剂师过敏和正在吃的药。']]]],
   ['dots',['Tax refund at the till','매장에서 바로 환급받기','在收银台当场退税'],[['Bring your passport. A photo is not enough in most shops.','여권을 가져가요. 사진은 안 되는 곳이 많아요.','请带护照原件，多数店不接受照片。'],['Spend 15,000 won or more on one receipt, in a shop with a Tax Free sign.','Tax Free 표시가 있는 가게에서 한 번에 15,000원 이상 사요.','在有 Tax Free 标志的店，一次消费满15,000韩元。'],['Under 1,000,000 won at one time, and up to 5,000,000 won in total for the trip.','한 번에 100만 원 미만, 여행 동안 모두 합쳐 500만 원까지예요.','单次低于100万韩元，整个旅程合计不超过500万韩元。'],['Over that? Keep the refund slip and do it at the airport before you check your bags.','넘으면 환급 전표를 받아 두고, 공항에서 짐을 부치기 전에 해요.','超过的话，保留退税单，在机场托运行李之前办理。']]],
   ['note',['For visitors who stay less than six months. People who work in Korea cannot get it.','6개월보다 짧게 머무는 여행자를 위한 제도예요. 한국에서 일하는 분은 받을 수 없어요.','适用于停留不满六个月的旅客。在韩国工作的人不能退税。']]]},
+ {id:'oliveyoung', n:['Olive Young stores and weekly K-Beauty picks','올리브영 매장과 이번 주 K-뷰티 추천','Olive Young门店与本周K-뷰티推荐'], s:['Stores across Korea and this week’s bestsellers','전국 매장 찾기와 이번 주 인기 화장품','全韩国门店查找与本周热门化妆品'], b:[
+  ['p',['Olive Young is Korea’s best-known health and beauty store, with more than 1,300 stores across the country. Here is how to find a store anywhere, ten large stores in major cities, and this week’s K-Beauty picks from Olive Young’s official bestseller list.','올리브영은 한국에서 가장 잘 알려진 헬스&뷰티 스토어예요. 전국에 1,300개가 넘는 매장이 있어요. 어디서든 매장을 찾는 방법, 주요 도시의 큰 매장 열 곳, 그리고 올리브영 공식 베스트셀러 순위에서 고른 이번 주 K-뷰티 추천을 안내해요.','Olive Young是韩国最有名的健康与美妆店，全国有超过1,300家门店。本页介绍在韩国任何地方查找门店的方法、主要城市的十家大型门店，以及从Olive Young官方畅销榜选出的本周K-뷰티推荐。']],
+  ['url',['Official store finder','공식 매장 찾기','官方门店查找'],'https://www.oliveyoung.co.kr/store/store/getStoreInfoMain.do'],
+  ['url',['Nearby stores on mobile','모바일에서 주변 매장 찾기','手机查找附近门店'],'https://m.oliveyoung.co.kr/m/mtn/store/search/nearby-stores'],
+  ['url',['Olive Young Global (online)','올리브영 글로벌 (온라인)','Olive Young全球官网（线上）'],'https://global.oliveyoung.com/'],
+  ['sub',['Find a store by region','지역별로 매장 찾기','按地区查找门店']],
+  ['oyregions'],
+  ['sub',['Ten large stores in major cities','주요 도시의 큰 매장 열 곳','主要城市的十家大型门店']],
+  ['oystores'],
+  ['dots',['Before you pay','결제 전에 확인하세요','付款前请注意'],[
+    ['Bring your passport. Many stores ask for the physical passport, not a photo, to give a tax refund.','여권을 챙기세요. 세금 환급을 받을 때 사진이 아니라 실물 여권을 요구하는 매장이 많아요.','请带护照原件。很多门店办理退税时要求出示护照原件，而不是照片。'],
+    ['Ask at the till before you pay. The minimum spend, the refund amount and whether a store gives an immediate refund can change and differ by store.','결제하기 전에 계산대에서 물어보세요. 최소 결제금액, 환급액, 즉시 환급 가능 여부는 바뀌거나 매장마다 다를 수 있어요.','付款前请问一下收银台。最低消费金额、退税金额以及是否可即时退税可能会有变动，各门店也不同。'],
+    ['Opening hours can change on holidays. Check the store page or the official store finder before you go.','영업시간은 휴일마다 바뀔 수 있어요. 가기 전에 매장 페이지나 공식 매장 찾기에서 확인하세요.','营业时间在节假日可能变动。出发前请查看门店页面或官方门店查找。']]],
+  ['link',['Shopping and tax refund','쇼핑과 세금 환급','购物与退税'],'travel-shop'],
+  ['oypicks']]},
  {id:'talk', n:['Translate and message','번역과 메신저','翻译与聊天'], s:['Papago and KakaoTalk','파파고, 카카오톡','Papago 和 KakaoTalk'], b:[
   ['dots',null,[['Papago: point the camera at a menu, a skincare label or a washing machine.','파파고: 메뉴판, 화장품 라벨, 세탁기를 카메라로 비춰 보세요.','Papago：用相机对准菜单、护肤品标签或洗衣机。'],['KakaoTalk: friends, landlords, hair salons and guesthouses all use it.','카카오톡: 친구, 집주인, 미용실, 숙소가 모두 써요.','KakaoTalk：朋友、房东、美发店和民宿都在用。']]],
   ['link',['Translate in IN-K','IN-K에서 번역하기','用IN-K翻译'],'words']]}
@@ -1577,6 +1592,69 @@ function btnPanel(head, items, note) {
   items.forEach(([ko, en, kod, zhd]) => { const w = el('div', 'k'), b = el('span', 'kb', ko), sm = el('small', '', S.lang === 'ko' ? kod : isZh() ? zhd : tx(en)); b.lang = 'ko'; w.append(b, sm); keys.append(w); });
   box.append(keys); if (note) box.append(el('p', 'note', tri(...note))); return box;
 }
+// Olive Young: region map searches, ten large stores (official pages read on 28 December 2026) and the weekly picks (app/kbeauty.json)
+const OYREGIONS = [[['Seoul'],'서울'],[['Gyeonggi','Incheon'],'경기 인천'],[['Busan'],'부산'],[['Daegu','Gyeongbuk'],'대구 경북'],[['Daejeon','Chungbuk','Chungnam'],'대전 충청'],[['Gwangju','Jeonnam','Jeonbuk'],'광주 전라'],[['Gangwon'],'강원'],[['Jeju'],'제주']];
+const OYSTORES = [
+ {id:'myeongdong', n:['Myeongdong Town','명동 타운','Myeongdong Town'], ko:'명동 타운', addr:'서울특별시 중구 명동길 53 1~2층', h:'10:00–22:30', svc:['refund'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/D176', src:'oy'},
+ {id:'hongdae', n:['Hongdae Town','홍대 타운','Hongdae Town'], ko:'홍대 타운', addr:'서울특별시 마포구 홍익로6길 57', h:'10:00–22:30', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DE3C', src:'oy'},
+ {id:'seongsu', n:['Olive Young N Seongsu','올리브영N 성수','Olive Young N Seongsu'], ko:'올리브영N 성수', addr:'서울특별시 성동구 연무장7길 13 팩토리얼 성수', h:'10:00–22:00', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DE25', src:'oy'},
+ {id:'gangnam', n:['Gangnam Town','강남 타운','Gangnam Town'], ko:'강남 타운', addr:'서울특별시 서초구 강남대로 429 동일빌딩 1~3층', h:'10:00–22:30', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DAEA', src:'oy'},
+ {id:'guwol', n:['Guwol Town','구월 타운','Guwol Town'], ko:'구월 타운', addr:'인천광역시 남동구 예술로 126', h:'10:00–23:00', svc:['refund','instant'], off:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=148504', src:'kto'},
+ {id:'seomyeon', n:['Seomyeon Town','서면 타운','Seomyeon Town'], ko:'서면 타운', addr:'부산광역시 부산진구 중앙대로 704-1', h:'10:00–23:00', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DE4D', src:'oy'},
+ {id:'daegu', n:['Daegu Town','대구 타운','Daegu Town'], ko:'대구 타운', addr:'대구광역시 중구 동성로5길 33', h:'10:30–22:30', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DB47', src:'oy'},
+ {id:'daejeon', n:['Daejeon Town','대전 타운','Daejeon Town'], ko:'대전 타운', addr:'대전광역시 서구 둔산로 29', h:'10:00–23:00', svc:['refund','instant'], off:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147035', src:'kto'},
+ {id:'gwangju', n:['Gwangju Town','광주 타운','Gwangju Town'], ko:'광주 타운', addr:'전남광주통합특별시 동구 충장로 87-2', h:'10:30–22:30', svc:['refund','instant'], off:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147976', src:'kto'},
+ {id:'jeju', n:['Jeju Town','제주 타운','Jeju Town'], ko:'제주 타운', addr:'제주특별자치도 제주시 광양11길 2', h:'10:30–23:00', svc:['refund','instant'], off:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=202056', src:'kto'}
+];
+const OYCATS = {serum:['Skincare · Serum','스킨케어 · 세럼','护肤 · 精华'], cream:['Skincare · Cream','스킨케어 · 크림','护肤 · 面霜'], mask:['Mask','마스크팩','面膜'], sun:['Sunscreen','선케어','防晒'], makeup:['Makeup','메이크업','彩妆'], cleanse:['Cleansing','클렌징','洁面']};
+let KB = null, kbTry = false;
+async function loadKB() {
+  if (KB || kbTry) return; kbTry = true;
+  try { const r = await fetch('kbeauty.json', {cache:'no-cache'}); if (!r.ok) throw 0; const d = await r.json(); if (!Array.isArray(d.picks) || !/^\d{4}-\d{2}-\d{2}$/.test(d.checked_at)) throw 0; KB = d; } catch (e) { kbTry = false; KB = null; }
+  if (tab === 'help' && gOpen === 'oliveyoung') drawGuides();
+}
+function oyRegions() {
+  const box = el('div', 'oyreg'), e = encodeURIComponent;
+  OYREGIONS.forEach(([ks, q]) => {
+    const row = el('div', 'oy-region'), links = el('span', 'oymaps');
+    row.append(el('b', '', ks.map(k => tri(...CITY.find(x => x[0] === k))).join(' · ')));
+    [['Naver', 'https://map.naver.com/p/search/'], ['Kakao', 'https://map.kakao.com/link/search/'], ['Google', 'https://www.google.com/maps/search/?api=1&query=']].forEach(([n, base]) => { const a = el('a', '', n); a.href = base + e('올리브영 ' + q); a.target = '_blank'; a.rel = 'noopener'; a.dir = 'ltr'; links.append(a); });
+    row.append(links); box.append(row);
+  });
+  return box;
+}
+function oyStores() {
+  const ul = el('ul', 'oyst');
+  OYSTORES.forEach(st => {
+    const li = el('li', 'oy-store'), h = el('h5', 'oynm'), meta = el('p', 'oymeta'), r = el('div', 'row'), ad = el('p', 'oyaddr', st.addr);
+    li.id = 'oy-' + st.id; ad.lang = 'ko'; ad.dir = 'ltr';
+    h.append(el('b', '', tri(...st.n))); if (S.lang !== 'ko') h.append(el('small', '', st.ko)); h.firstChild.lang = S.lang === 'ko' ? 'ko' : 'en'; if (h.lastChild !== h.firstChild) h.lastChild.lang = 'ko';
+    const ht = el('span', 'oytag', st.h); ht.dir = 'ltr'; meta.append(ht); if (st.svc.includes('refund')) meta.append(el('span', 'oytag', tri('Tax refund', '세금 환급', '退税'))); if (st.svc.includes('instant')) meta.append(el('span', 'oytag on', tri('Immediate tax refund', '즉시 환급', '即时退税')));
+    const m = mapLink('올리브영 ' + st.ko, 'abtn', tri('Open in a map app', '지도 앱에서 열기', '在地图应用中打开'));
+    const o = el('a', 'abtn', st.src === 'oy' ? tri('Official store page', '공식 매장 페이지', '官方门店页面') : 'VisitKorea'); o.href = st.off; o.target = '_blank'; o.rel = 'noopener';
+    r.append(m, o); li.append(h, ad, meta, r); ul.append(li);
+  });
+  return ul;
+}
+function oyPicks() {
+  const box = el('div', 'oypicks'); box.id = 'oypicks';
+  box.append(el('h4', '', tri('Weekly K-Beauty picks', '이번 주 K-뷰티 추천', '本周K-뷰티推荐')));
+  box.append(el('p', 'note oystat', tri('Not sponsored. Ranked by Olive Young’s official bestsellers. Prices change with sales — check in store or online.', '광고·협찬이 아니에요. 올리브영 공식 베스트셀러 순위에서 골랐어요. 가격은 세일마다 바뀌니 매장이나 온라인에서 확인하세요.', '非广告、非赞助。按Olive Young官方畅销榜排序。价格随促销变动，请在门店或网上确认。')));
+  if (!KB) {
+    box.append(el('p', 'note', kbTry ? tri('Loading the weekly picks…', '이번 주 추천을 불러오고 있어요…', '正在加载本周推荐…') : tri('The weekly picks did not load. Check your connection and open this page again.', '이번 주 추천을 불러오지 못했어요. 인터넷을 확인하고 다시 열어 주세요.', '本周推荐加载失败。请检查网络后重新打开。')));
+    if (!kbTry) loadKB();
+    return box;
+  }
+  const ol = el('ol', 'oylist');
+  KB.picks.forEach(p => {
+    const li = el('li', 'oy-pick'), top = el('p', 'oytop'), h = el('p', 'oyname'), why = S.lang === 'ko' ? p.why.ko : isZh() ? hz(p.why.zh) : tx(p.why.en), a = el('a', 'abtn', tri('Official product page', '공식 상품 페이지', '官方商品页面')), ck = el('p', 'note oychk', tri('Checked', '확인한 날', '核对日期') + ': ');
+    li.id = 'oyp-' + p.id; top.append(el('span', 'oyrank', '#' + p.rank), el('span', 'oycat', tri(...(OYCATS[p.cat] || OYCATS.serum))));
+    h.append(el('b', '', (S.lang === 'ko' ? p.brand.ko : p.brand.en) + ' · '), el('span', '', S.lang === 'ko' ? p.name.ko : p.name.en));
+    a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; ck.append(el('bdi', '', KB.checked_at));
+    li.append(top, h, el('p', 'oywhy', why), ck, a); ol.append(li);
+  });
+  box.append(ol); return box;
+}
 
 const GUIDE_POST = `\u{1F4CC} [Ultimate 2027 Survival Guide] Essential Apps & Life Hacks for Travelers & New Expats in Korea \u{1F1F0}\u{1F1F7}
 
@@ -1667,7 +1745,8 @@ const SRC = {
   'living-start':['2026-12-28','www.hikorea.go.kr','www.law.go.kr','www.nhis.or.kr'], 'living-arc':['2026-12-28','www.hikorea.go.kr','www.easylaw.go.kr','unipass.customs.go.kr'], 'living-study':['2026-12-28','www.hikorea.go.kr','www.nhis.or.kr','www.topik.go.kr'],
   'living-tax':['2026-12-28','www.nts.go.kr','www.nhis.or.kr'], 'living-home':['2026-12-28','www.easylaw.go.kr','www.iros.go.kr'], 'living-movein':['2026-12-28','www.juso.go.kr','ems.epost.go.kr','parcel.epost.go.kr','www.kgs.or.kr'], 'living-buttons':['2026-12-28','www.easylaw.go.kr','www.kgs.or.kr','www.mois.go.kr'], 'living-med':['2026-12-26','www.e-gen.or.kr','www.nhis.or.kr'], 'living-work':['2026-12-26','www.hikorea.go.kr','www.work24.go.kr'], 'living-drive':['2026-12-28','www.safedriving.or.kr'],
   'living-scam':['2026-12-28','www.fss.or.kr','www.easylaw.go.kr'], 'living-utility':['2026-12-28','online.kepco.co.kr','www.easylaw.go.kr'], 'living-leave':['2026-12-28','www.hikorea.go.kr','www.nps.or.kr','www.nhis.or.kr'],
-  'need-lost':['2026-12-28','minwon24.police.go.kr','www.hikorea.go.kr'], 'need-care':['2026-12-28','www.e-gen.or.kr'], 'need-job':['2026-12-28','labor.moel.go.kr'], 'need-house':['2026-12-28','www.easylaw.go.kr','www.myhome.go.kr'], 'need-disaster':['2026-12-28','www.safekorea.go.kr','eng.safekorea.go.kr','www.mois.go.kr']
+  'need-lost':['2026-12-28','minwon24.police.go.kr','www.hikorea.go.kr'], 'need-care':['2026-12-28','www.e-gen.or.kr'], 'need-job':['2026-12-28','labor.moel.go.kr'], 'need-house':['2026-12-28','www.easylaw.go.kr','www.myhome.go.kr'], 'need-disaster':['2026-12-28','www.safekorea.go.kr','eng.safekorea.go.kr','www.mois.go.kr'],
+  'travel-oliveyoung':['2026-12-28','www.oliveyoung.co.kr','m.oliveyoung.co.kr','english.visitkorea.or.kr']
 };
 const byAI = () => /^(en|ko)$/.test(S.lang) ? '' : tri('This text was translated by Claude, not yet checked by a native speaker.', '', '译文由Claude翻译，尚未经母语者校对。');
 function srcNote(hash) {
@@ -1682,6 +1761,7 @@ function blocks(list) {
     if (k === 'dots') { head(a); p.append(dotList(b)); }
     if (k === 'table') { head(b); const u = el('ul', 'gtable'); a.forEach(([n, x]) => { const l = el('li'); l.append(el('b', '', tri(...n)), el('p', '', tri(...x))); u.append(l); }); p.append(u); }
     if (k === 'deadline') p.append(deadlineCard()); if (k === 'btns') p.append(btnPanel(a, b, c));
+    if (k === 'oyregions') p.append(oyRegions()); if (k === 'oystores') p.append(oyStores()); if (k === 'oypicks') p.append(oyPicks());
     if (k === 'say') p.append(sayRow(a, b, c, d)); if (k === 'check') p.append(tickList(a, b, c)); if (k === 'vs') { head(a); p.append(vsTable([null, b, c], d)); }
     if (k === 'copy') { head(a); const w = el('div', 'words'); b.forEach(x => { const q = el('button', '', x); q.lang = 'ko'; q.onclick = () => copyText(x, 1); w.append(q); }); p.append(w); }
     if (k === 'link') { let r = p.lastChild; if (!r || !r.classList.contains('row')) p.append(r = el('div', 'row')); const q = el('button', '', tri(...a)); q.onclick = () => visit(b); r.append(q); }
@@ -1862,7 +1942,8 @@ const KEYS = {
   bus:'express intercity bus timetable terminal kobus bustago schedule 버스 시간표 터미널 첫차 막차 예매 大巴 长途汽车 时刻表 客运站', eat:'restaurant food best michelin where to eat lunch dinner 식당 음식점 밥집 추천 미쉐린 점심 저녁 餐厅 好吃 推荐 米其林',
   rail:'metro subway line station map timetable last train first train transfer way finder 노선도 시간표 막차 첫차 환승 역 길찾기 线路图 时刻表 末班车 首班车', air:'incheon airport arex bus limousine terminal flight t1 t2 공항버스 공항철도 터미널 비행기 机场 大巴 航站楼',
   trash:'garbage recycling bag bin waste sofa 분리수거 종량제 봉투 재활용 음식물 가구 스티커 垃圾 分类 垃圾袋', cards:'vegan vegetarian halal allergy spicy staff show pharmacy medicine cold fever prescription taxi trunk kiosk receipt bag heat top up boiler leak check 비건 채식 할랄 알레르기 못 먹어요 약국 감기 처방전 택시 트렁크 영수증 봉투 데워 키오스크 보일러 누수 素食 清真 过敏 药房 感冒 处方 出租车 后备箱 小票 袋子 加热 锅炉 漏水',
-  buttons:'buttons kiosk keypad boiler panel trash bag food waste card cash takeout here cancel 전원 난방 온돌 실내 온수 외출 일반쓰레기 음식물쓰레기 카드결제 현금 포장 매장 취소 버튼 按钮 锅炉 地暖 垃圾袋 刷卡 打包 取消', tr:'translate papago 번역 통역 翻译',
+  buttons:'buttons kiosk keypad boiler panel trash bag food waste card cash takeout here cancel 전원 난방 온돌 실내 온수 외출 일반쓰레기 음식물쓰레기 카드결제 현금 포장 매장 취소 버튼 按钮 锅炉 地暖 垃圾袋 刷卡 打包 取消',
+  oliveyoung:'olive young oliveyoung cosmetics k-beauty kbeauty skincare serum cream mask sunscreen makeup cleansing cushion weekly picks bestseller tax refund store finder myeongdong hongdae seongsu gangnam busan daegu daejeon gwangju jeju 올리브영 화장품 코스메틱 K-뷰티 세럼 크림 마스크팩 선크림 메이크업 클렌징 쿠션 주간 추천 베스트셀러 세금 환급 면세 매장 찾기 명동 홍대 성수 강남 化妆品 护肤 精华 面霜 面膜 防晒 彩妆 洁面 气垫 推荐 排行 退税 门店 明洞 弘大 圣水 江南', tr:'translate papago 번역 통역 翻译',
   wx:'weather temperature rain snow cold hot forecast 날씨 기온 비 눈 추위 더위 일기예보 天气 温度 下雨 下雪', join:'sign up login google register account join member 가입 로그인 회원가입 구글 계정 登录 注册 加入 会员', badge:'badge role 뱃지 배지 역할 호패 徽章', rules:'guidelines rules about 규칙 이용 규칙 소개 守则 规定'
 };
 const TKEYS = {'Furniture and mattress':'sofa bed chair desk table 소파 침대 의자 책상 식탁 沙发 床 椅子 桌子'};
@@ -2293,4 +2374,5 @@ new MutationObserver(m => { for (const x of m) for (const n of x.addedNodes) if 
 const start = d => { if (d && typeof d === 'object') { if (d.draft) S.draft = d.draft; if (d.corner in CORNERS) corner = +d.corner; if (d.cat) cat = d.cat; } if (!follow(location.hash.slice(1)) && d) { follow(d.tab); if (VIEWS.includes(d.view)) view = d.view; } if (d && d.find) $('tsearch').value = d.find; if (d && d.q) $('find').value = d.q; if (d && d.say) $('trin').value = d.say; if (d && Array.isArray(d.got) && d.got.length === 3) trGot = d.got.map(String); $('answer').value = S.draft; draw(); if (loaded) land(); if (!HOME.test(S.lang)) setLang(S.lang); };
 hot?.ready ? hot.ready(start) : start(hot?.data);
 loadWx();
+loadKB();
 }

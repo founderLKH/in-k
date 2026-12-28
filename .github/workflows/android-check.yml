@@ -41,6 +41,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix: { api: [36, 28] }
+    env:
+      ANDROID_AVD_HOME: /home/runner/.android/avd # 만드는 곳과 켜는 곳이 달라 'Unknown AVD'가 나던 것을 막는다
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -51,11 +53,19 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: 에뮬레이터 켜기
         run: |
+          mkdir -p "$ANDROID_AVD_HOME"
           IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "$IMG" emulator platform-tools > /dev/null
           echo no | $ANDROID_HOME/cmdline-tools/latest/bin/avdmanager create avd -n phone -k "$IMG" -d pixel_5
+          $ANDROID_HOME/emulator/emulator -list-avds
           nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
-          timeout 600 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          PID=$!
+          for i in $(seq 1 120); do # 꺼졌으면 기다리지 않고 바로 까닭을 보여 준다
+            kill -0 $PID || { tail -40 emulator.log; exit 1; }
+            [ "$($ANDROID_HOME/platform-tools/adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && exit 0
+            sleep 5
+          done
+          tail -60 emulator.log; exit 1
       - name: 눌러 보기와 화면 사진
         run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 scripts/device_check.py apk/app-debug.apk shots-${{ matrix.api }}
       - uses: actions/upload-artifact@v4

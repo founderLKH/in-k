@@ -101,14 +101,14 @@ test('every homepage shows the way to the guides, keeps its four promises and sa
 test('every homepage answers the common questions and marks its own language', () => {
   for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
     const h = read(f); for (let i = 1; i <= 8; i++) { const d = h.match(new RegExp(`<details id="q${i}">(.*?)</details>`, 's')); assert.ok(d, `${f}: question ${i}`); assert.match(d[1], /data-k="q\d"[^>]*>[^<]{4,}</); assert.match(d[1], /data-k="a\d"[^>]*>[^<]{15,}</, `${f}: answer ${i}`); }
-    assert.match(h, /href="#q5"/, `${f}: the numbers do not say where they come from`); assert.equal((h.match(/ aria-current="?page/g) || []).length, 1, f); assert.equal((h.match(/<div class="wrap tongues">.*?<\/div>/s)[0].match(/<a /g) || []).length, 16, f);
+    assert.match(h, /href="#q5"/, `${f}: the numbers do not say where they come from`); assert.equal((h.match(/ aria-current="?page/g) || []).length, 1, f); assert.equal((h.match(/<div class="tongues">.*?<\/div>/s)[0].match(/<a /g) || []).length, 16, f);
   }
 });
 
 test('every homepage has help at the top, says why it was made, and knows today in its own language', () => {
   const app = read('app/app.js'), why = new Set();
   for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
-    const h = read(f), top = h.slice(0, h.indexOf('<main id="home">')); for (const to of ['tel:119', 'tel:112']) assert.ok(top.includes(`href="${to}"`), `${f}: ${to} is not at the top`); assert.match(top, /href="[^"]*app\/#need"/, f); assert.match(h.slice(h.indexOf('<footer')), /href="tel:1330"/, f);
+    const h = read(f), top = h.slice(0, h.indexOf('<main id="home">')); for (const to of ['tel:119', 'tel:112', 'tel:1330', 'tel:1345']) assert.ok(top.includes(`href="${to}"`), `${f}: ${to} is not at the top`); assert.match(top, /href="[^"]*app\/#need"/, f); assert.match(h.slice(h.indexOf('<footer')), /href="tel:1330"/, f);
     const s = h.match(/data-k="story">([^<]{40,})</); assert.ok(s, `${f}: no story`); assert.ok(s[1].includes('IN-K')); why.add(s[1]);
     const d = json(`today/${l}.json`); assert.deepEqual(Object.keys(d.w).sort(), ['c', 'h', 'm', 'o', 'p', 'r', 's']); assert.deepEqual(d.c.map(x => x[0]), ['서울', '부산', '제주']); assert.ok(d.k.length > 15, l); for (const k of d.k) { assert.equal(k.length, 3); assert.match(k[0], /[가-힣]/); assert.ok(app.includes(`'${k[0]}'`), `${l}: ${k[0]} is not in the app`); }
   }
@@ -147,6 +147,15 @@ test('scams, bills and leaving Korea: in the living guides and on every homepage
   for (const id of ['scam', 'utility', 'leave']) { const g = part.split(`\n {id:'${id}'`)[1]?.split('\n {id:')[0]; assert.ok(g, id); const urls = [...g.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]), tels = [...g.match(/\['tel',\[(.*?)\]\]\]/s)[1].matchAll(/\['([\d-]{3,9})',\[/g)].map(m => m[1]); assert.ok(tels.length > 1, id); for (const x of [...urls.map(u => new URL(u).host), ...tels]) assert.ok(src.includes(x), `${id}: ${x} is not in docs/SOURCES.md`); }
   const ids = [...app.slice(app.indexOf('const TRAVEL'), app.indexOf('const NEED')).matchAll(/\n \{id:'(\w+)', n:/g)].map(m => m[1]).concat([...part.matchAll(/\n \{id:'(\w+)', n:/g)].map(m => m[1])).filter(id => !/^c\d$/.test(id)); assert.ok(ids.length > 22, `${ids.length} guides`);
   for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f); for (const id of ids) assert.match(h, new RegExp(`href="[^"]*app/#(travel|living)-${id}"`), `${f}: no way to ${id}`); }
+});
+
+test('the lists to tick, the table before and after the card, and the official pages under each guide', () => {
+  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), has = h => new RegExp(`\\n \\{id:'${h.split('-')[1]}', n:`).test(app);
+  const map = app.slice(app.indexOf('const SRC = {'), app.indexOf('const byAI')), rows = [...map.matchAll(/'([a-z]+-[a-z]+)':\['([\d-]+)'((?:,'[\w.-]+')+)\]/g)]; assert.ok(rows.length > 18, `${rows.length} guides`);
+  for (const [, id, day, hosts] of rows) { assert.ok(has(id), `${id} is not a guide`); assert.match(day, /^20\d\d-\d\d-\d\d$/); for (const u of hosts.match(/[\w.-]+/g)) { assert.match(u, /\.(go|or|co)\.kr$/, u); assert.ok(src.includes(u), `${id}: ${u} is not in docs/SOURCES.md`); } }
+  for (const id of ['living-start', 'living-arc', 'living-home', 'living-med', 'living-tax', 'living-work', 'study-visa']) assert.ok(rows.some(r => r[1] === id), `${id}: a guide on visas, health, tax or contracts without its official pages`);
+  const lists = [...app.matchAll(/\['check','(\w)',.*?\n\s+(\['[\s\S]*?\])\]\]/g)]; assert.deepEqual(lists.map(l => l[1]), ['a', 'b', 'h']); for (const l of lists) { const ids = [...l[2].matchAll(/^\s*\['(\w+)',\['/gm)].map(m => m[1]); assert.ok(ids.length > 5, l[1]); assert.equal(new Set(ids).size, ids.length); }
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f); for (const k of ['go30', 'wait', 'adult', 'official', 'ainote', 'sos4']) assert.match(h, new RegExp(`data-k="${k}"[^>]*>[^<]{4,}<`), `${f}: ${k}`); assert.match(h, /data-k="adult"[^>]*>[^<]*19[^<]*(?:Google|구글)[^<]*</, f); assert.match(h.slice(h.indexOf('<footer')), /href="https:\/\/www\.hikorea\.go\.kr"/, f); }
 });
 
 test('the old address of the cheat sheet leads to the page, and every link to the PDF is a real file', () => {

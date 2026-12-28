@@ -4,7 +4,8 @@ export const LIMIT = 500;
 export const TAPS = [
   { name: 'blue bar: the cheat sheet', from: '', tap: '#notice a', shows: 'h1' },
   { name: 'Open the app', from: '', tap: '.go a >> nth=0', shows: '#quick' },
-  { name: 'Join', from: '', tap: '.go a >> nth=1', shows: '#cbody' },
+  { name: 'My first 30 days', from: '', tap: '.go a >> nth=1', shows: '.pane .prep' },
+  { name: 'Join', from: '', tap: '.joinrow a', shows: '#cbody' },
   { name: 'Subway and train', from: '', tap: 'a[href*="#rail"]', shows: '#hv-rail' },
   { name: 'Phone numbers', from: '', tap: 'a[href*="#numbers"]', shows: '#nums' },
   { name: 'cheat sheet to the app', from: 'cheatsheet/', tap: 'a[href*="#travel"]', shows: '#help' }

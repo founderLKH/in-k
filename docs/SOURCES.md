@@ -1,6 +1,6 @@
 # 안내의 출처
 
-앱의 '도움이 필요해요' 안내 네 개가 무엇을 보고 쓴 것인지 적은 목록입니다. 고칠 때는 공식 페이지를 다시 보고, 여기와 앱의 확인 날짜를 함께 고칩니다. 상태는 `현재 시행 / 시행 예정 / 확인 필요`로 나눕니다.
+앱의 안내가 무엇을 보고 쓴 것인지 적은 목록입니다. 안내 아래에 보이는 확인한 날과 공식 페이지는 `app/app.js`의 `SRC`에 있습니다. 고칠 때는 공식 페이지를 다시 보고, 여기와 앱의 확인 날짜를 함께 고칩니다. 상태는 `현재 시행 / 시행 예정 / 확인 필요`로 나눕니다.
 
 ## 물건을 잃어버렸을 때 (`#need-lost`, 2026년 12월 28일 확인)
 
@@ -91,6 +91,36 @@
 | 1개월 넘게 외국에 있으면 출국한 다음 날 건강보험(지역가입자) 자격이 끝남 | 현재 시행 (보건복지부고시 제2025-69호 제4조) | https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=41 |
 
 휴대폰을 마지막에 해지하기, 계좌를 닫기 전에 확인하기, 카드를 두 장 챙기기는 규정이 아니라 생활 조언입니다. 재입국 규정은 사람마다 달라 1345에 묻도록 썼습니다.
+
+## 처음 30일, 등록증 앞뒤, 집 구하기 (`#living-start`, `#living-arc`, `#living-home`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 90일 안에 외국인등록, 이사하면 15일 안에 신고(출입국이나 주민센터), 등록증 35,000원 | 현재 시행 (출입국관리법 제31조, 제36조) | https://www.hikorea.go.kr , https://www.ydp.go.kr/www/contents.do?key=2684 |
+| 외국인의 등록과 주소 신고는 주민등록, 전입신고와 같은 효력. 확정일자와 함께 보증금을 지켜 줌 | 현재 시행 (출입국관리법 제88조의2, 대법원 2015다254507) | https://www.lawtimes.co.kr/Content/Article?serial=152267 |
+| 선불 유심은 여권, 은행은 여권이나 등록증, 지점마다 다름 | 은행과 통신사마다 다름 | https://studyinkorea.go.kr/ko/life/livingAndHousing.do |
+| 본인인증(PASS)이 등록증 전에는 대부분 안 됨 | 앱의 `본인인증이 안 될 때`와 같은 내용. 공식 문장은 찾지 못함 **[확인 필요]** | 통신사 114 |
+| 배달의민족 비회원 주문과 해외 카드 | 앱의 `배달 음식` 안내와 같은 내용 | 앱의 `#travel-deliv` |
+| 개인통관고유부호는 외국인등록증이 필요 | 관세청 영어 안내(2022년 11월). 여권으로 받는 길이 새로 생겼는지는 **[확인 필요: 관세청 125]** | https://www.customs.go.kr/download/_down/eng_FAQ_221122.pdf , https://unipass.customs.go.kr |
+| 이름, 전화번호, 우편번호가 주문과 같아야 통관 | 현재 시행 (2026년 2월부터 우편번호도 확인) | https://www.korea.kr/news/reporterView.do?newsId=148959403 |
+| 건강보험은 대부분 6개월 뒤, D-2는 등록한 날 | 현재 시행 | https://www.nhis.or.kr |
+| 계약 신고: 보증금 60,000,000원이나 월세 300,000원을 넘으면 30일 안에. 수도권, 광역시, 세종, 제주, 도의 시 지역 | 현재 시행 (2025년 6월부터 과태료) | https://korea.kr/news/reporterView.do?newsId=148948784 , https://news.seoul.go.kr/citybuild/archives/527971 |
+| 등기부등본은 인터넷등기소에서 봄. 2026년 11월 23일부터 열람 1,100원 (앱에는 금액을 넣지 않음) | 현재 시행 | https://www.iros.go.kr , https://www.lawtimes.co.kr/news/articleView.html?idxno=229284 |
+| 임대차 보호 일반 | 현재 시행 | https://www.easylaw.go.kr |
+
+## 옛 안내의 공식 페이지 (2026년 12월 26일 확인. 입국, 유학, 운전은 28일)
+
+앱의 안내 아래에 보이는 공식 페이지입니다. 문장마다의 출처는 아직 적지 않았으니, 안내를 고칠 때 이 페이지에서 다시 확인하고 위와 같은 표를 만듭니다.
+
+| 안내 | 공식 페이지 |
+| --- | --- |
+| 입국 준비 `#travel-entry` | https://www.k-eta.go.kr , https://www.e-arrivalcard.go.kr |
+| 한국에서 유학하기 `#living-study` | https://www.hikorea.go.kr , https://www.nhis.or.kr , https://www.topik.go.kr |
+| 세금과 건강보험 `#living-tax` | https://www.nts.go.kr , https://www.nhis.or.kr |
+| 병원과 약국 `#living-med` | https://www.e-gen.or.kr , https://www.nhis.or.kr |
+| 일자리와 비자 `#living-work` | https://www.hikorea.go.kr , https://www.work24.go.kr |
+| 한국에서 운전하기 `#living-drive` | https://www.safedriving.or.kr |
+| 사기와 불법 알바 `#living-scam` | https://www.fss.or.kr |
 
 ## 홈페이지의 숫자
 

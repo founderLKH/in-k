@@ -10,6 +10,8 @@
 | 공지, 그룹 주소, SNS 주소, 제휴 링크, 문의 답변 언어와 시간(`reply`) | `settings.js` 하나 |
 | 앱의 내용과 움직임 | `app/app.js` (글은 영어, 한국어, 중국어 간체 순서로 붙어 있음) |
 | '도움이 필요해요', '유학을 준비해요' 안내 | `app/app.js`의 `NEED`, `STUDY`, 출처는 `docs/SOURCES.md` |
+| '나의 첫 30일'과 집 계약 전 체크리스트 | `app/app.js`의 `LIVING` 안 `'check'`. 항목의 짧은 이름(`sim` 등)은 체크 기록의 열쇠라 바꾸지 않기 |
+| 안내 아래의 확인한 날과 공식 페이지 | `app/app.js`의 `SRC`. 안내를 다시 확인하면 날짜를 고치고 `docs/SOURCES.md`도 고치기 |
 | 앱의 틀과 모양 | `app/index.html` |
 | 앱의 다른 언어 | `app/lang/*.json` (영어 문장이 열쇠, 번역이 값) |
 | 홈페이지 | `index.html`과 언어 폴더 15개의 `index.html` (글은 모든 파일의 `const T=` 안에도 있음) |

@@ -74,6 +74,24 @@
 
 송금 주의, 방을 보기 전에 돈을 보내지 않기, 서류 공증은 학교와 대사관마다 달라 "먼저 물어보기"로만 썼습니다.
 
+## 사기 예방, 공과금, 한국을 떠날 때 (`#living-scam`, `#living-utility`, `#living-leave`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 1394 보이스피싱 통합대응단, 24시간. 급하면 112 | 현재 시행 (2026년 2월부터) | https://m.korea.kr/multi/visualNewsView.do?newsId=148965830 |
+| 은행에 지급정지, 금융감독원 1332 | 현재 시행 | https://www.korea.kr/news/policyNewsView.do?newsId=148917729 |
+| 수사기관은 전화를 못 끊게 하지 않음, 끊고 공식 번호로 다시 걸기 | 현재 시행 | https://www.fsc.go.kr/po010102/86250 |
+| 현금 수거 알바, 통장 사기. 외국인 대상 안내 | 금융감독원 2026년 10월 26일 | https://eiec.kdi.re.kr/policy/materialView.do?num=288507 |
+| 통장, 카드, 비밀번호를 넘기면 5년 이하 징역 또는 30,000,000원 이하 벌금 | 현재 시행 (전자금융거래법 제6조, 제49조) | https://www.easylaw.go.kr/CSP/CsmMain.laf?csmSeq=901 |
+| 이사할 때 전기(123, 14일 안에 알리기), 가스, 수도, 관리비 정산 | 현재 시행 | https://www.easylaw.go.kr/CSA/template/hwp/csm/666/3-3-1-1/parsed/content.view.html , https://online.kepco.co.kr |
+| 전기 상담 123은 24시간, 고지서 내는 법 | 현재 시행 | https://junggu.seoul.kr/english/content.do?cmsid=14834 , https://www.incheon.go.kr/en/EN050206 |
+| 서울 수도 상담 120 | 현재 시행 | https://arisu.seoul.go.kr |
+| 출국할 때 외국인등록증 반납과 예외, 출국만기보험(1개월 전~7일 전, 02-2261-8400) | 현재 시행 (출입국관리법 제37조) | https://www.easylaw.go.kr/CSA/template/hwp/csm/2042/4-2-1-2/parsed/content.view.html , https://www.hikorea.go.kr , 1345 |
+| 국민연금 반환일시금: 나라나 비자(E-9, H-2)에 따라, 출국 전 1개월 안에 신청, 1355 | 2026년 5월 기준 | https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0084M0.do |
+| 1개월 넘게 외국에 있으면 출국한 다음 날 건강보험(지역가입자) 자격이 끝남 | 현재 시행 (보건복지부고시 제2025-69호 제4조) | https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=41 |
+
+휴대폰을 마지막에 해지하기, 계좌를 닫기 전에 확인하기, 카드를 두 장 챙기기는 규정이 아니라 생활 조언입니다. 재입국 규정은 사람마다 달라 1345에 묻도록 썼습니다.
+
 ## 홈페이지의 숫자
 
 | 숫자 | 출처 | 확인한 때 |

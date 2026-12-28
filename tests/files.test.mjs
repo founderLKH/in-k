@@ -84,7 +84,7 @@ test('the description for search engines is one short text, not three', () => {
 
 test('the guides on entry papers, studying and driving are in every language', () => {
   const app = read('app/app.js'), said = [];
-  for (const id of ['entry', 'study', 'drive', 'apply', 'visa', 'room', 'cost', 'first']) { const parts = app.split(`\n {id:'${id}'`).slice(1).map(x => x.split('\n {id:')[0]); assert.ok(parts.length, id); for (const x of parts) for (const m of x.matchAll(/\['((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)'\]/g)) said.push(m[1].replaceAll('\\u2019', '\u2019')); }
+  for (const id of ['entry', 'study', 'drive', 'apply', 'visa', 'room', 'cost', 'first', 'scam', 'utility', 'leave', 'c7', 'c8', 'c9', 'insure', 'help']) { const parts = app.split(`\n {id:'${id}'`).slice(1).map(x => x.split(/\n \{id:|\n\];/)[0]); assert.ok(parts.length, id); if (/^c\d$/.test(id)) said.push(parts[0].match(/ e:'((?:[^'\\]|\\.)+)'/)[1]); for (const x of parts) for (const m of x.matchAll(/\['((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)'\]/g)) said.push(m[1].replaceAll('\\u2019', '\u2019')); }
   assert.ok(said.length > 60, `only ${said.length} sentences found`);
   for (const l of LANGS.filter(l => !['ko', 'zh', 'tw'].includes(l))) { const d = json(`app/lang/${l}.json`).d, none = said.filter(x => !d[x]); assert.deepEqual(none, [], `${l}: no translation`); for (const x of said) for (const n of x.match(/\d[\d,]*\d|\d/g) || []) assert.ok(d[x].includes(n), `${l}: ${n} is missing in "${d[x]}"`); }
 });
@@ -128,10 +128,25 @@ test('every guide for a problem has an official page, a number to call, Korean t
   }
 });
 
+// tests/simplified.txt: characters that only Simplified Chinese uses (made from OpenCC's table, without the ones that both use)
+test('the app shows no Simplified character to a reader of Traditional Chinese', () => {
+  const app = read('app/app.js'), { c, p } = json('app/lang/tw.json').h, only = new Set(fs.readFileSync(new URL('./simplified.txt', import.meta.url), 'utf8').trim()), left = {}; assert.ok(only.size > 2000);
+  const hz = s => { p.forEach(([a], i) => { s = s.split(a).join(`\u0001${i}\u0002`); }); return [...s].map(x => c[x] || x).join('').replace(/\u0001(\d+)\u0002/g, (_, i) => p[i][1]); };
+  let n = 0; for (const m of app.matchAll(/'((?:[^'\\\n]|\\.)*[\u4e00-\u9fff](?:[^'\\\n]|\\.)*)'/g)) { n++; const t = hz(m[1]); for (const x of t) if (only.has(x)) left[x] ??= t.slice(0, 40); }
+  assert.ok(n > 1000, `only ${n} sentences found`); assert.deepEqual(left, {});
+});
+
 test('the guides for future students: official pages with their source, and what we do not know is said', () => {
   const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const STUDY'), app.indexOf('const LIVING')), guides = part.split(/\n \{id:'/).slice(1); assert.deepEqual(guides.map(g => g.slice(0, g.indexOf("'"))), ['apply', 'visa', 'room', 'cost', 'first']);
   const urls = [...part.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]); assert.ok(urls.length > 2); for (const u of urls) assert.ok(/^https:\/\/[\w.-]+\.go\.kr(\/|$)/.test(u) && src.includes(new URL(u).host), u);
   assert.match(part, /\[확인 필요: 2027년 건강보험료\]/); for (const n of ['20,000,000', '16,000,000', '10,000,000', '8,000,000', '7,270,000', '750,000', '1,000,000', '35,000']) assert.ok(part.includes(n), n);
+});
+
+test('scams, bills and leaving Korea: in the living guides and on every homepage, with a number to call and the source written down', () => {
+  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const LIVING'), app.indexOf('const CARDS'));
+  for (const id of ['scam', 'utility', 'leave']) { const g = part.split(`\n {id:'${id}'`)[1]?.split('\n {id:')[0]; assert.ok(g, id); const urls = [...g.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]), tels = [...g.match(/\['tel',\[(.*?)\]\]\]/s)[1].matchAll(/\['([\d-]{3,9})',\[/g)].map(m => m[1]); assert.ok(tels.length > 1, id); for (const x of [...urls.map(u => new URL(u).host), ...tels]) assert.ok(src.includes(x), `${id}: ${x} is not in docs/SOURCES.md`); }
+  const ids = [...app.slice(app.indexOf('const TRAVEL'), app.indexOf('const NEED')).matchAll(/\n \{id:'(\w+)', n:/g)].map(m => m[1]).concat([...part.matchAll(/\n \{id:'(\w+)', n:/g)].map(m => m[1])).filter(id => !/^c\d$/.test(id)); assert.ok(ids.length > 22, `${ids.length} guides`);
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f); for (const id of ids) assert.match(h, new RegExp(`href="[^"]*app/#(travel|living)-${id}"`), `${f}: no way to ${id}`); }
 });
 
 test('the old address of the cheat sheet leads to the page, and every link to the PDF is a real file', () => {

@@ -63,6 +63,18 @@ test('someone preparing to study finds five guides from the homepage, and can co
   }
   await page.goto(site + 'app/#study'); await expect(page.locator('#who [aria-pressed=true]')).toHaveText('أستعد للدراسة'); await page.selectOption('#lang', 'en'); await expect(page.locator('#hv-study button[id^=row-]')).toHaveCount(5); await page.locator('#find').fill('goshiwon'); await expect(page.locator('#fout')).toContainText('A room for students');
 });
+test('the new living guides, restaurant cards and preparation steps open and fit in every language', async ({ page, site }) => {
+  test.setTimeout(60000);
+  for (const l of LANGS) {
+    await page.goto(site + (l === 'en' ? '' : l + '/')); const more = page.locator('#need .more a'); await expect(more).toHaveCount(19); await fits(page, `${l} homepage`);
+    for (const id of ['scam', 'utility', 'leave']) { await page.goto(`${site}app/#living-${id}`); await expect(page.locator(`#row-${id}`)).toHaveAttribute('aria-expanded', 'true'); await fits(page, `${l} ${id}`); }
+    await page.goto(site + 'app/#cards'); await expect(page.locator('#show-c9')).toBeVisible(); await expect(page.locator('#hv-cards .show')).toHaveCount(9); await fits(page, `${l} cards`);
+    await page.goto(site + 'app/#prep'); await expect(page.locator('#hv-prep ul.prep > li')).toHaveCount(10); await fits(page, `${l} prep`);
+  }
+  await page.selectOption('#lang', 'en'); await page.goto(site + 'app/#living-scam'); for (const n of ['1394', '112', '1332']) await expect(page.locator(`.pane a[href="tel:${n}"]`).first()).toBeVisible();
+  await page.locator('.pane button', { hasText: 'Is this a scam?' }).click(); await expect(page.locator('#flag0')).toBeVisible();
+  await page.goto(site + 'app/#help'); await page.locator('#find').fill('unpaid electricity bill'); await expect(page.locator('#fout')).toContainText('Bills: power, gas, water, internet');
+});
 test('the old cheat sheet address opens the page, and a wrong translation can be reported', async ({ page, site }) => {
   await page.goto(site + 'cheatsheet.html'); await expect(page).toHaveURL(/\/cheatsheet\/$/); await expect(page.locator('#go')).toBeVisible();
   await page.goto(site + '#q3'); await page.locator('#q3 a[href="#contact"]').click(); await expect(page.locator('#contact')).toBeInViewport(); await expect(page.locator('#contact .contact')).toHaveText(/@/); await expect(page.locator('#reply')).toContainText('To be confirmed');

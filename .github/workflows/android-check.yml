@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
-      matrix: { api: [36, 28] }
+      matrix: { api: [36, 33, 28] }
     env:
       ANDROID_AVD_HOME: /home/runner/.android/avd # 만드는 곳과 켜는 곳이 달라 'Unknown AVD'가 나던 것을 막는다
     steps:

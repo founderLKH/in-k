@@ -20,6 +20,9 @@
     <string name="dl_start">已開始下載。</string>
     <string name="loading">正在載入指南</string>
     <string name="sources">資訊來源</string>
+    <string name="old_title">需要更新才能顯示指南</string>
+    <string name="old_body">這支手機上顯示網頁的元件太舊，指南會顯示不正常。請在Play商店更新後再回來。求助電話照樣可以用。</string>
+    <string name="old_go">在Play商店更新</string>
     <string name="slogan">熱愛韓國的人，一起分享韓國的一切。</string>
     <string name="ask">剛到韓國？用你的語言告訴你下一步該做什麼。</string>
     <string name="lead">230個地區的扔垃圾日子、地鐵時刻、372條城際巴士線路，還有在餐廳可以直接給店員看的韓語。16種語言，不註冊也能免費看。</string>

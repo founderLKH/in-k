@@ -20,6 +20,9 @@
     <string name="dl_start">Đã bắt đầu tải xuống.</string>
     <string name="loading">Đang tải hướng dẫn</string>
     <string name="sources">Nguồn thông tin</string>
+    <string name="old_title">Cần cập nhật để xem hướng dẫn</string>
+    <string name="old_body">Phần hiển thị trang web trên điện thoại này đã quá cũ nên hướng dẫn sẽ bị lỗi. Hãy cập nhật trong Cửa hàng Play rồi quay lại. Các số trợ giúp vẫn dùng được.</string>
+    <string name="old_go">Cập nhật trong Cửa hàng Play</string>
     <string name="slogan">Mọi điều về Hàn Quốc, do những người yêu nơi này chia sẻ.</string>
     <string name="ask">Mới đến Hàn Quốc? Xem việc cần làm tiếp theo, bằng ngôn ngữ của bạn.</string>
     <string name="lead">Ngày đổ rác ở 230 khu vực, giờ tàu điện ngầm, 372 tuyến xe khách liên tỉnh và câu tiếng Hàn để đưa cho quán xem. Miễn phí bằng 16 ngôn ngữ, không cần đăng ký.</string>

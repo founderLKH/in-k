@@ -20,6 +20,9 @@
     <string name="dl_start">내려받기를 시작했어요.</string>
     <string name="loading">가이드를 불러오는 중</string>
     <string name="sources">정보의 출처</string>
+    <string name="old_title">가이드를 보려면 업데이트가 필요해요</string>
+    <string name="old_body">이 휴대폰에서 웹 화면을 보여 주는 부품이 오래되어 가이드가 깨져 보여요. Play 스토어에서 업데이트하고 돌아오세요. 도움 전화는 그대로 쓸 수 있어요.</string>
+    <string name="old_go">Play 스토어에서 업데이트</string>
     <string name="slogan">한국을 사랑하는 사람들이 나누는 한국의 모든 것.</string>
     <string name="ask">한국이 처음인가요? 다음에 할 일을 내 언어로 알려 드려요.</string>
     <string name="lead">230개 지역 쓰레기 요일, 지하철 시간, 고속·시외버스 노선 372개, 식당에서 보여 줄 한국어까지. 가입하지 않아도 16개 언어로 무료예요.</string>

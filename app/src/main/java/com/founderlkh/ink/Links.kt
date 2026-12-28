@@ -27,6 +27,10 @@ object Links {
     /** 앱 화면(/in-k/app/)은 안쪽에서 스크롤해서, 당겨서 새로 고침을 켜면 위로 올릴 때마다 새로 고쳐진다 */
     fun canPullToRefresh(url: String?) = url != null && where(url) == Where.INSIDE && !url.startsWith("${BASE}app")
 
+    /** 가이드의 코드(Object.hasOwn)는 크롬 93부터 돌아간다. 버전을 알 수 없으면 막지 않는다 */
+    const val OLDEST_WEB = 93
+    fun tooOld(userAgent: String?) = Regex("Chrome/(\\d+)").find(userAgent ?: "")?.groupValues?.get(1)?.toIntOrNull()?.let { it < OLDEST_WEB } ?: false
+
     /** 다른 앱에서 공유한 글로 열 주소. IN-K 주소면 그대로, 아니면 그 말로 찾는다 */
     fun shared(text: String, encode: (String) -> String): String {
         val link = Regex("https?://\\S+").find(text)?.value

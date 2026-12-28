@@ -60,10 +60,16 @@ class GuideWeb(
         box.addView(this)
     }
 
-    fun load(address: String) { failed = null; view.loadUrl(address) }
+    /** 휴대폰의 웹 화면 부품이 오래되면 가이드가 빈 화면이 된다. 그때는 빈 화면 대신 업데이트하는 길과 도움 전화를 보여 준다 */
+    private val tooOld get() = Links.tooOld(view.settings.userAgentString)
+
+    fun load(address: String) {
+        failed = null
+        if (tooOld) notice(address, R.string.old_title, R.string.old_body, R.string.old_go, "inkupdate:now") else view.loadUrl(address)
+    }
     fun retry() = if (failed != null) load(failed!!) else view.reload()
     fun save(state: Bundle) { view.saveState(state) }
-    fun restore(state: Bundle) = view.restoreState(state) != null
+    fun restore(state: Bundle) = !tooOld && view.restoreState(state) != null
     fun destroy() { box.removeView(view); view.stopLoading(); view.destroy() }     // 메모리가 새지 않게
 
     /** 앱 안에서 열 것, 막을 것, 밖으로 보낼 것. 밖으로 보냈으면 true */
@@ -122,10 +128,17 @@ class GuideWeb(
         return net.getNetworkCapabilities(net.activeNetwork)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) == true
     }
 
-    private fun showOffline(address: String) {
+    /** 웹 화면 부품의 Play 스토어 페이지. 휴대폰에 따라 크롬일 수도, Android System WebView일 수도 있다 */
+    private fun update() {
+        val name = WebView.getCurrentWebViewPackage()?.packageName ?: "com.google.android.webview"
+        if (!start(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$name")), quiet = true)) outside("https://play.google.com/store/apps/details?id=$name")
+    }
+
+    /** 가이드를 열지 못할 때의 화면: 까닭 한 줄, 버튼 하나, 도움 전화 네 개 */
+    private fun notice(address: String, title: Int, body: Int, button: Int, go: String) {
         failed = address
         val words = mapOf("lang" to activity.resources.configuration.locales[0].toLanguageTag(), "dir" to if (activity.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL) "rtl" else "ltr",
-            "title" to R.string.off_title, "body" to R.string.off_body, "retry" to R.string.retry, "fire" to R.string.sos_fire, "police" to R.string.sos_police, "travel" to R.string.sos_travel, "visa" to R.string.sos_visa)
+            "title" to title, "body" to body, "button" to button, "go" to go, "fire" to R.string.sos_fire, "police" to R.string.sos_police, "travel" to R.string.sos_travel, "visa" to R.string.sos_visa)
         var page = activity.assets.open("offline.html").bufferedReader().use { it.readText() }
         for ((k, v) in words) page = page.replace("{$k}", if (v is Int) activity.getString(v) else v.toString())
         view.loadDataWithBaseURL(address, page, "text/html", "utf-8", address)
@@ -136,10 +149,11 @@ class GuideWeb(
         override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
             val address = request.url.toString()
             if (address.startsWith("inkretry:")) { retry(); return true }
+            if (address.startsWith("inkupdate:")) { update(); return true }
             return runCatching { route(address) }.getOrDefault(true)     // 이상한 주소 때문에 앱이 꺼지지 않게
         }
         override fun doUpdateVisitedHistory(view: WebView, url: String?, isReload: Boolean) = onMove()
-        override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) { if (request.isForMainFrame) showOffline(request.url.toString()) }
+        override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) { if (request.isForMainFrame) notice(request.url.toString(), R.string.off_title, R.string.off_body, R.string.retry, "inkretry:now") }
 
         /** 메모리가 모자라 웹 화면이 꺼져도 앱은 살리고, 보던 곳을 다시 연다 */
         override fun onRenderProcessGone(gone: WebView, detail: RenderProcessGoneDetail): Boolean {

@@ -20,6 +20,9 @@
     <string name="dl_start">Unduhan sudah dimulai.</string>
     <string name="loading">Memuat panduan</string>
     <string name="sources">Dari mana informasinya</string>
+    <string name="old_title">Perlu pembaruan untuk menampilkan panduan</string>
+    <string name="old_body">Komponen penampil halaman web di ponsel ini terlalu lama, sehingga panduan akan tampil rusak. Perbarui di Play Store lalu kembali ke sini. Nomor bantuan tetap bisa dipakai.</string>
+    <string name="old_go">Perbarui di Play Store</string>
     <string name="slogan">Semua tentang Korea, dibagikan oleh orang yang mencintainya.</string>
     <string name="ask">Baru di Korea? Cari tahu langkah berikutnya, dalam bahasamu.</string>
     <string name="lead">Hari buang sampah di 230 daerah, jadwal kereta bawah tanah, 372 rute bus antarkota, dan kalimat Korea untuk ditunjukkan di restoran. Gratis dalam 16 bahasa, tanpa mendaftar.</string>

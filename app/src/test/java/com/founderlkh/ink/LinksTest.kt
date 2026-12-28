@@ -18,6 +18,11 @@ class LinksTest {
         assertTrue(Links.canPullToRefresh("https://founderlkh.github.io/in-k/ko/")); assertFalse(Links.canPullToRefresh("https://founderlkh.github.io/in-k/app/#map")); assertFalse(Links.canPullToRefresh(null))
     }
 
+    @Test fun oldWebViewsAreNoticed() {
+        assertTrue(Links.tooOld("Mozilla/5.0 (Linux; Android 9; wv) Chrome/69.0.3497.100 Mobile Safari/537.36")); assertTrue(Links.tooOld("x Chrome/92.0.1 y"))
+        assertFalse(Links.tooOld("x Chrome/93.0.1 y")); assertFalse(Links.tooOld("x Chrome/143.0.0.0 y")); assertFalse(Links.tooOld("no version")); assertFalse(Links.tooOld(null))
+    }
+
     @Test fun sharedTextBecomesASearch() {
         val enc = { s: String -> s.replace(" ", "%20") }
         assertEquals("https://founderlkh.github.io/in-k/app/#find/trash%20day", Links.shared("trash  day https://example.com/a", enc))

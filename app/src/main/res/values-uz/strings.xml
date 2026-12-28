@@ -20,6 +20,9 @@
     <string name="dl_start">Yuklab olish boshlandi.</string>
     <string name="loading">Qoʻllanma yuklanmoqda</string>
     <string name="sources">Maʼlumot qayerdan olingan</string>
+    <string name="old_title">Qo‘llanmani ko‘rish uchun yangilash kerak</string>
+    <string name="old_body">Bu telefonda veb-sahifalarni ko‘rsatadigan qism juda eski, shuning uchun qo‘llanma noto‘g‘ri ko‘rinadi. Uni Play Store’da yangilab, qaytib keling. Yordam raqamlari ishlayveradi.</string>
+    <string name="old_go">Play Store’da yangilash</string>
     <string name="slogan">Koreyadagi hamma narsa, uni sevadiganlardan.</string>
     <string name="ask">Koreyaga yangi keldingizmi? Endi nima qilishni oʻz tilingizda bilib oling.</string>
     <string name="lead">230 tumanning chiqindi kunlari, metro vaqti, 372 shaharlararo avtobus yoʻnalishi va restoranda koʻrsatadigan koreyscha gaplar. 16 tilda bepul, roʻyxatdan oʻtish shart emas.</string>

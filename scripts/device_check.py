@@ -10,6 +10,8 @@ def adb(*a, binary=False, ok=True):
     return r.stdout if binary else r.stdout.decode(errors='replace')
 sh = lambda *a: adb('shell', *a)
 SDK = int(sh('getprop', 'ro.build.version.sdk'))
+# 휴대폰의 웹 화면 부품(WebView) 버전. 앱의 Links.OLDEST_WEB보다 낮으면 가이드 대신 업데이트 안내가 나와야 한다
+WEB = int((re.search(r'Current WebView package[^\n]*?, (\d+)\.', sh('dumpsys', 'webviewupdate')) or [0, '0'])[1]); OLD = 0 < WEB < 93; print(f'안드로이드 API {SDK}, 웹 화면 버전 {WEB}' + (' (가이드를 열기에는 오래됨)' if OLD else ''))
 
 def screen():
     for _ in range(6):
@@ -30,6 +32,16 @@ def tap(pattern, wait=30):
     n = find(pattern, wait)
     if n is None: return False
     sh('input', 'tap', *map(str, middle(n))); time.sleep(1.2); return True
+def reach(pattern):          # 화면 아래에 있으면 밀어 올리며 찾는다
+    w, h = map(int, re.findall(r'(\d+)x(\d+)', sh('wm', 'size'))[-1])
+    for _ in range(8):
+        if find(pattern, 1) is not None: return tap(pattern, 5)
+        sh('input', 'swipe', str(w // 2), str(h * 65 // 100), str(w // 2), str(h * 35 // 100), '300'); time.sleep(.8)
+    return False
+def back_to_top():
+    w, h = map(int, re.findall(r'(\d+)x(\d+)', sh('wm', 'size'))[-1])
+    for _ in range(4): sh('input', 'swipe', str(w // 2), str(h * 35 // 100), str(w // 2), str(h * 75 // 100), '200'); time.sleep(.5)
+    return True
 def byid(i, wait=20):
     end = time.time() + wait
     while time.time() < end:
@@ -56,11 +68,17 @@ check('119를 누르면 전화 화면이 번호와 함께 열리고, 걸지는 �
 sh('input', 'keyevent', 'BACK'); time.sleep(1); sh('input', 'keyevent', 'BACK') if PKG not in front() else None; start(); check('돌아오면 앱이 그대로다', byid('tab_sos') is not None)
 tab('tab_faq'); tap('Is it really free'); check('질문을 누르면 답이 나온다', find('without joining') is not None); shot('4-faq')
 
-tab('tab_guide'); got = find('New in Korea|Trash days', 90); check('가이드가 앱 안에서 열린다', got is not None and PKG in front()); time.sleep(3); shot('2-guide')
-start('-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'trash'); check('다른 앱에서 공유한 말로 찾는다', find('(?i)trash', 60) is not None and PKG in front()); time.sleep(2); shot('5-search')
-tab('tab_home'); tap('(?i)cheat sheet'); check('치트 시트가 앱 안에서 열린다', find('(?i)survival|free pdf|download', 60) is not None and PKG in front()); time.sleep(3); shot('5b-cheatsheet')
-tab('tab_home'); tap('My first 30 days'); check('홈의 바로 가기가 가이드를 연다', find('(?i)first 7 days|SIM|day', 60) is not None); time.sleep(3); shot('6-first30')
-sh('input', 'keyevent', 'BACK'); time.sleep(2); check('뒤로 가기: 앞 페이지로 가고 앱은 닫히지 않는다', PKG in front(), front())
+notice = lambda: find('Update needed', 40) is not None and find('Update in the Play Store', 5) is not None and find('1345', 5) is not None
+if OLD:
+    tab('tab_guide'); check('웹 화면이 오래된 휴대폰: 빈 화면 대신 업데이트 안내와 도움 전화가 나온다', notice()); shot('2-old-webview')
+    start('-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'trash'); check('웹 화면이 오래된 휴대폰: 공유로 들어와도 같은 안내', notice())
+    tap('Update in the Play Store'); time.sleep(2); check('업데이트 버튼을 눌러도 앱이 꺼지지 않는다', sh('pidof', PKG).strip() != ''); start()
+else:
+    tab('tab_guide'); check('가이드가 앱 안에서 열린다', find('New in Korea|Trash days', 90) is not None and PKG in front()); time.sleep(3); shot('2-guide')
+    start('-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'trash'); check('다른 앱에서 공유한 말로 찾는다', find('Trash guide', 60) is not None and PKG in front()); time.sleep(2); shot('5-search')
+    tab('tab_home'); check('홈에서 치트 시트를 누른다', reach('(?i)cheat sheet$')); check('치트 시트가 앱 안에서 열린다', find('(?i)survival|free pdf|download|sheet', 60) is not None and PKG in front() and byid('guide_share') is not None); time.sleep(3); shot('5b-cheatsheet')
+    start(); tab('tab_home'); check('홈의 첫 30일을 누른다', back_to_top() and tap('My first 30 days')); check('홈의 바로 가기가 가이드를 연다', find('(?i)first 7 days', 60) is not None); time.sleep(3); shot('6-first30')
+    sh('input', 'keyevent', 'BACK'); time.sleep(2); check('뒤로 가기: 앞 페이지로 가고 앱은 닫히지 않는다', PKG in front(), front())
 
 sh('settings', 'put', 'system', 'accelerometer_rotation', '0'); before = sh('pidof', PKG); sh('settings', 'put', 'system', 'user_rotation', '1'); time.sleep(3); shot('7-wide'); check('눕혀도 그대로다', PKG in front() and sh('pidof', PKG) == before and byid('tab_guide') is not None); sh('settings', 'put', 'system', 'user_rotation', '0'); time.sleep(2)
 sh('settings', 'put', 'system', 'font_scale', '2.0'); time.sleep(2); start(); tab('tab_sos'); shot('8-big-letters'); check('글자를 두 배로 키워도 네 번호가 있다', find('1345', 10) is not None or tap('119') is not None); sh('settings', 'put', 'system', 'font_scale', '1.0'); time.sleep(2)
@@ -68,8 +86,9 @@ sh('cmd', 'uimode', 'night', 'yes'); start(); time.sleep(2); tab('tab_home'); sh
 
 # 인터넷이 끊긴 처음: 저장된 것을 지우고 가이드를 연다
 sh('am', 'force-stop', PKG); sh('pm', 'clear', PKG); sh('svc', 'wifi', 'disable'); sh('svc', 'data', 'disable'); time.sleep(5); start(); tab('tab_guide')
-check('인터넷이 없으면 우리 안내와 전화 버튼이 나온다', find('You are offline', 40) is not None and find('Try again', 5) is not None); shot('10-offline'); sh('svc', 'wifi', 'enable'); sh('svc', 'data', 'enable'); time.sleep(15)
-tap('Try again'); check('다시 시도를 누르면 가이드가 열린다', find('New in Korea|Trash days', 90) is not None)
+seen = notice() if OLD else find('You are offline', 40) is not None and find('Try again', 5) is not None
+check('인터넷이 없어도 빈 화면이 아니라 우리 안내와 전화 버튼이 나온다', seen and find('119', 5) is not None); shot('10-offline'); sh('svc', 'wifi', 'enable'); sh('svc', 'data', 'enable'); time.sleep(15)
+if not OLD: tap('Try again'); check('다시 시도를 누르면 가이드가 열린다', find('New in Korea|Trash days', 90) is not None)
 # 메모리가 모자라 안드로이드가 앱을 정리한 뒤
 sh('input', 'keyevent', 'HOME'); time.sleep(2); sh('am', 'kill', PKG); start(); check('정리됐다가 돌아와도 열린다', byid('tab_guide') is not None)
 if SDK >= 33: sh('cmd', 'locale', 'set-app-locales', PKG, '--locales', 'ko'); start(); tab('tab_sos'); check('한국어로 바꾸면 한국어로 나온다', find('경찰', 15) is not None); shot('11-korean'); sh('cmd', 'locale', 'set-app-locales', PKG, '--locales', 'ar'); start(); tab('tab_faq'); shot('12-arabic'); sh('cmd', 'locale', 'set-app-locales', PKG, '--locales', 'en')

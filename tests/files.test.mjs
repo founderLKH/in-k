@@ -120,7 +120,7 @@ test('the Traditional Chinese pages have no Simplified characters left', () => {
 });
 
 test('every guide for a problem has an official page, a number to call, Korean to show, and its source written down', () => {
-  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const STUDY')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 5);
+  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const STUDY')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 6);
   for (const g of guides) {
     const id = g.slice(0, g.indexOf("'")), urls = [...g.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]), tels = [...g.match(/\['tel',\[(.*?)\]\]\]/s)[1].matchAll(/\['([\d-]{3,9})',\[/g)].map(m => m[1]);
     assert.ok(urls.length > 0 && urls.every(u => /^https:\/\/[\w.-]+\.(go|or)\.kr(\/|$)/.test(u)), `${id}: ${urls}`); assert.ok(tels.length > 1, `${id}: ${tels}`); assert.ok((g.match(/\['say',/g) || []).length > 2, id);
@@ -241,6 +241,23 @@ test('the real map inside the page: keys only from settings.js, and no question 
   assert.deepEqual(regions.map(r => r[1]).sort(), city); for (const [, k, lat, lng] of regions) assert.ok(lat > 33 && lat < 39 && lng > 126 && lng < 130, k);
   assert.doesNotMatch(m, /geolocation|getCurrentPosition/); assert.match(m, /name="robots" content="noindex"/); assert.doesNotMatch(m, /(?:ncpKeyId|appkey|appKey)=\w/);
   const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); assert.doesNotMatch(read('settings.js'), /secret["']?\s*:/i); assert.ok(w.INK_SET.maps);
+});
+
+test('every guide is in the register: a new one needs an official source and a date, a risky one an official address and a phone number', async () => {
+  const { cards, blocked, stale } = await import('./cards.mjs'), list = cards(); assert.ok(list.length >= 38, `${list.length} guides`); assert.equal(new Set(list.map(c => c.id)).size, list.length); assert.deepEqual(blocked(list), []); assert.deepEqual(stale(list), [], 'these have a source now: take them off the KNOWN list in cards.mjs');
+  for (const c of list) { assert.ok(c.title.en && c.title.ko, c.id); if (c.source.checked_at) assert.match(c.source.checked_at, /^\d{4}-\d\d-\d\d$/, c.id); }
+  const late = cards(new Date('2027-12-31')); assert.ok(late.filter(c => c.status === 'expired').length >= 20, 'an old check is not noticed');
+});
+
+// 2026-12-28: a new function got a name the app already used. The later one silently won, and an address like app/#living-arc opened an empty page
+// 2026-12-28: the search words had two entries called 'rules'. The later one silently won, and the words of the guide 'Things not to do' were gone
+test('no entry of the search words is written twice, and every one belongs to something', () => {
+  const app = read('app/app.js'), part = app.slice(app.indexOf('const KEYS = {'), app.indexOf('\n};', app.indexOf('const KEYS = {'))), names = [...part.matchAll(/(?:^|[\s,{])(\w+):'(?:[^'\\]|\\.)*'/g)].map(m => m[1]);
+  assert.ok(names.length > 45, `${names.length} entries`); assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
+});
+
+test('no two functions of the app share a name', () => {
+  const names = [...read('app/app.js').matchAll(/^(?:async )?function (\w+)\(/gm)].map(m => m[1]); assert.ok(names.length > 60, `${names.length} functions`); assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
 });
 
 test('Olive Young stores and the weekly K-Beauty picks: sources written down, 16 languages, no prices in the data', () => {

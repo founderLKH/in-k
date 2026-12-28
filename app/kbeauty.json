@@ -2,14 +2,14 @@
   "checked_at": "2026-12-28",
   "source": "https://www.oliveyoung.co.kr/store/main/getBestList.do",
   "source_global": "https://global.oliveyoung.com/display/page/best-seller",
-  "note": "Weekly K-Beauty picks. Read from Olive Young's official bestseller ranking (oliveyoung.co.kr) and the global best sellers page on 2026-12-28. Not sponsored. Prices and ranks change with sales.",
+  "note": "Popular products. Read from Olive Young's official bestseller ranking (oliveyoung.co.kr) and the global best sellers page on 2026-12-28. Not sponsored. Prices and ranks change with sales.",
   "picks": [
     {
       "id": "anua-pdrn-serum",
       "cat": "serum",
       "rank": 1,
       "brand": {"en": "Anua", "ko": "아누아"},
-      "name": {"en": "PDRN Hyaluronic Acid Capsule 100 Serum 30 ml double plan", "ko": "피디알엔 세럼 30ml 더블 어워즈 기획"},
+      "name": {"en": "PDRN Hyaluronic Acid Capsule 100 Serum, 30 ml set", "ko": "피디알엔 세럼 30ml 더블 어워즈 기획"},
       "why": {
         "en": "A light, watery serum. After toner, pat a few drops onto your face and neck, morning and night.",
         "ko": "가볍고 묽은 세럼이에요. 토너 다음에 몇 방울 덜어 아침저녁으로 얼굴과 목에 두드려 발라 주세요.",
@@ -22,7 +22,7 @@
       "cat": "mask",
       "rank": 2,
       "brand": {"en": "MEDIHEAL", "ko": "메디힐"},
-      "name": {"en": "Essential Mask Pack 10 + 1 sheets (7 types)", "ko": "에센셜 마스크팩 10+1매 (7종 골라담기)"},
+      "name": {"en": "Essential Mask, 10 + 1 sheets (7 types)", "ko": "에센셜 마스크팩 10+1매 (7종 골라담기)"},
       "why": {
         "en": "A sheet mask to pick by your skin's needs. Choose your type and keep to the time printed on the packet.",
         "ko": "피부에 맞춰 골라 쓰는 마스크팩이에요. 원하는 종류를 고르고, 사용 시간은 포장에 적힌 대로 지켜 주세요.",
@@ -35,7 +35,7 @@
       "cat": "cream",
       "rank": 4,
       "brand": {"en": "AESTURA", "ko": "에스트라"},
-      "name": {"en": "Atobarrier365 Cream 80 ml award plan", "ko": "아토베리어365 크림 80ml 어워즈 한정기획"},
+      "name": {"en": "Atobarrier365 Cream, 80 ml set", "ko": "아토베리어365 크림 80ml 어워즈 한정기획"},
       "why": {
         "en": "A rich cream for dry skin. Warm a small amount in your palms and press it gently over your face.",
         "ko": "건조한 피부를 위한 보습 크림이에요. 소량을 손바닥에 덜어 체온으로 데운 뒤 얼굴에 부드럽게 눌러 발라 주세요.",
@@ -48,7 +48,7 @@
       "cat": "sun",
       "rank": 7,
       "brand": {"en": "d'Alba", "ko": "달바"},
-      "name": {"en": "Purple Tone-Up Sun Cream 50 ml + 50 ml award plan", "ko": "퍼플 톤업 선크림 50ml+50ml 어워즈 한정기획"},
+      "name": {"en": "Purple Tone-Up Sun Cream, 50 ml + 50 ml", "ko": "퍼플 톤업 선크림 50ml+50ml 어워즈 한정기획"},
       "why": {
         "en": "A tone-up sunscreen that makes skin look brighter. Apply it as the last step of your morning routine.",
         "ko": "피부 톤을 밝게 보여 주는 톤업 선크림이에요. 아침 스킨케어의 마지막 단계에 발라 주세요.",
@@ -61,7 +61,7 @@
       "cat": "makeup",
       "rank": 8,
       "brand": {"en": "JUNGSAEMMOOL", "ko": "정샘물"},
-      "name": {"en": "Essential Skin Nuder Cushion (award plan)", "ko": "에센셜 스킨 누더 쿠션 (어워즈 기획)"},
+      "name": {"en": "Essential Skin Nuder Cushion set", "ko": "에센셜 스킨 누더 쿠션 (어워즈 기획)"},
       "why": {
         "en": "A cushion base for a light, natural finish. Choose your shade and tap it on in thin layers.",
         "ko": "얇고 자연스럽게 마무리되는 쿠션 파운데이션이에요. 피부 톤에 맞는 컬러를 골라 얇게 두드려 발라 주세요.",
@@ -74,7 +74,7 @@
       "cat": "cleanse",
       "rank": 18,
       "brand": {"en": "beplain", "ko": "비플레인"},
-      "name": {"en": "Mung Bean pH-Balanced Cleansing Foam 160 ml double plan", "ko": "녹두 약산성 클렌징폼 160ml 더블 어워즈 기획"},
+      "name": {"en": "Mung Bean pH-Balanced Cleansing Foam, 160 ml set", "ko": "녹두 약산성 클렌징폼 160ml 더블 어워즈 기획"},
       "why": {
         "en": "A weakly acidic foam cleanser. Lather a small amount and rinse well with lukewarm water.",
         "ko": "약산성 클렌징폼이에요. 소량을 거품 내 얼굴을 씻은 뒤 미지근한 물로 충분히 헹궈 주세요.",

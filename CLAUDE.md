@@ -51,6 +51,7 @@
 ## 더 읽을 것
 
 - `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/SECURITY.md`: 원칙. 정해지지 않은 것은 지어내지 말고 운영자에게 묻기
+- `docs/IN-K-PLAN.md`: 할 일의 순서(티켓)와 안내의 규칙. `node tests/cards.mjs`: 안내마다 출처와 확인한 날이 있는지
 - `docs/DAILY.md`: 매일 보완할 목록과 한 일
 - `docs/SOURCES.md`: 안내의 출처, 상태, 확인한 날. 도움 안내의 전화나 주소를 바꾸면 여기도 고치기 (검사가 봄)
 - `node tests/history.mjs 7`: 지난 7일 자동 검사가 걸린 시간과 "됐다 안 됐다" 한 검사

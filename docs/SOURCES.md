@@ -197,7 +197,49 @@ IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 �
 | 맛집 61곳 | 미쉐린 가이드 서울·부산 2026, 트립어드바이저, 트립닷컴 | 2026년 10~12월 |
 | 언어 16개 | 앱의 언어 목록 | 2026년 12월 28일 |
 
-## 올리브영 매장과 매주 K-뷰티 추천 (`#travel-oliveyoung`, 2026년 12월 28일 확인)
+## 한국에서 하면 안 되는 것 (`#travel-rules`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 대마(CBD 오일, 젤리, 전자담배용 카트리지 포함)는 외국에서 합법이어도 가져오면 처벌. 강제 출국이나 입국 금지가 될 수 있음 | 현재 시행 (마약류 관리에 관한 법률 제58조, 제61조) | https://www.customs.go.kr/kcs/cm/cntnts/cntntsView.do?mi=13807&cntntsId=7640 , https://overseas.mofa.go.kr/us-seattle-ko/brd/m_4733/view.do?seq=1342805 |
+| 졸피뎀, 디아제팜 등 마약류가 든 약은 국적과 상관없이 입국 전에 식약처 승인. 업무일 10일 | 현재 시행 | https://www.mofa.go.kr/us-ko/brd/m_27214/view.do?seq=1344065 , https://www.mfds.go.kr , https://nedrug.mfds.go.kr |
+| 외국 고기, 소시지, 생과일은 대부분 반입 금지. 신고하지 않으면 1천만원 이하 과태료 | 현재 시행 (가축전염병 예방법 제60조) | https://www.mafra.go.kr/bbs/home/792/571415/artclView.do , https://www.easylaw.go.kr |
+| 음주운전 기준 0.03%. 전동킥보드도 같음 | 현재 시행 (도로교통법 제44조) | https://www.easylaw.go.kr |
+| 전동킥보드: 면허 없으면 10만원, 안전모 없으면 2만원, 정원 초과 4만원 | 현재 시행 (도로교통법 시행령 별표 8) | https://www.easylaw.go.kr/CSP/csp2/issueQa/getIssueQaDetail.do?issueqaSeq=382&lang=ko |
+| 다른 사람의 몸을 몰래 찍으면 7년 이하 징역 또는 5천만원 이하 벌금 | 현재 시행 (성폭력처벌법 제14조). 2026년 10월 2일에 개정 법률이 시행됨. 벌의 크기가 그대로인지 조문으로 다시 볼 것 **[확인 필요]** | https://www.law.go.kr , https://www.easylaw.go.kr |
+| 주운 물건을 가지면 1년 이하 징역이나 300만원 이하 벌금 (앱에는 '범죄'라고만 씀) | 현재 시행 (형법 제360조) | https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1014194607 |
+| 금연 구역 흡연 10만원 이하 과태료. 서울은 지하철역 출입구 10 m 안도 금연 | 현재 시행 (국민건강증진법 제34조, 서울시 조례) | https://www.easylaw.go.kr/CSP/CnpClsMain.laf?csmSeq=908&ccfNo=4&cciNo=1&cnpClsNo=1 |
+| 담배꽁초, 휴지 버리기 5만원 | 현재 시행 (폐기물관리법 시행령 별표 8) | https://www.korea.kr/news/reporterView.do?newsId=148954441 |
+| 산의 나물, 버섯, 도토리를 허락 없이 가져가면 5년 이하 징역 또는 5천만원 이하 벌금 | 현재 시행 (산림자원법 제73조) | https://www.korea.kr/news/policyNewsView.do?newsId=148921193 , https://www.forest.go.kr |
+| 드론: 비행금지구역에서 승인 없이 날리면 1년 이하 징역 또는 1천만원 이하 벌금 | 현재 시행 (2026년 9월 17일부터) | https://news.seoul.go.kr/gov/archives/580601 , https://drone.onestop.go.kr |
+| 만 17세 이상 외국인은 여권이나 등록증을 늘 지님. 100만원 이하 벌금 | 현재 시행 (출입국관리법 제27조, 제98조) | https://www.easylaw.go.kr , https://www.law.go.kr |
+| 경찰은 외국인을 조사할 때 통역을 해 주고, 체포하면 영사기관에 알릴 수 있다고 말해야 함 | 현재 시행 (경찰수사규칙 제91조) | https://www.law.go.kr |
+| 조용히 말하기, 노약자석, 신발 벗기, 밤에 조용히 하기 | 법이 아니라 생활 예절. 앱에도 그렇게 적음 | 없음 (상식) |
+| 상담 전화 112, 1345, 1330 | 앞의 표와 같음 | https://www.hikorea.go.kr |
+
+## 누가 때리거나 괴롭힐 때 (`#need-safe`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 1366 여성긴급전화: 가정폭력, 성폭력, 스토킹, 교제폭력. 365일 24시간. 상담, 긴급피난처, 병원과 법률 연결 | 현재 시행 | https://www.mogef.go.kr/cc/wcc/cc_wcc_f001.do |
+| 1577-1366 다누리콜센터: 15개 언어, 24시간, 폭력 피해 긴급 지원, 3자 통역 | 현재 시행 (13개라고 쓴 옛 안내도 있음) | https://www.mogef.go.kr/cc/dcc/cc_dcc_f001.do , https://www.liveinkorea.kr/web/lay1/S1T40C44/contents.do |
+| 성폭력 피해자는 외국인 등록과 상관없이 긴급 의료 지원 | 성평등가족부 설명(2025년 11월). 그 뒤의 계속 지원은 체류 자격에 따라 다를 수 있어 앱에는 '긴급'만 씀 | https://www.korea.kr/news/policyNewsView.do?newsId=148954540 |
+| 109 자살예방상담전화 | 현재 시행. 외국어로 받는지는 **[확인 필요]** 라서 앱은 1577-1366을 함께 알려 줌 | https://www.korea.kr/news/policyNewsView.do?newsId=148921874 |
+| 112, 119 통역 | 앞의 표와 같음 | https://www.easylaw.go.kr |
+
+## 아이와 함께: 학교와 예방접종 (`#living-kids`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 체류자격, 국적과 상관없이 초·중학교 입학 | 현재 시행 | https://www.edu4mc.or.kr/nime_upload/attach/00000/2896/20250903032109486.pdf |
+| 외국인 아이에게는 취학통지서가 나오지 않음. 사는 곳 학교에 직접 신청 | 현재 시행 (초·중등교육법 시행령 제19조). 서울시는 2026년 12월에 32개 언어 안내문을 따로 보냄 | https://www.seoul.go.kr/news/news_report.do?nttNo=472179 |
+| 서류: 외국인등록 사실이나 출입국 사실. 어려우면 집 계약서 등 사는 곳을 보여 주는 서류 | 현재 시행 | https://www.easylaw.go.kr/CSP/CnpClsMain.laf?csmSeq=47&ccfNo=3&cciNo=2&cnpClsNo=3 |
+| 2027년 3월 입학은 2020년생. 예비소집은 1월 초쯤 (전남·광주는 1월 5일까지) | 서울시와 전남광주교육청 발표. 날짜는 지역과 학교마다 다름 | https://www.seoul.go.kr/news/news_report.do?nttNo=472179 |
+| 12세 이하 어린이 백신 19가지를 나라가 냄. 보건소와 지정 병원 | 현재 시행 | https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuLv=1&menuCd=131 |
+| 외국인 아이가 무료로 맞을 때 필요한 서류 | 공식 문장을 찾지 못함 **[확인 필요]**. 그래서 앱은 보건소에 먼저 묻게 함 | 질병관리청 1339 |
+| 외국인 아이의 보육료 지원 | 지역마다 다름. 금액은 넣지 않음 **[확인 필요]** | 주민센터 |
+
+## 올리브영: 매장과 인기 상품 (`#travel-oliveyoung`, 2026년 12월 28일 확인)
 
 | 내용 | 상태 | 출처 |
 | --- | --- | --- |
@@ -210,12 +252,12 @@ IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 �
 | 서면 타운: 부산광역시 부산진구 중앙대로 704-1, 10:00~23:00, 택스리펀드·즉시환급 | 올리브영 공식 매장 페이지 DE4D | https://m.oliveyoung.co.kr/m/mtn/store/information/DE4D |
 | 대구 타운: 대구광역시 중구 동성로5길 33, 10:30~22:30, 택스리펀드·즉시환급 | 올리브영 공식 매장 페이지 DB47 | https://m.oliveyoung.co.kr/m/mtn/store/information/DB47 |
 | 구월 타운: 인천광역시 남동구 예술로 126, 10:00~23:00, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(148504). 올리브영 공식 매장 페이지(매장 코드)는 찾지 못함 **[확인 필요: 매장 영업시간·서비스 변동 여부]** | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=148504 |
-| 대전 타운: 대전광역시 서구 둔산로 29, 10:00~23:00, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(147035). **[확인 필요: 주소 번지가 자료마다 29/26으로 달라 공식 매장 찾기에서 재확인]** | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147035 |
+| 대전 타운: 대전광역시 서구 둔산로 29, 10:00~23:00, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(147035). 2026-12-28에 이 페이지를 다시 열어 둔산로 29와 10:00~23:00을 확인 | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147035 |
 | 광주 타운: 전남광주통합특별시 동구 충장로 87-2, 10:30~22:30, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(147976). **[확인 필요: 매장 영업시간·서비스 변동 여부]** | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147976 |
 | 제주 타운: 제주특별자치도 제주시 광양11길 2, 10:30~23:00, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(202056). **[확인 필요: 매장 영업시간·서비스 변동 여부]** | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=202056 |
 | 지역별 지도 검색 링크: 네이버지도 `https://map.naver.com/p/search/검색어`, 카카오맵 `https://map.kakao.com/link/search/검색어`, 구글 지도 `https://www.google.com/maps/search/?api=1&query=검색어` | 지도 앱 공식 주소(네이버·카카오는 대한민국 지도 `#map`과 같은 주소). 구글 지도는 Google Maps URLs 안내 | https://map.naver.com , https://apis.map.kakao.com/web/guide/ , https://developers.google.com/maps/documentation/urls/get-started |
-| 이번 주 K-뷰티 추천 6개와 순위(2026-12-28 오늘의 랭킹: 아누아 피디알엔 세럼 1위, 메디힐 에센셜 마스크팩 2위, 에스트라 아토베리어365 크림 4위, 달바 퍼플 톤업 선크림 7위, 정샘물 에센셜 스킨 누더 쿠션 8위, 비플레인 녹두 약산성 클렌징폼 18위) | 올리브영 공식 "오늘의 랭킹"(getBestList.do) 2026년 12월 28일 확인. 순위·가격은 매일 바뀌어 앱에는 가격을 넣지 않고 확인 날짜만 표시. 매주 월요일 예약 작업으로 갱신 | https://www.oliveyoung.co.kr/store/main/getBestList.do , https://global.oliveyoung.com/display/page/best-seller |
+| 인기 상품 6개와 순위(2026-12-28 하루의 랭킹: 아누아 피디알엔 세럼 1위, 메디힐 에센셜 마스크팩 2위, 에스트라 아토베리어365 크림 4위, 달바 퍼플 톤업 선크림 7위, 정샘물 에센셜 스킨 누더 쿠션 8위, 비플레인 녹두 약산성 클렌징폼 18위) | 올리브영 공식 "오늘의 랭킹"(getBestList.do) 2026년 12월 28일 확인. 순위·가격은 매일 바뀌어 앱에는 가격을 넣지 않고 확인 날짜만 표시. 14일이 지나면 앱이 스스로 "다시 확인해야 해요"라고 적음 | https://www.oliveyoung.co.kr/store/main/getBestList.do , https://global.oliveyoung.com/display/page/best-seller |
 | 상품별 공식 페이지: 아누아 A000001004697, 메디힐 A000000223414, 에스트라 A000001004778, 달바 A000001004727, 정샘물 A000001005457, 비플레인 A000001003985 | 올리브영 공식 상품 페이지에서 2026년 12월 28일 상품 이름·가격 확인 | https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004697 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004778 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004727 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005457 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003985 |
 | 세금 환급: 여권 실물 지참, 최소 결제금액·환급액·즉시환급 가능 여부는 매장마다 다르고 바뀔 수 있어 결제 전 계산대에서 확인 | 올리브영 공식 매장 페이지의 매장 서비스 표시(택스리펀드 / 택스리펀드(즉시환급)). 금액 기준은 기존 `#travel-shop` 안내 참고 | https://m.oliveyoung.co.kr/m/mtn/store/information/DE3C , https://www.oliveyoung.co.kr/store/store/getStoreInfoMain.do |
 
-지점별 주소와 영업시간은 2026년 12월 28일 확인한 값이고 휴일·매장 사정으로 바뀔 수 있습니다. 앱에는 확인한 항목만 적었고, 구월·대전·광주·제주 타운은 올리브영 공식 매장 페이지 대신 한국관광공사 등록 정보를 출처로 적었습니다. 이번 주 추천은 광고·협찬 없이 올리브영 공식 순위만 옮겼고, 효능 문구는 쓰는 법과 피부 타입 안내 수준으로만 적었습니다.
+지점별 주소와 영업시간은 2026년 12월 28일 확인한 값이고 휴일·매장 사정으로 바뀔 수 있습니다. 앱에는 확인한 항목만 적었고, 구월·대전·광주·제주 타운은 올리브영 공식 매장 페이지 대신 한국관광공사 등록 정보를 출처로 적었습니다. 인기 상품은 광고·협찬 없이 올리브영 공식 순위만 옮겼고, 효능 문구는 쓰는 법과 피부 타입 안내 수준으로만 적었습니다.

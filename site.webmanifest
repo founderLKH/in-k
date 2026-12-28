@@ -1,7 +1,7 @@
 {
  "name": "IN-K: Korea Life & Travel Guide",
  "short_name": "IN-K",
- "description": "Trash days for 230 towns, subway times, 372 intercity bus routes and Korean phrases to show at a restaurant. Free in 16 languages, no sign-up needed.",
+ "description": "Trash days for 230 towns, subway times, 372 intercity bus routes and Korean phrases to show at a restaurant. Free in 16 languages. No ads.",
  "lang": "en",
  "start_url": "app/",
  "scope": "./",

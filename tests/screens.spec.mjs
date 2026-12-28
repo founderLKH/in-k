@@ -66,7 +66,7 @@ test('someone preparing to study finds five guides from the homepage, and can co
 test('the new living guides, restaurant cards and preparation steps open and fit in every language', async ({ page, site }) => {
   test.setTimeout(60000);
   for (const l of LANGS) {
-    await page.goto(site + (l === 'en' ? '' : l + '/')); const more = page.locator('#need .more a'); await expect(more).toHaveCount(24); await fits(page, `${l} homepage`);
+    await page.goto(site + (l === 'en' ? '' : l + '/')); await fits(page, `${l} homepage`);
     for (const id of ['scam', 'utility', 'leave']) { await page.goto(`${site}app/#living-${id}`); await expect(page.locator(`#row-${id}`)).toHaveAttribute('aria-expanded', 'true'); await fits(page, `${l} ${id}`); }
     await page.goto(site + 'app/#cards'); await expect(page.locator('#show-c9')).toBeVisible(); await expect(page.locator('#hv-cards .show')).toHaveCount(9); await fits(page, `${l} cards`);
     await page.goto(site + 'app/#prep'); await expect(page.locator('#hv-prep ul.prep > li')).toHaveCount(10); await fits(page, `${l} prep`);
@@ -79,7 +79,7 @@ test('disaster alerts and first things at home: open in every language, with off
   test.setTimeout(60000);
   for (const l of LANGS) {
     await page.goto(site + (l === 'en' ? '' : l + '/'));
-    for (const to of ['need-disaster', 'living-movein']) await expect(page.locator(`#need a[href$="#${to}"]`)).toBeVisible();
+    for (const to of ['need-disaster', 'living-movein']) { const link = page.locator(`#need a[href$="#${to}"]`); await page.locator('#need details', { has: page.locator(`a[href$="#${to}"]`) }).locator('summary').click(); await expect(link).toBeVisible(); }
     await page.goto(`${site}app/#need-disaster`); await expect(page.locator('#row-disaster')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane .src a').first()).toHaveAttribute('href', /^https:/); await expect(page.locator('.pane a[href="tel:119"]').first()).toBeVisible(); await fits(page, `${l} need-disaster`);
     await page.goto(`${site}app/#living-movein`); await expect(page.locator('#row-movein')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane .src a').first()).toHaveAttribute('href', /^https:/); await expect(page.locator('.pane a[href="https://www.juso.go.kr"]').first()).toBeVisible(); await fits(page, `${l} living-movein`);
   }
@@ -96,7 +96,7 @@ test('the first 30 days: ticks stay on the phone, and the way there and back is 
   await page.goto(site + 'app/#help'); await page.locator('#find').fill('checklist first week'); await expect(page.locator('#fout')).toContainText('First 7 days, first 30 days'); for (const n of ['119', '112', '1330', '1345']) await expect(page.locator(`#sos a[href="tel:${n}"]`)).toHaveCount(1);
 });
 test('everything to tap in the lists of the homepage is large enough for a thumb', async ({ page, site }) => {
-  for (const l of ['', 'ko/', 'my/', 'ar/']) { await page.goto(site + l); await page.locator('#q3 summary').click(); const small = await page.locator('[data-k=wrong], .sos a, .go a, .need a, .more a, .first a, .joinrow a, .joinrow button').evaluateAll(a => a.map(e => [e.textContent.trim(), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44)); expect(small, l).toEqual([]); }
+  for (const l of ['', 'ko/', 'my/', 'ar/']) { await page.goto(site + l); await page.locator('#q3 summary').click(); await page.evaluate(() => document.querySelectorAll('.six details').forEach(d => { d.removeAttribute('name'); d.open = true; })); const small = await page.locator('[data-k=wrong], .sos a, .go a, .six summary, .six a, .first a, .joinrow a, .joinrow button').evaluateAll(a => a.map(e => [e.textContent.trim(), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44)); expect(small, l).toEqual([]); }
 });
 test('the map of Korea: a region, a town and a map app lead to the right address, in every language', async ({ page, site, server }) => {
   test.setTimeout(60000); const first = page.locator('#hv-map .near a').first(), decoded = async l => decodeURIComponent(await l.getAttribute('href'));
@@ -149,7 +149,7 @@ test.describe('app', () => {
   test('a Korean sentence can be shown in big letters, copied and closed, and the numbers can be called', async ({ page, site }) => {
     await page.goto(site + 'app/#need-lost'); await expect(page.locator('.pane a[href="tel:15771234"]')).toBeVisible(); const big = page.getByRole('button', { name: 'Show it big: 지갑을 잃어버렸어요.' }); await big.click();
     const card = page.getByRole('dialog'); await expect(card.locator('.msg')).toHaveText('지갑을 잃어버렸어요.'); await expect(card.getByRole('button', { name: 'Copy' })).toBeVisible(); await fits(page, 'big card'); await card.getByRole('button', { name: 'Close' }).click(); await expect(card).toHaveCount(0); await expect(big).toBeFocused();
-    await page.locator('#gtabs button', { hasText: 'Live' }).click(); await expect(page.locator('#hv-need')).toBeHidden(); await expect(page.locator('#hv-living')).toBeVisible(); await expect(page.locator('#hv-study')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live'); await page.locator('#gtabs button', { hasText: 'Need' }).click(); await expect(page.locator('#hv-need')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Need');
+    await page.locator('#gtabs button', { hasText: 'Live' }).click(); await expect(page.locator('#hv-need')).toBeHidden(); await expect(page.locator('#hv-living')).toBeVisible(); await expect(page.locator('#hv-study')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live'); await page.locator('#gtabs button', { hasText: 'Help' }).click(); await expect(page.locator('#hv-need')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Help');
   });
   test('the notice about the closed arrival card site goes away by itself', async ({ page, context, site }) => {
     for (const [day, n] of [['2027-01-06T23:00:00+09:00', 1], ['2027-01-07T00:30:00+09:00', 0]]) { await context.clock.setFixedTime(new Date(day)); await page.goto('about:blank'); await page.goto(`${site}app/#travel-entry`); await expect(page.locator('#row-entry')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane').getByText('closed for maintenance')).toHaveCount(n); }
@@ -336,14 +336,70 @@ test('the questions under the guidelines open the introduction with that questio
   await settings(page, { group: 'https://www.facebook.com/groups/example', notice: {}, sns: {}, partners: {}, maps: {} }); await page.goto(site + 'app/#group'); const q = page.locator('.starts button').first(), words = await q.textContent(); await q.click(); await expect(page.locator('#cbody textarea').first()).toHaveValue(words);
 });
 
-test('the guide has four bottom tabs (Need, Travel, Live, Map), and the old addresses still open the right group', async ({ page, site }) => {
-  await page.goto(site + 'app/#help'); const tabs = page.locator('#gtabs button'); await expect(tabs).toHaveText(['Need', 'Travel', 'Live', 'Map']); await expect(page.locator('#gtabs')).toBeVisible();
+test('search: everyday words lead to the guide that answers them, in three languages', async ({ page, site }) => {
+  for (const [lang, word, want] of [['en', 'visa extension', '#living-arc'], ['en', 'dentist', '#living-med'], ['en', 'earthquake', '#need-disaster'], ['en', 'boiler', '#living-buttons'], ['en', 'water leak', '#cards-home'], ['ko', '비자 연장', '#living-arc'], ['vi', 'nha sĩ', '#living-med'], ['en', 'cannabis', '#travel-rules'], ['en', 'drone', '#travel-rules'], ['en', 'stalking', '#need-safe'], ['en', 'vaccine', '#living-kids'], ['ko', '벌금', '#travel-rules'], ['ko', '가정폭력', '#need-safe'], ['ko', '예방접종', '#living-kids'], ['ru', 'школа', '#living-kids'], ['my', 'ကာကွယ်ဆေး', '#living-kids'], ['en', 'forbidden', '#travel-rules'], ['en', 'typhoon', '#need-disaster'], ['ko', '태풍', '#need-disaster'], ['vi', 'bão', '#need-disaster'], ['en', 'overstay', '#living-arc'], ['en', 'mental health', '#need-safe'], ['ko', '불법체류', '#living-arc']]) {
+    await page.goto(`${site}app/#today`); await page.evaluate(l => { const s = document.querySelector('#lang, header select'); s.value = l; s.dispatchEvent(new Event('change', { bubbles: true })); }, lang);
+    await expect(page.locator('html')).toHaveAttribute('lang', new RegExp(`^${lang}`)); await page.goto(`${site}app/#find/${encodeURIComponent(word)}`);
+    await page.locator('#fout .hits button').first().click(); await expect.poll(() => page.evaluate(() => location.hash), { message: `${lang}: ${word}` }).toContain(want.split('-')[1]);
+  }
+});
+
+test('inside the Android app the page does not offer to install itself again', async ({ browser, site }) => {
+  for (const [agent, count] of [['Mozilla/5.0 (Linux; Android 16; wv) Chrome/143.0.0.0 Mobile Safari/537.36 INKAndroidApp/1.0.0', 0], ['Mozilla/5.0 (Linux; Android 16) Chrome/143.0.0.0 Mobile Safari/537.36', 1]]) {
+    const c = await browser.newContext({ userAgent: agent, viewport: { width: 360, height: 740 } }), p = await c.newPage(); await p.goto(`${site}app/#haru`);
+    await expect(p.locator('#sets')).toContainText('My badge'); await expect(p.locator('#sets li', { hasText: 'home screen' })).toHaveCount(count); await c.close();
+  }
+});
+
+test('the first screen: language, help numbers and six situations, before any scrolling, and every guide of the app once', async ({ page, site }) => {
+  test.setTimeout(90000); await page.setViewportSize({ width: 360, height: 740 }); await page.goto(site + 'app/#today');
+  const guides = (await import('./cards.mjs')).cards().map(c => c.id); expect(guides.length).toBeGreaterThan(40);
+  for (const l of LANGS) {
+    await page.goto(site + (l === 'en' ? '' : l + '/')); const six = page.locator('#need details'); await expect(six).toHaveCount(6); await expect(page.locator('#lang')).toBeInViewport(); await expect(page.locator('.sos a').first()).toBeInViewport({ ratio: 1 }); await expect(six.first().locator('summary')).toBeInViewport({ ratio: 1 });
+    if (l === 'en' || l === 'ko') await expect(six.last().locator('summary')).toBeInViewport({ ratio: 1 });   // all six, in the two languages we were asked about first
+    const to = await page.locator('#need .six a').evaluateAll(a => a.map(e => e.getAttribute('href').split('#')[1])); expect(new Set(to).size, `${l}: the same link twice`).toBe(to.length); expect(guides.filter(g => g !== 'living-start' && !to.includes(g)), `${l}: guides without a way in`).toEqual([]);
+    await six.nth(3).locator('summary').click(); await expect(six.nth(3).locator('a').first()).toBeVisible(); await fits(page, `${l} six open`); await six.nth(0).locator('summary').click(); await expect(six.nth(3)).not.toHaveAttribute('open', '');
+  }
+  await expect(page.locator('dialog[open], [role=dialog]:visible')).toHaveCount(0);   // no window that asks people to join
+});
+test('the emergency screen: four big calls by situation, and Korean sentences to show', async ({ page, site }) => {
+  test.setTimeout(60000);
+  for (const l of LANGS) {
+    await page.goto(site + 'app/#numbers'); await page.selectOption('#lang', l); const big = page.locator('#urgent .big a'); await expect(big).toHaveCount(4); expect(await big.evaluateAll(a => a.map(x => x.getAttribute('href')))).toEqual(['tel:119', 'tel:112', 'tel:1330', 'tel:1345']);
+    for (const h of await big.evaluateAll(a => a.map(x => x.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(72); await expect(page.locator('#urgent .say')).toHaveCount(5); await expect(page.locator('#nums a[href="tel:119"]')).toHaveCount(0); await fits(page, `${l} emergency`);
+  }
+  await page.selectOption('#lang', 'en'); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Help'); await page.getByRole('button', { name: 'Show it big: 119에 전화해 주세요. 구급차가 필요해요.' }).click(); await expect(page.getByRole('dialog').locator('.msg')).toContainText('구급차가 필요해요');
+});
+test('from any tab, a call to 119 is at most two taps away', async ({ page, site }) => {
+  for (const from of ['#today', '#words', '#club', '#haru', '#living-arc']) {
+    await page.goto(site + 'app/' + from); const call = page.locator('a[href="tel:119"]:visible'); if (await call.count()) continue;   // one tap
+    await page.locator('nav button').last().click(); await expect(page.locator('a[href="tel:119"]:visible').first(), from).toBeInViewport();   // Guide, then the number
+  }
+});
+test('under a guide: when it was checked, a warning for visa, health, law and money, and a way to report a problem', async ({ page, site }) => {
+  const end = id => page.goto(`${site}app/#${id}`);
+  await end('living-arc'); await expect(page.locator('.pane')).toContainText('Check the official source before you decide.'); await expect(page.locator('.pane .src')).toContainText('2026-12-28'); await expect(page.locator('.pane .badge')).toHaveCount(0); await expect(page.getByRole('link', { name: 'Report a problem' })).toHaveAttribute('href', /in-k\/#contact$/); await expect(page.locator('.pane a[href^="mailto:"]')).toHaveCount(0);   // our mail address is written in one place only, the homepage
+  await end('travel-taxi'); await page.reload(); await expect(page.locator('.pane .badge')).toHaveText('Official source not checked yet'); await expect(page.locator('.pane')).not.toContainText('Check the official source');
+  await page.clock.setFixedTime(new Date('2027-06-01T00:00:00Z')); await end('living-arc'); await page.reload(); await expect(page.locator('.pane .badge')).toHaveText('Needs a new check');
+});
+test('things not to do, someone hurts you, children: open from a plain address in every language, with calls and official pages', async ({ page, site }) => {
+  test.setTimeout(120000); const want = { 'travel-rules': ['tel:112', 'tel:1345', 'tel:1330'], 'need-safe': ['tel:112', 'tel:1366', 'tel:15771366', 'tel:109'], 'living-kids': ['tel:15771366', 'tel:1339', 'tel:1345'] };
+  for (const l of LANGS) for (const [id, tels] of Object.entries(want)) {
+    await page.goto(site + (l === 'en' ? '' : l + '/')); await page.goto(`${site}app/#${id}`); const pane = page.locator('.view .pane:has(.share), #help .pane:has(.share)').first(); await expect(pane).toBeVisible(); await expect(page.locator('html')).toHaveAttribute('lang', { zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l);
+    const calls = await pane.locator('a.abtn[href^="tel:"]').evaluateAll(a => a.map(x => x.getAttribute('href'))); expect(calls, `${l} ${id}`).toEqual(tels); await expect(pane.locator('.src a').first()).toHaveAttribute('href', /^https:\/\/[\w.-]+\.(go|or)\.kr/); expect(await pane.locator('.say').count()).toBeGreaterThan(2); await fits(page, `${l} ${id}`);
+  }
+  await page.goto(site); await page.goto(site + 'app/#travel-rules'); await expect(page.locator('.gtable li')).toHaveCount(12);
+  await page.goto(site + 'app/#numbers'); await page.selectOption('#lang', 'en'); await page.locator('#urgent').getByRole('button', { name: 'Someone hurts or threatens you' }).click(); await expect(page.locator('#row-safe')).toHaveAttribute('aria-expanded', 'true');   // two taps from the emergency screen
+});
+
+test('the guide has four bottom tabs (Help, Travel, Live, Map), and the old addresses still open the right group', async ({ page, site }) => {
+  await page.goto(site + 'app/#help'); const tabs = page.locator('#gtabs button'); await expect(tabs).toHaveText(['Help', 'Travel', 'Live', 'Map']); await expect(page.locator('#gtabs')).toBeVisible();
   for (const box of await tabs.evaluateAll(a => a.map(e => Math.round(e.getBoundingClientRect().height)))) expect(box).toBeGreaterThanOrEqual(44);
   await tabs.nth(1).click(); await expect(page).toHaveURL(/#travel$/); await expect(page.locator('#hv-travel')).toBeVisible(); await expect(page.locator('#hv-living')).toBeHidden(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Travel');
   await tabs.nth(2).click(); await expect(page).toHaveURL(/#living$/); await expect(page.locator('#hv-living')).toBeVisible(); await expect(page.locator('#hv-study')).toBeVisible(); await expect(page.locator('#hv-travel')).toBeHidden(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live');
-  await tabs.nth(0).click(); await expect(page).toHaveURL(/#need$/); await expect(page.locator('#hv-need')).toBeVisible(); await expect(page.locator('#hv-living')).toBeHidden(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Need'); await fits(page, 'need tab');
+  await tabs.nth(0).click(); await expect(page).toHaveURL(/#need$/); await expect(page.locator('#hv-need')).toBeVisible(); await expect(page.locator('#hv-living')).toBeHidden(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Help'); await fits(page, 'need tab');
   await tabs.nth(3).click(); await expect(page).toHaveURL(/#map$/); await expect(page.locator('#hv-map')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Map'); await fits(page, 'map tab');
-  for (const [h, label, sel] of [['need-disaster', 'Need', '#hv-need'], ['travel-entry', 'Travel', '#hv-travel'], ['living-arc', 'Live', '#hv-living'], ['study-apply', 'Live', '#hv-study'], ['map-Busan', 'Map', '#hv-map']]) { await page.goto(`${site}app/#${h}`); await expect(page.locator('#gtabs [aria-current=page]'), h).toHaveText(label); await expect(page.locator(sel), h).toBeVisible(); }
+  for (const [h, label, sel] of [['need-disaster', 'Help', '#hv-need'], ['travel-entry', 'Travel', '#hv-travel'], ['living-arc', 'Live', '#hv-living'], ['study-apply', 'Live', '#hv-study'], ['map-Busan', 'Map', '#hv-map']]) { await page.goto(`${site}app/#${h}`); await expect(page.locator('#gtabs [aria-current=page]'), h).toHaveText(label); await expect(page.locator(sel), h).toBeVisible(); }
   await page.goto(site + 'app/#today'); await expect(page.locator('#gtabs')).toBeHidden();
   await page.goto(site + 'app/#travel'); await page.selectOption('#lang', 'ar'); await expect(page.locator('html')).toHaveAttribute('lang', 'ar'); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('سفر'); await fits(page, 'ar guide tabs');
   const xs = await page.locator('#gtabs button').evaluateAll(a => a.map(e => Math.round(e.getBoundingClientRect().left))); expect(xs[0], 'Arabic runs right to left').toBeGreaterThan(xs[3]);
@@ -403,10 +459,20 @@ test('Olive Young stores and this week’s K-Beauty picks: official pages, map s
   await expect(page.locator('#oy-daejeon a[href*="visitkorea.or.kr"]')).toHaveCount(1);
   await expect(page.locator('.pane .src')).toContainText('2026-12-28'); await expect(page.locator('.pane .src a[href="https://www.oliveyoung.co.kr"]')).toHaveCount(1);
   await expect(page.locator('.pane .oystat')).toContainText('Not sponsored');
-  await expect(page.locator('#oyp-anua-pdrn-serum .oychk')).toContainText('2026-12-28');
+  await expect(page.locator('.oypicks .oychk')).toContainText('2026-12-28'); await expect(page.locator('.oypicks .oychk a')).toHaveAttribute('href', /getBestList/);
   await expect(page.locator('#oyp-anua-pdrn-serum .oywhy')).toHaveText('A light, watery serum. After toner, pat a few drops onto your face and neck, morning and night.');
   await expect(page.locator('#oyp-anua-pdrn-serum a[href^="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo="]')).toHaveCount(1);
   await page.selectOption('#lang', 'ko'); await expect(page.locator('#oyp-anua-pdrn-serum .oywhy')).toContainText('가볍고 묽은 세럼');
   await page.selectOption('#lang', 'tw'); await expect(page.locator('#oyp-anua-pdrn-serum .oywhy')).toContainText('清爽的水狀精華');
   for (const l of LANGS) { await page.goto(site + 'app/#travel-oliveyoung'); await page.selectOption('#lang', l); await expect(page.locator('.pane .oy-pick')).toHaveCount(6); await expect(page.locator('.pane .oy-store')).toHaveCount(10); await expect(page.locator('.pane .src')).toContainText('2026-12-28'); await fits(page, `${l} oliveyoung`); }
+});
+test('Olive Young: the whole store card opens the map, the whole product card opens the product, and there is a Korean card for the driver and the staff', async ({ page, site }) => {
+  await page.goto(site + 'app/#travel-oliveyoung'); await page.selectOption('#lang', 'en'); const shop = page.locator('#oy-myeongdong'), item = page.locator('#oyp-anua-pdrn-serum');
+  const folds = page.locator('.pane .fold'); await expect(folds).toHaveCount(3); await expect(shop).toBeHidden(); expect((await page.locator('.pane').first().boundingBox()).height, 'the guide opens short').toBeLessThan(1500); await folds.nth(1).locator('summary').click(); await expect(shop).toBeVisible(); await folds.nth(2).locator('summary').click(); await expect(item).toBeVisible();
+  await expect(shop.locator('a.oygo')).toHaveAttribute('href', /map/); await expect(shop.locator('a.oygo')).toContainText('명동길 53'); await expect(item.locator('a.oygo')).toHaveAttribute('href', /goodsNo=A\d+$/); await expect(item.locator('a.oygo')).toContainText('Official product page');
+  for (const a of [shop, item]) expect((await a.locator('a.oygo').boundingBox()).height).toBeGreaterThan(90);
+  await shop.getByRole('button', { name: 'Show the address to the driver' }).click(); await expect(page.getByRole('dialog').locator('.msg')).toContainText('여기로 가 주세요. 올리브영 명동 타운, 서울특별시 중구 명동길 53'); await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+  await item.getByRole('button', { name: 'Ask the staff where it is' }).click(); await expect(page.getByRole('dialog').locator('.msg')).toContainText('이 상품은 어디에 있어요? 아누아'); await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+  await expect(page.locator('.oypicks .badge')).toHaveCount(0); await page.clock.setFixedTime(new Date('2027-01-20T00:00:00Z')); await page.reload(); await expect(page.locator('.oypicks .badge')).toHaveText('Needs a new check');   // an old ranking says so by itself
+  await page.goto(site + 'app/#travel-shop'); await page.locator('.pane button', { hasText: 'Olive Young: stores and popular products' }).click(); await expect(page.locator('#row-oliveyoung')).toHaveAttribute('aria-expanded', 'true');
 });

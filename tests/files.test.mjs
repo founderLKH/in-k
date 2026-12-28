@@ -120,7 +120,7 @@ test('the Traditional Chinese pages have no Simplified characters left', () => {
 });
 
 test('every guide for a problem has an official page, a number to call, Korean to show, and its source written down', () => {
-  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const STUDY')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 4);
+  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const STUDY')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 5);
   for (const g of guides) {
     const id = g.slice(0, g.indexOf("'")), urls = [...g.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]), tels = [...g.match(/\['tel',\[(.*?)\]\]\]/s)[1].matchAll(/\['([\d-]{3,9})',\[/g)].map(m => m[1]);
     assert.ok(urls.length > 0 && urls.every(u => /^https:\/\/[\w.-]+\.(go|or)\.kr(\/|$)/.test(u)), `${id}: ${urls}`); assert.ok(tels.length > 1, `${id}: ${tels}`); assert.ok((g.match(/\['say',/g) || []).length > 2, id);

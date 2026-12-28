@@ -66,7 +66,7 @@ test('someone preparing to study finds five guides from the homepage, and can co
 test('the new living guides, restaurant cards and preparation steps open and fit in every language', async ({ page, site }) => {
   test.setTimeout(60000);
   for (const l of LANGS) {
-    await page.goto(site + (l === 'en' ? '' : l + '/')); const more = page.locator('#need .more a'); await expect(more).toHaveCount(20); await fits(page, `${l} homepage`);
+    await page.goto(site + (l === 'en' ? '' : l + '/')); const more = page.locator('#need .more a'); await expect(more).toHaveCount(22); await fits(page, `${l} homepage`);
     for (const id of ['scam', 'utility', 'leave']) { await page.goto(`${site}app/#living-${id}`); await expect(page.locator(`#row-${id}`)).toHaveAttribute('aria-expanded', 'true'); await fits(page, `${l} ${id}`); }
     await page.goto(site + 'app/#cards'); await expect(page.locator('#show-c9')).toBeVisible(); await expect(page.locator('#hv-cards .show')).toHaveCount(9); await fits(page, `${l} cards`);
     await page.goto(site + 'app/#prep'); await expect(page.locator('#hv-prep ul.prep > li')).toHaveCount(10); await fits(page, `${l} prep`);
@@ -74,6 +74,15 @@ test('the new living guides, restaurant cards and preparation steps open and fit
   await page.selectOption('#lang', 'en'); await page.goto(site + 'app/#living-scam'); for (const n of ['1394', '112', '1332']) await expect(page.locator(`.pane a[href="tel:${n}"]`).first()).toBeVisible();
   await page.locator('.pane button', { hasText: 'Is this a scam?' }).click(); await expect(page.locator('#flag0')).toBeVisible();
   await page.goto(site + 'app/#help'); await page.locator('#find').fill('unpaid electricity bill'); await expect(page.locator('#fout')).toContainText('Bills: power, gas, water, internet');
+});
+test('disaster alerts and first things at home: open in every language, with official pages and call buttons', async ({ page, site }) => {
+  test.setTimeout(60000);
+  for (const l of LANGS) {
+    await page.goto(site + (l === 'en' ? '' : l + '/'));
+    for (const to of ['need-disaster', 'living-movein']) await expect(page.locator(`#need a[href$="#${to}"]`)).toBeVisible();
+    await page.goto(`${site}app/#need-disaster`); await expect(page.locator('#row-disaster')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane .src a').first()).toHaveAttribute('href', /^https:/); await expect(page.locator('.pane a[href="tel:119"]').first()).toBeVisible(); await fits(page, `${l} need-disaster`);
+    await page.goto(`${site}app/#living-movein`); await expect(page.locator('#row-movein')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane .src a').first()).toHaveAttribute('href', /^https:/); await expect(page.locator('.pane a[href="https://www.juso.go.kr"]').first()).toBeVisible(); await fits(page, `${l} living-movein`);
+  }
 });
 test('the first 30 days: ticks stay on the phone, and the way there and back is short, in every language', async ({ page, site, server }) => {
   test.setTimeout(60000);

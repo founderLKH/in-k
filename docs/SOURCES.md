@@ -109,6 +109,35 @@
 | 등기부등본은 인터넷등기소에서 봄. 2026년 11월 23일부터 열람 1,100원 (앱에는 금액을 넣지 않음) | 현재 시행 | https://www.iros.go.kr , https://www.lawtimes.co.kr/news/articleView.html?idxno=229284 |
 | 임대차 보호 일반 | 현재 시행 | https://www.easylaw.go.kr |
 
+## 재난문자와 지진 (`#need-disaster`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 행정안전부 다국어 재난안전 앱 `Emergency Ready App`. 2026년 6월 15일부터 긴급재난문자·재난 발생 정보·국민행동요령을 22개 언어로 제공(기존 영어·중국어·일본어 3개 언어에서 확대). 재난문자, 재난 시 행동요령, 대피소 정보를 보여 줌. Google Play·App Store에서 검색해 무료 설치, 알림·위치 허용 | 현재 시행 (2026년 6월 15일 개편) | https://www.mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000009&nttId=128125 , https://www.mois.go.kr/eng/bbs/type002/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000022&nttId=126882 , https://www.korea.kr/news/reporterView.do?newsId=148972423 |
+| 국민안전24(`safekorea.go.kr`, 옛 국민재난안전포털). 2026년 4월 29일 전면 개편. 로그인 없이 안전지도 > 대피시설에서 지진 옥외대피장소, 민방위 대피시설, 지진해일 긴급 대피장소 등을 조회 | 현재 시행 (2026년 4월 29일 개편) | https://www.safekorea.go.kr , https://eiec.kdi.re.kr/policy/materialView.do?num=280395 |
+| 국민안전24 외국어 누리집(`eng.safekorea.go.kr`). 재난문자, 재난 발생 정보, 국민행동요령을 22개 언어로 제공 | 현재 시행 | https://eng.safekorea.go.kr |
+| 지진 행동요령: 흔들릴 때 탁자 아래로 들어가 몸을 보호하고 다리를 잡기, 멈추면 전기·가스 차단하고 문을 열어 출구 확보, 계단으로 이동하고 엘리베이터는 사용 금지(안에 있으면 모든 층 버튼을 눌러 먼저 열리는 층에서 내림), 밖에서는 가방·손으로 머리 보호하며 건물과 거리를 두고 운동장·공원 등 넓은 곳으로(차량 이용 금지), 도착 뒤 라디오·공공기관 안내 방송에 따라 행동 | 현재 시행 | https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?actsHeaderTitle=%EC%A7%80%EC%A7%84&category=earthQuake&menuSn=4 |
+| 지진 옥외대피장소는 운동장·공터 등 야외, 민방위 대피시설은 민방위사태(공습 등) 때의 지하 대피시설. 둘은 다름 | 현재 시행 | https://www.safekorea.go.kr/safekorea-kor/em/emergency/erm.html |
+| 재난문자 종류: 위급재난문자, 긴급재난문자, 안전안내문자(수신거부 가능) | 현재 시행 (재난문자방송 기준 및 운영규정, 시행 2026년 2월 4일, 행정안전부예규 제361호) | https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000274384&chrClsCd=010201 |
+| 재난문자에 자주 쓰는 말(대피, 안전한 곳으로 이동, 하천·저지대, 산사태, 외출 자제, 침수, 우회)은 법령 표준문안과 실제 재난문자에 쓰임. 2026년 12월 28일 국민안전24 외국어 누리집의 실제 문자에 "계단으로 신속히 대피", "엘리베이터는 절대 이용하지 마세요", "차량은 주변 도로를 우회", "취약계층 외출 자제" 등이 있음 | 현재 시행 | https://www.law.go.kr/LSW/flDownload.do?bylClsCd=200201&flNm=%5B%EB%B3%84%ED%91%9C+2%5D+%ED%9C%B4%EB%8C%80%EC%A0%84%ED%99%94+%EC%9E%AC%EB%82%9C%EB%AC%B8%EC%9E%90%EB%B0%A9%EC%86%A1+%ED%91%9C%EC%A4%80%EB%AC%B8%EC%95%88%28%EC%A0%9C10%EC%A1%B0+%EA%B4%80%EB%A0%A8%29&flSeq=147346447 , https://eng.safekorea.go.kr/safekorea-eng/ctim/cmsg/calamitySms.do?menuSn=1005&smsLang=en |
+| 1330 관광통역안내(한국관광공사): 8개 언어(한국어, 영어, 일본어, 중국어, 러시아어, 베트남어, 태국어, 인도네시아어), 연중무휴 07:00~24:00. 앱의 "매일 24시간" 문구를 2026년 12월 28일에 이 내용으로 고침 | 현재 시행 (기관별 안내 기준). 언어별 운영 시간이 더 짧다는 지자체 안내도 있어 **[확인 필요: 언어별 운영 시간]** | https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&nttId=128233 , https://tour.gyeongnam.go.kr/index.gyeong?menuCd=DOM_000009413007003000 |
+| 119(화재·구조·구급), 112(경찰)는 기존 "도움 전화"와 `#need-care` 안내와 같음 | 현재 시행 | https://www.safekorea.go.kr |
+
+국가별 응급번호 비교와 "실종자" 알림 문구는 공식 자료에서 확인하지 못해 넣지 않았습니다. 재난문자의 실제 표기는 기관마다 다를 수 있으니 가장 최근 문자와 공무원 안내를 따르게 합니다.
+
+## 집에서 처음 하는 일 (`#living-movein`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 도로명주소 표기: 시/도 + 시/군/구 + (읍/면) + 도로명 + 건물번호 + 상세주소(동·층·호) + 참고항목. 도로명은 붙여 쓰고, 도로명과 건물번호 사이는 띄어 쓰며, 건물번호와 동·층·호 사이는 쉼표. 공식 예: 서울특별시 종로구 세종대로 209, 1403호 | 현재 시행 | https://www.juso.go.kr/introduction/RoadAddress?section=section_05 |
+| 영문 주소 표기: 동·호수 → 건물번호와 도로명 → 구 → 시·도 → 우편번호 → Republic of Korea | 현재 시행 | https://www.juso.go.kr/EnGuideBook |
+| 우체국 소포: 창구 접수, 방문 접수, 배송 조회(등기번호 13자리, 접수일부터 1년 미만). 요금은 무게·크기·지역별로 다름(80cm 이하 3kg 이하 익일배달 4,000원 등) | 현재 시행. 요금은 바뀔 수 있어 앱 본문에는 금액을 넣지 않음 | https://ems.epost.go.kr/parcel/ , https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp |
+| 가스 누출 시: 밸브를 잠그고 창문·문을 열어 환기, 환풍기·선풍기 등 전기기구 사용 금지, 가스 판매점·도시가스 지역관리소에 연락해 점검 후 사용 | 현재 시행 | https://www.kgs.or.kr/kgs/abad/view.do |
+| 보일러 조절기 버튼 이름과 기능(전원·난방·온돌·실내·온수·외출), 동파 예방 방법은 모델과 집마다 달라 설명서·집주인·관리실에서 확인 | 확인 필요 | 제조사 설명서 (확인한 공식 페이지 없음) |
+| 편의점 택배 가능 여부·요금, 택배 보관 기간, 재배송 정책, 배송비 | 확인 필요. 서비스와 장소마다 다름 | 판매점·택배사 안내 (앱에는 금액과 기간을 넣지 않음) |
+
+보일러 버튼의 뜻과 주소 예시(서울특별시 종로구 세종대로 209, 1403호), 영문 예시(101-dong 202-ho, 123 Teheran-ro, Gangnam-gu, Seoul, Republic of Korea)는 설명용 예시이며 실제 배송 주소가 아닙니다.
+
 ## 옛 안내의 공식 페이지 (2026년 12월 26일 확인. 입국, 유학, 운전은 28일)
 
 앱의 안내 아래에 보이는 공식 페이지입니다. 문장마다의 출처는 아직 적지 않았으니, 안내를 고칠 때 이 페이지에서 다시 확인하고 위와 같은 표를 만듭니다.

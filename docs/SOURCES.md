@@ -41,6 +41,7 @@
 | 외국인 근로자 상담 1577-0071, 17개 언어, 고용노동부 1350 | 현재 시행 | https://www.moel.go.kr/local/daegu/news/notice/noticeView.do?bbs_seq=20260401120 |
 | AI 노동법 상담, 32개 언어 | 현재 시행 | https://ai.moel.go.kr , https://www.moel.go.kr/local/yeongju/news/notice/noticeView.do?bbs_seq=20251200565 |
 | 비자 상담 1345 | 현재 시행 | https://www.hikorea.go.kr |
+| 1345에 전화해 1번: 임금체불, 폭행, 성폭력, 여권 압수 신고, 20개 언어 (2026년 5월 27일부터. 29일 확인) | 현재 시행. 1번만의 운영 시간은 자료에 없음 **[확인 필요]**. 1345 상담은 평일 9시~22시, 18시 뒤에는 한국어·영어·중국어 | https://www.moj.go.kr/bbs/moj/182/496692/download.do , https://moj.go.kr/bbs/immigration/214/608238/artclView.do |
 
 산재 정보는 법에 따라 요청이 오면 출입국에 전해질 수 있습니다. 그래서 비자가 끝난 사람은 먼저 1577-0071에 상담하라고 썼습니다.
 
@@ -164,7 +165,9 @@
 
 | 안내 | 공식 페이지 |
 | --- | --- |
-| 입국 준비 `#travel-entry` | https://www.k-eta.go.kr , https://www.e-arrivalcard.go.kr |
+| 입국 준비 `#travel-entry` | https://www.k-eta.go.kr , https://www.e-arrivalcard.go.kr . 전기 220볼트, 둥근 구멍 두 개, 어댑터는 호텔이나 편의점(29일 확인): https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=140041 |
+| 팁을 주지 않아도 됨 `#travel-cash` (29일 확인) | https://www.cia.gov/the-world-factbook/countries/korea-south/travel-facts (미국 정부 자료). 한국관광공사 페이지에서는 같은 문장을 찾지 못함 |
+| 이혼, 가족 갈등, 난민을 찾을 때 나오는 전화 (29일 확인) | 1577-1366: 부부·가족 갈등 상담, 변호사 상담은 화요일 예약, https://www.mogef.go.kr/cc/dcc/cc_dcc_f001.do , https://www.korea.kr/news/policyNewsView.do?newsId=148939047 . 난민 신청은 출입국 업무, https://www.moj.go.kr/immigration/1519/subview.do , 상담 1345 |
 | 한국에서 유학하기 `#living-study` | https://www.hikorea.go.kr , https://www.nhis.or.kr , https://www.topik.go.kr |
 | 세금과 건강보험 `#living-tax` (28일) | https://www.nts.go.kr , https://www.nhis.or.kr . 단일세율은 2026년 월급 19%, 2027년 월급 21%: 조세특례제한법 제18조의2, 법률 제22152호(2026년 12월 22일 공포), https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=292831 . 영어 상담 1588-0560: https://www.nts.go.kr/english/cm/cntnts/cntntsView.do?mi=10795&cntntsId=8328 |
 | 병원과 약국 `#living-med` | https://www.e-gen.or.kr , https://www.nhis.or.kr |

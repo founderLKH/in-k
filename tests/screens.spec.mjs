@@ -514,3 +514,33 @@ test('easy to scan: the app has the homepage\'s six names, the Live list is on i
   }
   await page.goto(site + 'app/#today'); await page.getByRole('button', { name: 'All guides' }).click(); await expect(page).toHaveURL(/#help$/); await expect(page.locator('#find')).toBeVisible();
 });
+test('the phone\'s back button: every press changes the screen, and an open guide goes back to its list at the same place', async ({ page, site }) => {
+  await page.goto(site); await page.locator('#need summary').first().click(); await page.locator('#need details[open] a').first().click(); await expect(page.locator('.pane')).toBeVisible(); await page.goBack(); await expect(page.locator('#need details').first()).toHaveAttribute('open', '');   // the same tile is open again
+  await page.locator('.go .btn').first().click(); await expect(page.locator('#today')).toBeVisible(); await page.locator('#allg').click(); await expect(page.locator('#sos')).toBeVisible(); await page.locator('#gtabs [data-g=live]').click(); await expect(page.locator('#hv-living')).toBeVisible();
+  const row = page.locator('#row-med'); await row.click(); await expect(row).toHaveAttribute('aria-expanded', 'true');
+  await page.goBack(); await expect(row).toHaveAttribute('aria-expanded', 'false'); await expect(row).toBeInViewport();
+  await page.goBack(); await expect(page.locator('#sos')).toBeVisible();
+  await page.goBack(); await expect(page.locator('#today')).toBeVisible(); await expect(page.locator('#help')).toBeHidden();
+  await page.goBack(); await expect(page.locator('#need')).toBeVisible();
+  await page.goto(site + 'app/#living'); await row.click(); await expect(page).toHaveURL(/#living-med$/); await row.click(); await expect(row).toHaveAttribute('aria-expanded', 'false'); await expect(page).toHaveURL(/#living$/);   // closed by hand: no extra step is left behind
+  await page.goto(site + 'app/#find/wallet'); await page.locator('#fout .hits button').first().click(); await expect(page.locator('.pane')).toBeVisible(); await page.goBack(); await expect(page.locator('#find')).toHaveValue('wallet'); await expect(page.locator('#fout .hits')).toBeVisible();
+});
+test('search: a cry for help shows the number first, a place opens the map, and no answer is not the end', async ({ page, site }) => {
+  test.setTimeout(90000); await page.goto(site + 'app/#help');
+  const ask = async (l, q) => { if (await page.locator('#lang').inputValue() !== l) { await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('html')).not.toHaveClass(/tl/); } await page.fill('#find', q); return page.locator('#fout li > *').first(); };
+  for (const [l, q, tel] of [['en', 'suicide', '109'], ['en', 'i want to die', '109'], ['en', 'police', '112'], ['en', 'fire', '119'], ['en', 'ambulance', '119'], ['en', 'emergency', '119'], ['en', 'domestic violence', '1366'], ['en', 'divorce', '15771366'], ['en', 'refugee', '1345'], ['ko', '죽고 싶어요', '109'], ['zh', '想死', '109'], ['tw', '想死', '109'], ['ja', '死にたい', '109'], ['vi', 'tự tử', '109'], ['th', 'ฆ่าตัวตาย', '109'], ['id', 'bunuh diri', '109'], ['ru', 'самоубийство', '109'], ['ne', 'आत्महत्या', '109'], ['my', 'သတ်သေ', '109'], ['km', 'សម្លាប់ខ្លួន', '109'], ['mn', 'амиа хорлох', '109'], ['ar', 'انتحار', '109'], ['fil', 'pagpapakamatay', '109'], ['uz', 'oʻz joniga qasd', '109']]) await expect(await ask(l, q), `${l}: ${q}`).toHaveAttribute('href', 'tel:' + tel);
+  for (const [l, q, ko] of [['en', 'haircut', '미용실'], ['en', 'gym', '헬스장'], ['en', 'mosque', '이슬람 사원'], ['en', 'bicycle', '자전거 대여'], ['ru', 'парикмахерская', '미용실'], ['vi', 'cắt tóc', '미용실']]) await expect(await ask(l, q), `${l}: ${q}`).toHaveAttribute('href', new RegExp(encodeURIComponent(ko) + '$'));
+  for (const [l, q, want] of [['en', 'toothache', 'med'], ['en', 'fired', 'job'], ['en', 'overtime', 'job'], ['en', 'tipping', 'cash'], ['en', 'voltage', 'entry'], ['tw', '肚子痛', 'med'], ['fil', 'nawalang wallet', 'lost'], ['vi', 'chủ không trả lương', 'job']]) { await (await ask(l, q)).click(); await expect(page.locator('#row-' + want), `${l}: ${q}`).toHaveAttribute('aria-expanded', 'true'); await page.goBack(); await expect(page.locator('#find')).toHaveValue(q); }
+  for (const l of LANGS) { await ask(l, 'zzqx'); const out = page.locator('#fout .nohit'); await expect(out.locator('a').first()).toHaveAttribute('href', /zzqx$/); for (const t of ['1330', '1345']) await expect(out.locator(`a[href="tel:${t}"]`)).toBeVisible(); await expect(out.locator('button')).toBeVisible(); await fits(page, l + ' no answer'); }
+  await page.locator('#fout .nohit button').click(); await expect(page.locator('#sos')).toBeVisible();
+  await page.goto(site + 'app/#numbers'); for (const t of ['119', '112', '109', '1366', '1577-1366', '1330', '1345']) await expect(page.locator(`#hv-nums a[href="tel:${t.replace('-', '')}"]`).first()).toBeVisible();
+});
+test('letters made bigger in the phone\'s settings: no name lies on its neighbour', async ({ browser, site }) => {
+  const c = await browser.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, serviceWorkers: 'block' }), page = await c.newPage();
+  for (const l of ['en', 'ru', 'uz', 'my', 'vi']) for (const at of ['', 'app/#today', 'app/#help', 'app/#living']) {
+    await page.goto(site + (at || (l === 'en' ? '' : l + '/'))); if (at) { await page.reload(); await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', l); await expect(page.locator('html')).not.toHaveClass(/tl/); }
+    await page.addStyleTag({ content: 'body{-webkit-text-size-adjust:160%;text-size-adjust:160%}' }); await quiet(page); await fits(page, `${l} ${at} 160%`);
+    expect(await page.evaluate(() => { const out = []; for (const box of document.querySelectorAll('#nav button, #quick button, #sos > *, #gtabs button, .sos a, .six summary, .go .btn')) { const b = box.getBoundingClientRect(); if (!b.width) continue; const r = document.createRange(); r.selectNodeContents(box); for (const q of r.getClientRects()) if (q.width && (q.left < b.left - 3 || q.right > b.right + 3)) { out.push(box.innerText.replace(/\s+/g, ' ').slice(0, 30) + ' ' + Math.round(Math.max(b.left - q.left, q.right - b.right))); break; } } return out; }), `${l} ${at}: names that leave their button`).toEqual([]);
+  }
+  await c.close();
+});

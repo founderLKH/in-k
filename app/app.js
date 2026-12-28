@@ -1799,11 +1799,24 @@ function drawWeek() {
   const w = $('fweek'), a = $('fall'); w.hidden = a.hidden = !on; if (!on) return; w.replaceChildren(head(), step(left[0], 'main go'));
   const u = el('ol', 'fwl'); list.forEach(x => { const l = el('li', S.fw[x[0]] ? 'ok' : ''); l.append(step(x, 'ln')); u.append(l); }); a.replaceChildren(head(), u);
 }
+// Putting IN-K on the home screen. Chrome and Samsung Internet on Android hand us their own install window (kept, not stopped, so their own offer still shows);
+// Safari on iPhone and other browsers have none, so the row tells the two taps instead. Nothing is sent anywhere.
+let installEv = null;
+addEventListener('beforeinstallprompt', e => { installEv = e; });
+addEventListener('appinstalled', () => { installEv = null; $('howin').textContent = ''; if (tab === 'haru') drawSets(); });
+const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const apple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+async function install() {
+  const e = installEv; installEv = null;
+  if (e) try { await e.prompt(); if ((await e.userChoice).outcome === 'accepted') return; } catch (x) {}   // said no, or the window could not open: the steps still help
+  $('howin').textContent = apple() ? tri('In Safari, tap Share (under \u2026 if you do not see it), then Add to Home Screen.', '사파리에서 공유(안 보이면 \u2026 안에 있어요)를 누르고, 홈 화면에 추가를 눌러요.', '在Safari中点“分享”（看不到时在“\u2026”里），再点“添加到主屏幕”。')
+    : tri('Open the browser menu (\u22ee) and tap Install app or Add to Home screen.', '브라우저 메뉴(\u22ee)를 열고 앱 설치나 홈 화면에 추가를 눌러요.', '打开浏览器菜单（\u22ee），点“安装应用”或“添加到主屏幕”。');
+}
 function drawSets() {
   drawWeek();
   const x = myTown(), w = $('wcity').selectedOptions[0], none = tri('Not set', '아직 없어요', '未设置'), row = (n, v, f) => { const li = el('li'), b = el('button'); b.append(el('b', '', n), el('span', '', v || none)); b.firstChild.style.fontWeight = 500; b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2l5 5-5 5"/></svg>'); b.onclick = f; li.append(b); return li; };
   $('setp').textContent = tri('Set these once. The app remembers them on this device.', '한 번만 정해 두면 이 기기에서 계속 기억해요.', '设置一次，本设备会一直记住。');
-  $('sets').replaceChildren(row(tri('My badge', '내 뱃지', '我的徽章'), badgeOn() ? badgeName() : '', () => visit(S.join ? 'badge' : 'join')), row(tri('Weather city', '날씨 도시', '天气城市'), w ? w.textContent : '', () => visit('today')), row(tri('Trash days: my town', '쓰레기 버리는 지역', '扔垃圾的地区'), x ? (isZh() ? townZh(x) : pick(x.e, x.n)) : '', () => { follow('trash'); go('help', 'trash', 'ttown'); }), row(tri('Food allergies', '음식 알레르기', '食物过敏'), S.al.map(i => tri(...ALLERGY[i])).join(', '), () => { follow('cards'); go('help', 'cards', 'show-c4'); }), row(tri('Saved Korean', '저장한 한국어', '收藏的韩语'), S.stars.length ? tri(S.stars.length + '', S.stars.length + '개', S.stars.length + '个') : '', () => { cat = 'star'; drawWords(); go('words', 'words', 'chips'); }));
+  $('sets').replaceChildren(...installed() ? [] : [row(tri('Put IN-K on my home screen', '홈 화면에 IN-K 두기', '把IN-K放到主屏幕'), tri('Free', '무료', '免费'), install)], row(tri('My badge', '내 뱃지', '我的徽章'), badgeOn() ? badgeName() : '', () => visit(S.join ? 'badge' : 'join')), row(tri('Weather city', '날씨 도시', '天气城市'), w ? w.textContent : '', () => visit('today')), row(tri('Trash days: my town', '쓰레기 버리는 지역', '扔垃圾的地区'), x ? (isZh() ? townZh(x) : pick(x.e, x.n)) : '', () => { follow('trash'); go('help', 'trash', 'ttown'); }), row(tri('Food allergies', '음식 알레르기', '食物过敏'), S.al.map(i => tri(...ALLERGY[i])).join(', '), () => { follow('cards'); go('help', 'cards', 'show-c4'); }), row(tri('Saved Korean', '저장한 한국어', '收藏的韩语'), S.stars.length ? tri(S.stars.length + '', S.stars.length + '개', S.stars.length + '个') : '', () => { cat = 'star'; drawWords(); go('words', 'words', 'chips'); }));
 }
 // Joining: 1 Google, 2 two promises, 3 who you are. Google's sign-in script is blocked on claude.ai, so step 1 stays "coming soon"
 // until IN-K opens on its own site with a Google client ID. Nothing typed or chosen here leaves the device.

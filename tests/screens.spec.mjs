@@ -172,6 +172,19 @@ test.describe('app', () => {
   });
 });
 
+test('IN-K can be put on the home screen: the phone\'s own window when there is one, the two taps when not, and no offer once it is there', async ({ page, site }) => {
+  const asked = () => page.evaluate(() => { const e = new Event('beforeinstallprompt'); window.__asked = 0; e.prompt = async () => { window.__asked++; }; e.userChoice = Promise.resolve({ outcome: 'accepted' }); dispatchEvent(e); });
+  const row = page.locator('#sets li button').first(), how = page.locator('#howin');
+  await page.goto(site + 'app/#haru'); await expect(row).toContainText('home screen'); await expect(how).toBeEmpty();
+  await asked(); await row.click(); await expect.poll(() => page.evaluate(() => window.__asked)).toBe(1); await expect(how).toBeEmpty();   // Android: its own window, once
+  await row.click(); await expect(how).toContainText('Add to Home screen');                                                                 // after that, the steps
+  for (const [l, word] of [['ko', '홈 화면에 추가'], ['ar', 'الشاشة الرئيسية']]) { await page.selectOption('#lang', l); await expect(row).toContainText(l === 'ko' ? '홈 화면' : 'الرئيسية'); await row.click(); await expect(how).toContainText(word); await fits(page, `${l} home screen`); }
+  await page.addInitScript(() => Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1' }));
+  await page.goto(site + 'app/?iphone#haru'); await expect(page.locator('#sets li')).toHaveCount(6); await row.click(); await expect(how).toContainText('Safari');  // iPhone: Share, then Add to Home Screen (still in Arabic)
+  await page.addInitScript(() => { const m = matchMedia; window.matchMedia = q => q.includes('standalone') ? { matches: true, media: q, addEventListener() {}, removeEventListener() {} } : m(q); });
+  await page.goto(site + 'app/?home#haru'); await expect(page.locator('#sets li')).toHaveCount(5); await expect(page.locator('#sets li').first()).not.toContainText('IN-K');   // opened from the home screen: no offer
+});
+
 test.describe('offline', () => {
   test.use({ serviceWorkers: 'allow' });
   test('works without internet after the first visit', async ({ page, context, site }) => {

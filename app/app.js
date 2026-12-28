@@ -960,7 +960,7 @@ const TABS = [['today','today'],['words','wnav'],['club','club'],['haru','haru']
 const follow = h => {
   const c = CVIEW.find(v => v[2] === h), g = /^(travel|study|living|need)(?:-(\w+))?$/.exec(h); jump = '';
   if (c) { tab = 'club'; clubView = c[0]; return true; }
-  if (g) { tab = 'help'; view = 'home'; whoTab = g[1]; gOpen = g[2] || ''; $('find').value = ''; jump = g[2] ? 'row-' + g[2] : 'guides'; return true; }
+  if (g) { tab = 'help'; view = 'home'; whoTab = g[1]; gOpen = g[2] || ''; $('find').value = ''; jump = g[2] ? 'row-' + g[2] : ''; return true; }
   const mp = /^map(?:-(\w+))?$/.exec(h); if (mp) { tab = 'help'; view = 'map'; mapAt = mp[1] && Object.hasOwn(KMAP, mp[1]) ? mp[1] : ''; mapTown = ''; jump = mapAt ? 'mregion' : ''; return true; }
   const pp = /^prep-(\w+)$/.exec(h); if (pp) { tab = 'help'; view = 'prep'; prepOpen = pp[1]; jump = 'prep-' + pp[1]; return true; }
   if (h.startsWith('find/')) { try { found = decodeURIComponent(h.slice(5)).slice(0, 60); } catch (e) { found = ''; } tab = 'help'; view = 'home'; $('find').value = found; return true; }   // a question typed on the homepage
@@ -979,7 +979,13 @@ function route() {
   if (id === 'haru') drawSets();
   paintGuideTabs();
 }
-function paintGuideTabs() { const bar = $('gtabs'), w = whoNow(), cur = view === 'map' ? 'map' : view === 'nums' || w === 'need' ? 'need' : w === 'travel' ? 'travel' : 'live'; bar.hidden = tab !== 'help'; for (const b of bar.children) { if (tab === 'help' && b.dataset.g === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } }
+// Help, Travel, Live, Map: at the top of the guide, not at the bottom, so that the bottom has one row only. In a chosen group the list starts right under them.
+function paintGuideTabs() {
+  const bar = $('gtabs'), wrap = bar.parentElement, w = whoNow(), cur = view === 'map' ? 'map' : w === 'need' ? 'need' : w === 'travel' ? 'travel' : 'live'; bar.hidden = tab !== 'help' || (view !== 'home' && view !== 'map');
+  if (view === 'map') $('hv-map').before(wrap); else $('hbase').prepend(wrap);
+  $('tools').hidden = !!whoTab && view === 'home'; $('sos').hidden = $('tools').hidden && w !== 'need';
+  for (const b of bar.children) if (b.dataset.g === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+}
 Object.assign(UI.en, {vneed:'Need help', vstudy:'Study guide', vtravel:'Travel guide', vliving:'Living guide', vcards:'Restaurant cards'}); Object.assign(UI.ko, {vneed:'도움이 필요해요', vstudy:'유학 안내', vtravel:'여행 안내', vliving:'생활 안내', vcards:'식당 카드'}); Object.assign(UI.zh, {vneed:'需要帮助', vstudy:'留学指南', vtravel:'旅行指南', vliving:'生活指南', vcards:'餐厅卡片'}); Object.assign(UI.en, {gneed:'Help', gtravel:'Travel', glive:'Live', gmap:'Map', scards:'Show cards'}); Object.assign(UI.ko, {gneed:'도움', gtravel:'여행', glive:'생활', gmap:'지도', scards:'보여 주는 카드'}); Object.assign(UI.zh, {gneed:'求助', gtravel:'旅行', glive:'生活', gmap:'地图', scards:'展示卡片'});
 UI.en.club = 'Community'; UI.ko.club = '커뮤니티'; UI.zh.club = '社区';
 // ===== Weather: weather.json is replaced every morning from the Korea Meteorological Administration's nationwide bulletin =====

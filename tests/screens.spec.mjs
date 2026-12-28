@@ -356,6 +356,7 @@ test('the first screen: language, help numbers and six situations, before any sc
   const guides = (await import('./cards.mjs')).cards().map(c => c.id); expect(guides.length).toBeGreaterThan(40);
   for (const l of LANGS) {
     await page.goto(site + (l === 'en' ? '' : l + '/')); const six = page.locator('#need details'); await expect(six).toHaveCount(6); await expect(page.locator('#lang')).toBeInViewport(); await expect(page.locator('.sos a').first()).toBeInViewport({ ratio: 1 }); await expect(six.first().locator('summary')).toBeInViewport({ ratio: 1 });
+    expect(await page.locator('.go .btn').evaluateAll(a => Math.max(...a.map(x => x.getBoundingClientRect().bottom))), `${l}: the way in needs room to spare, because letters are taller on some phones`).toBeLessThan(760 * 0.6);
     if (l === 'en' || l === 'ko') await expect(six.last().locator('summary')).toBeInViewport({ ratio: 1 });   // all six, in the two languages we were asked about first
     const to = await page.locator('#need .six a').evaluateAll(a => a.map(e => e.getAttribute('href').split('#')[1])); expect(new Set(to).size, `${l}: the same link twice`).toBe(to.length); expect(guides.filter(g => g !== 'living-start' && !to.includes(g)), `${l}: guides without a way in`).toEqual([]);
     await six.nth(3).locator('summary').click(); await expect(six.nth(3).locator('a').first()).toBeVisible(); await fits(page, `${l} six open`); await six.nth(0).locator('summary').click(); await expect(six.nth(3)).not.toHaveAttribute('open', '');
@@ -365,10 +366,11 @@ test('the first screen: language, help numbers and six situations, before any sc
 test('the emergency screen: four big calls by situation, and Korean sentences to show', async ({ page, site }) => {
   test.setTimeout(60000);
   for (const l of LANGS) {
-    await page.goto(site + 'app/#numbers'); await page.selectOption('#lang', l); const big = page.locator('#urgent .big a'); await expect(big).toHaveCount(4); expect(await big.evaluateAll(a => a.map(x => x.getAttribute('href')))).toEqual(['tel:119', 'tel:112', 'tel:1330', 'tel:1345']);
+    await page.goto(site + 'app/#numbers'); await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('html')).not.toHaveClass(/tl/); const big = page.locator('#urgent .big a');   // measure only after the new language is drawn: buttons that are being replaced have no height
+    await expect(big).toHaveCount(4); expect(await big.evaluateAll(a => a.map(x => x.getAttribute('href')))).toEqual(['tel:119', 'tel:112', 'tel:1330', 'tel:1345']);
     for (const h of await big.evaluateAll(a => a.map(x => x.getBoundingClientRect().height))) expect(h).toBeGreaterThanOrEqual(72); await expect(page.locator('#urgent .say')).toHaveCount(5); await expect(page.locator('#nums a[href="tel:119"]')).toHaveCount(0); await fits(page, `${l} emergency`);
   }
-  await page.selectOption('#lang', 'en'); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Help'); await page.getByRole('button', { name: 'Show it big: 119에 전화해 주세요. 구급차가 필요해요.' }).click(); await expect(page.getByRole('dialog').locator('.msg')).toContainText('구급차가 필요해요');
+  await page.selectOption('#lang', 'en'); await expect(page.locator('#gtabs')).toBeHidden(); await page.getByRole('button', { name: 'Show it big: 119에 전화해 주세요. 구급차가 필요해요.' }).click(); await expect(page.getByRole('dialog').locator('.msg')).toContainText('구급차가 필요해요');
 });
 test('from any tab, a call to 119 is at most two taps away', async ({ page, site }) => {
   for (const from of ['#today', '#words', '#club', '#haru', '#living-arc']) {
@@ -392,7 +394,7 @@ test('things not to do, someone hurts you, children: open from a plain address i
   await page.goto(site + 'app/#numbers'); await page.selectOption('#lang', 'en'); await page.locator('#urgent').getByRole('button', { name: 'Someone hurts or threatens you' }).click(); await expect(page.locator('#row-safe')).toHaveAttribute('aria-expanded', 'true');   // two taps from the emergency screen
 });
 
-test('the guide has four bottom tabs (Help, Travel, Live, Map), and the old addresses still open the right group', async ({ page, site }) => {
+test('the guide has four tabs at its top (Help, Travel, Live, Map), and the old addresses still open the right group', async ({ page, site }) => {
   await page.goto(site + 'app/#help'); const tabs = page.locator('#gtabs button'); await expect(tabs).toHaveText(['Help', 'Travel', 'Live', 'Map']); await expect(page.locator('#gtabs')).toBeVisible();
   for (const box of await tabs.evaluateAll(a => a.map(e => Math.round(e.getBoundingClientRect().height)))) expect(box).toBeGreaterThanOrEqual(44);
   await tabs.nth(1).click(); await expect(page).toHaveURL(/#travel$/); await expect(page.locator('#hv-travel')).toBeVisible(); await expect(page.locator('#hv-living')).toBeHidden(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Travel');
@@ -479,4 +481,15 @@ test('Olive Young: the whole store card opens the map, the whole product card op
   await item.getByRole('button', { name: 'Ask the staff where it is' }).click(); await expect(page.getByRole('dialog').locator('.msg')).toContainText('이 상품은 어디에 있어요? 아누아'); await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
   await expect(page.locator('.oypicks .badge')).toHaveCount(0); await page.clock.setFixedTime(new Date('2027-01-20T00:00:00Z')); await page.reload(); await expect(page.locator('.oypicks .badge')).toHaveText('Needs a new check');   // an old ranking says so by itself
   await page.goto(site + 'app/#travel-shop'); await page.locator('.pane button', { hasText: 'Olive Young: stores and popular products' }).click(); await expect(page.locator('#row-oliveyoung')).toHaveAttribute('aria-expanded', 'true');
+});
+test('the bottom of the app is one row of buttons, and a chosen guide starts right under the four tabs', async ({ page, site }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  for (const l of ['en', 'ko', 'my', 'ar']) for (const h of ['travel', 'living', 'need', 'map']) {
+    await page.goto(`${site}app/#today`); await page.selectOption('#lang', l); await page.goto(`${site}app/#${h}`); await expect(page.locator('#gtabs button').first()).toBeInViewport({ ratio: 1 });
+    const free = await page.evaluate(() => innerHeight - document.querySelector('#nav').getBoundingClientRect().height - document.querySelector('#scroll').getBoundingClientRect().height); expect(Math.abs(free), `${l} ${h}: something else takes room at the bottom`).toBeLessThan(2);
+    expect(new Set(await page.locator('#nav button').evaluateAll(a => a.map(b => Math.round(b.getBoundingClientRect().top)))).size, `${l} ${h}: rows`).toBe(1); await fits(page, `${l} ${h} tabs`);
+  }
+  await page.goto(`${site}app/#today`); await page.selectOption('#lang', 'en'); await page.locator('#nav button').last().click(); await expect(page.locator('#sos a').first()).toBeInViewport(); await expect(page.locator('#tools')).toBeVisible();
+  await page.locator('#gtabs button', { hasText: 'Travel' }).click(); await expect(page.locator('#tools')).toBeHidden(); await expect(page.locator('#hv-travel button').first()).toBeInViewport();
+  await page.locator('#gtabs button', { hasText: 'Help' }).click(); await expect(page.locator('#sos a').first()).toBeInViewport(); await expect(page.locator('#hv-need button[id^=row-]').first()).toBeInViewport();
 });

@@ -196,3 +196,26 @@ IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 �
 | 버스 노선 372개 | 국토교통부 TAGO 자료 | 2026년 12월 28일 시간표 |
 | 맛집 61곳 | 미쉐린 가이드 서울·부산 2026, 트립어드바이저, 트립닷컴 | 2026년 10~12월 |
 | 언어 16개 | 앱의 언어 목록 | 2026년 12월 28일 |
+
+## 올리브영 매장과 매주 K-뷰티 추천 (`#travel-oliveyoung`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 올리브영 공식 매장 찾기(PC) · 모바일 주변 매장 · 글로벌 온라인몰 | 공식 페이지, 2026년 12월 28일 열림 확인 | https://www.oliveyoung.co.kr/store/store/getStoreInfoMain.do , https://m.oliveyoung.co.kr/m/mtn/store/search/nearby-stores , https://global.oliveyoung.com/ |
+| 국내 매장 수 "1,300개가 넘음" | CJ올리브영 공식 소개(국내 매장 수 1,360+개)와 뉴스룸(1,300여 개), 2026년 12월 28일 확인. 앱에는 "more than 1,300"만 적음 | https://corp.oliveyoung.com/ko/about/business?tab=numbers , https://corp.oliveyoung.com/ko/newsroom/editorial/378 |
+| 명동 타운: 서울특별시 중구 명동길 53 1~2층, 10:00~22:30, 택스리펀드(즉시환급 표시 없음) | 올리브영 공식 매장 페이지 D176 | https://m.oliveyoung.co.kr/m/mtn/store/information/D176 , https://myeongdongtown.oliveyoung.com/en/ |
+| 홍대 타운: 서울특별시 마포구 홍익로6길 57, 10:00~22:30, 택스리펀드·즉시환급 | 올리브영 공식 매장 페이지 DE3C | https://m.oliveyoung.co.kr/m/mtn/store/information/DE3C |
+| 올리브영N 성수: 서울특별시 성동구 연무장7길 13 팩토리얼 성수, 10:00~22:00, 택스리펀드·즉시환급 | 올리브영 공식 매장 페이지 DE25 | https://m.oliveyoung.co.kr/m/mtn/store/information/DE25 |
+| 강남 타운: 서울특별시 서초구 강남대로 429 동일빌딩 1~3층, 10:00~22:30, 택스리펀드·즉시환급 | 올리브영 공식 매장 페이지 DAEA | https://m.oliveyoung.co.kr/m/mtn/store/information/DAEA |
+| 서면 타운: 부산광역시 부산진구 중앙대로 704-1, 10:00~23:00, 택스리펀드·즉시환급 | 올리브영 공식 매장 페이지 DE4D | https://m.oliveyoung.co.kr/m/mtn/store/information/DE4D |
+| 대구 타운: 대구광역시 중구 동성로5길 33, 10:30~22:30, 택스리펀드·즉시환급 | 올리브영 공식 매장 페이지 DB47 | https://m.oliveyoung.co.kr/m/mtn/store/information/DB47 |
+| 구월 타운: 인천광역시 남동구 예술로 126, 10:00~23:00, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(148504). 올리브영 공식 매장 페이지(매장 코드)는 찾지 못함 **[확인 필요: 매장 영업시간·서비스 변동 여부]** | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=148504 |
+| 대전 타운: 대전광역시 서구 둔산로 29, 10:00~23:00, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(147035). **[확인 필요: 주소 번지가 자료마다 29/26으로 달라 공식 매장 찾기에서 재확인]** | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147035 |
+| 광주 타운: 전남광주통합특별시 동구 충장로 87-2, 10:30~22:30, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(147976). **[확인 필요: 매장 영업시간·서비스 변동 여부]** | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147976 |
+| 제주 타운: 제주특별자치도 제주시 광양11길 2, 10:30~23:00, 즉시환급·사후환급 | 한국관광공사 VISITKOREA 등록 정보(202056). **[확인 필요: 매장 영업시간·서비스 변동 여부]** | https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=202056 |
+| 지역별 지도 검색 링크: 네이버지도 `https://map.naver.com/p/search/검색어`, 카카오맵 `https://map.kakao.com/link/search/검색어`, 구글 지도 `https://www.google.com/maps/search/?api=1&query=검색어` | 지도 앱 공식 주소(네이버·카카오는 대한민국 지도 `#map`과 같은 주소). 구글 지도는 Google Maps URLs 안내 | https://map.naver.com , https://apis.map.kakao.com/web/guide/ , https://developers.google.com/maps/documentation/urls/get-started |
+| 이번 주 K-뷰티 추천 6개와 순위(2026-12-28 오늘의 랭킹: 아누아 피디알엔 세럼 1위, 메디힐 에센셜 마스크팩 2위, 에스트라 아토베리어365 크림 4위, 달바 퍼플 톤업 선크림 7위, 정샘물 에센셜 스킨 누더 쿠션 8위, 비플레인 녹두 약산성 클렌징폼 18위) | 올리브영 공식 "오늘의 랭킹"(getBestList.do) 2026년 12월 28일 확인. 순위·가격은 매일 바뀌어 앱에는 가격을 넣지 않고 확인 날짜만 표시. 매주 월요일 예약 작업으로 갱신 | https://www.oliveyoung.co.kr/store/main/getBestList.do , https://global.oliveyoung.com/display/page/best-seller |
+| 상품별 공식 페이지: 아누아 A000001004697, 메디힐 A000000223414, 에스트라 A000001004778, 달바 A000001004727, 정샘물 A000001005457, 비플레인 A000001003985 | 올리브영 공식 상품 페이지에서 2026년 12월 28일 상품 이름·가격 확인 | https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004697 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000000223414 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004778 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001004727 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001005457 , https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo=A000001003985 |
+| 세금 환급: 여권 실물 지참, 최소 결제금액·환급액·즉시환급 가능 여부는 매장마다 다르고 바뀔 수 있어 결제 전 계산대에서 확인 | 올리브영 공식 매장 페이지의 매장 서비스 표시(택스리펀드 / 택스리펀드(즉시환급)). 금액 기준은 기존 `#travel-shop` 안내 참고 | https://m.oliveyoung.co.kr/m/mtn/store/information/DE3C , https://www.oliveyoung.co.kr/store/store/getStoreInfoMain.do |
+
+지점별 주소와 영업시간은 2026년 12월 28일 확인한 값이고 휴일·매장 사정으로 바뀔 수 있습니다. 앱에는 확인한 항목만 적었고, 구월·대전·광주·제주 타운은 올리브영 공식 매장 페이지 대신 한국관광공사 등록 정보를 출처로 적었습니다. 이번 주 추천은 광고·협찬 없이 올리브영 공식 순위만 옮겼고, 효능 문구는 쓰는 법과 피부 타입 안내 수준으로만 적었습니다.

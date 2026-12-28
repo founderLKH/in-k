@@ -66,7 +66,7 @@ test('someone preparing to study finds five guides from the homepage, and can co
 test('the new living guides, restaurant cards and preparation steps open and fit in every language', async ({ page, site }) => {
   test.setTimeout(60000);
   for (const l of LANGS) {
-    await page.goto(site + (l === 'en' ? '' : l + '/')); const more = page.locator('#need .more a'); await expect(more).toHaveCount(23); await fits(page, `${l} homepage`);
+    await page.goto(site + (l === 'en' ? '' : l + '/')); const more = page.locator('#need .more a'); await expect(more).toHaveCount(24); await fits(page, `${l} homepage`);
     for (const id of ['scam', 'utility', 'leave']) { await page.goto(`${site}app/#living-${id}`); await expect(page.locator(`#row-${id}`)).toHaveAttribute('aria-expanded', 'true'); await fits(page, `${l} ${id}`); }
     await page.goto(site + 'app/#cards'); await expect(page.locator('#show-c9')).toBeVisible(); await expect(page.locator('#hv-cards .show')).toHaveCount(9); await fits(page, `${l} cards`);
     await page.goto(site + 'app/#prep'); await expect(page.locator('#hv-prep ul.prep > li')).toHaveCount(10); await fits(page, `${l} prep`);
@@ -391,4 +391,22 @@ test('the homepage starts with two ways in: visiting Korea, or living and studyi
   for (const [p, n, hash, sel] of [['', 0, 'travel', '#hv-travel'], ['ko/', 1, 'living', '#hv-living'], ['ar/', 0, 'travel', '#hv-travel']]) {
     await page.goto(site + p); await page.locator('#branch a').nth(n).click(); await expect(page).toHaveURL(new RegExp('app/#' + hash + '$')); await expect(page.locator(sel)).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toBeVisible(); await fits(page, `branch to ${hash} ${p}`);
   }
+});
+
+test('Olive Young stores and this week’s K-Beauty picks: official pages, map searches and six picks in every language', async ({ page, site }) => {
+  test.setTimeout(120000);
+  await page.goto(site + 'app/#travel-oliveyoung'); await expect(page.locator('#row-oliveyoung')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.pane .oy-store')).toHaveCount(10); await expect(page.locator('.pane .oy-region')).toHaveCount(8); await expect(page.locator('.pane .oy-pick')).toHaveCount(6);
+  await expect(page.locator('.pane .oy-region').first().locator('a')).toHaveCount(3);
+  await expect(page.locator('.pane .oy-region').first().locator('a').first()).toHaveAttribute('href', /^https:\/\/map\.naver\.com\/p\/search\//);
+  await expect(page.locator('#oy-myeongdong a[href="https://m.oliveyoung.co.kr/m/mtn/store/information/D176"]')).toHaveCount(1);
+  await expect(page.locator('#oy-daejeon a[href*="visitkorea.or.kr"]')).toHaveCount(1);
+  await expect(page.locator('.pane .src')).toContainText('2026-12-28'); await expect(page.locator('.pane .src a[href="https://www.oliveyoung.co.kr"]')).toHaveCount(1);
+  await expect(page.locator('.pane .oystat')).toContainText('Not sponsored');
+  await expect(page.locator('#oyp-anua-pdrn-serum .oychk')).toContainText('2026-12-28');
+  await expect(page.locator('#oyp-anua-pdrn-serum .oywhy')).toHaveText('A light, watery serum. After toner, pat a few drops onto your face and neck, morning and night.');
+  await expect(page.locator('#oyp-anua-pdrn-serum a[href^="https://www.oliveyoung.co.kr/store/goods/getGoodsDetail.do?goodsNo="]')).toHaveCount(1);
+  await page.selectOption('#lang', 'ko'); await expect(page.locator('#oyp-anua-pdrn-serum .oywhy')).toContainText('가볍고 묽은 세럼');
+  await page.selectOption('#lang', 'tw'); await expect(page.locator('#oyp-anua-pdrn-serum .oywhy')).toContainText('清爽的水狀精華');
+  for (const l of LANGS) { await page.goto(site + 'app/#travel-oliveyoung'); await page.selectOption('#lang', l); await expect(page.locator('.pane .oy-pick')).toHaveCount(6); await expect(page.locator('.pane .oy-store')).toHaveCount(10); await expect(page.locator('.pane .src')).toContainText('2026-12-28'); await fits(page, `${l} oliveyoung`); }
 });

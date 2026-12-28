@@ -242,3 +242,18 @@ test('the real map inside the page: keys only from settings.js, and no question 
   assert.doesNotMatch(m, /geolocation|getCurrentPosition/); assert.match(m, /name="robots" content="noindex"/); assert.doesNotMatch(m, /(?:ncpKeyId|appkey|appKey)=\w/);
   const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); assert.doesNotMatch(read('settings.js'), /secret["']?\s*:/i); assert.ok(w.INK_SET.maps);
 });
+
+test('Olive Young stores and the weekly K-Beauty picks: sources written down, 16 languages, no prices in the data', () => {
+  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), kb = json('app/kbeauty.json');
+  const part = app.slice(app.indexOf("{id:'oliveyoung'"), app.indexOf("{id:'talk'"));
+  assert.ok(part.length > 500, 'the guide is missing');
+  const said = [...part.matchAll(/\['((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)','((?:[^'\\]|\\.)*)'\]/g)].map(m => m[1].replaceAll('\\u2019', '’')).concat(kb.picks.map(p => p.why.en));
+  assert.ok(said.length >= 18, `only ${said.length} sentences found`);
+  for (const l of LANGS.filter(l => !['ko', 'zh', 'tw'].includes(l))) { const d = json(`app/lang/${l}.json`).d, none = said.filter(x => !d[x]); assert.deepEqual(none, [], `${l}: no translation`); }
+  assert.match(kb.checked_at, /^20\d\d-\d\d-\d\d$/); assert.equal(kb.picks.length, 6);
+  for (const p of kb.picks) { assert.ok(p.brand.en && p.brand.ko && p.name.en && p.name.ko && p.why.en && p.why.ko && p.why.zh && p.why.en !== p.why.ko, p.id); assert.match(p.url, /^https:\/\/www\.oliveyoung\.co\.kr\/store\/goods\/getGoodsDetail\.do\?goodsNo=A\d+$/); assert.ok(p.rank > 0 && ['serum', 'cream', 'mask', 'sun', 'makeup', 'cleanse'].includes(p.cat), p.id); }
+  assert.ok(!JSON.stringify(kb.picks).match(/\d[\d,]*\s*won|₩|\d+\s*%|US\$/i), 'no prices or discount rates in the weekly picks');
+  for (const u of ['https://www.oliveyoung.co.kr/store/store/getStoreInfoMain.do', 'https://m.oliveyoung.co.kr/m/mtn/store/information/D176', 'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147035', 'https://www.oliveyoung.co.kr/store/main/getBestList.do']) assert.ok(src.includes(u), `not in SOURCES.md: ${u}`);
+  for (const u of [...part.matchAll(/off:'(https:\/\/[^']+)'/g)].map(m => m[1])) assert.ok(src.includes(u), `not in SOURCES.md: ${u}`);
+  for (const [id, addr] of [['명동 타운', '서울특별시 중구 명동길 53 1~2층'], ['홍대 타운', '서울특별시 마포구 홍익로6길 57'], ['올리브영N 성수', '서울특별시 성동구 연무장7길 13 팩토리얼 성수'], ['강남 타운', '서울특별시 서초구 강남대로 429'], ['구월 타운', '인천광역시 남동구 예술로 126'], ['서면 타운', '부산광역시 부산진구 중앙대로 704-1'], ['대구 타운', '대구광역시 중구 동성로5길 33'], ['대전 타운', '대전광역시 서구 둔산로 29'], ['광주 타운', '전남광주통합특별시 동구 충장로 87-2'], ['제주 타운', '제주특별자치도 제주시 광양11길 2']]) { assert.ok(app.includes(id), id); assert.ok(app.includes(addr), `${id}: ${addr}`); }
+});

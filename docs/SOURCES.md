@@ -109,6 +109,26 @@
 | 등기부등본은 인터넷등기소에서 봄. 2026년 11월 23일부터 열람 1,100원 (앱에는 금액을 넣지 않음) | 현재 시행 | https://www.iros.go.kr , https://www.lawtimes.co.kr/news/articleView.html?idxno=229284 |
 | 임대차 보호 일반 | 현재 시행 | https://www.easylaw.go.kr |
 
+## 주요 기한 타임라인 (`#living-start`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 외국인등록: 입국한 날부터 90일을 초과해 체류하려면 입국한 날부터 90일 이내 등록. 90일 이하 단기 체류는 등록 대상 아님. 체류자격을 부여받거나 변경허가를 받을 때는 그때 등록. A-1·A-2·A-3 등은 면제 | 현재 시행 (출입국관리법 제31조) | https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&joNo=003100&lsNm=%EC%B6%9C%EC%9E%85%EA%B5%AD%EA%B4%80%EB%A6%AC%EB%B2%95&mode=11 , https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000025&HighCtgCD=A01010 , https://www.hikorea.go.kr |
+| 체류지 변경 신고: 전입한 날부터 15일 이내 새 체류지의 시·군·구 또는 읍·면·동 주민센터나 출입국·외국인관서에 신고. 위반 시 100만원 이하 벌금(제98조제2항) | 현재 시행 (출입국관리법 제36조) | https://www.law.go.kr/LSW/lsLinkProc.do?joNo=003600000&lsNm=%EC%B6%9C%EC%9E%85%EA%B5%AD%EA%B4%80%EB%A6%AC%EB%B2%95&mode=2 , https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000026&HighCtgCD=A01010 , https://www.hikorea.go.kr |
+| 국민건강보험 외국인 지역가입자: 입국한 날부터 6개월이 경과한 날 당연가입. D-2(유학), D-4-3(초중고생), F-5, F-6, E-9는 입국일 취득. 입국·외국인등록·체류자격허가 3가지가 모두 충족되는 날 취득. 별도 신고 없이 공단이 일괄 가입 | 현재 시행 (국민건강보험법 시행규칙 제61조의2, 보건복지부고시 제2025-69호) | https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?article.offset=0&articleLimit=12&articleNo=10946854&mode=18888 , https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?article.offset=0&articleLimit=12&articleNo=10946854&mode=view , https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000258096 , https://www.nhis.or.kr |
+| 체류기간 연장허가: 체류기간이 끝나기 전에 신청. 체류기간 만료 4개월 전부터 신청 가능. 위반하면 불법체류 | 현재 시행 (출입국관리법 제25조, 시행령 제31조) | https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031822639 , https://foreigner.gov.kr/contents/foreignerContents/?htmlNo=m010102 , https://www.hikorea.go.kr |
+
+90일 이하 단기 체류의 외국인등록 면제 대상(A-1·A-2·A-3 등)은 출입국관리법 제31조 제1항 단서와 총영사관 안내를 따랐습니다. 비자와 개인 상황에 따라 예외가 있으므로 1345나 하이코리아에서 최종 확인하게 합니다.
+
+## 한글 버튼 짚어 주기 (`#living-buttons`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 보일러 조절기 버튼(전원·난방·온돌·실내·온수·외출)의 이름과 기능은 모델마다 달라 설명서·집주인·관리실에서 확인 | 확인 필요 | 제조사 설명서 (공식 페이지 없음) |
+| 종량제 봉투 구분(일반쓰레기·음식물쓰레기): 봉투 색과 배출 규칙은 지자체마다 다름. 내가 사는 지역의 공식 봉투 사용 | 현재 시행 (지자체별 규정) | https://www.easylaw.go.kr , https://www.mois.go.kr |
+| 편의점·키오스크 결제 버튼(카드결제·현금·포장·매장·취소): 화면 용어는 가게와 기기마다 다름 | 확인 필요 | 가게·기기 안내 (공식 페이지 없음) |
+| 가스 누출 시 행동요령 (한국가스안전공사) | 현재 시행 | https://www.kgs.or.kr/kgs/abad/view.do |
+
 ## 재난문자와 지진 (`#need-disaster`, 2026년 12월 28일 확인)
 
 | 내용 | 상태 | 출처 |

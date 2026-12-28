@@ -391,7 +391,11 @@ const ICON = {
   rec:'<path d="M8.500 8 12 3l3.500 5M18 11l3 5.500-6 .5M9 17H3l3-6"/><path d="M12 20.500 9 17l3-3.500"/>',
   box:'<path d="M4 9h16v11H4z"/><path d="M4 9l2-4h12l2 4M9 13h6"/>',
   big:'<path d="M5 11V6h14v5"/><path d="M3 11h4v4h10v-4h4v7H3zM6 18v2M18 18v2"/>',
-  star:'<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/>'
+  star:'<path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.500 9.700l5.900-.8z"/>',
+  gtneed:'<circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.300h.01"/>',
+  gttravel:'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12.500h16M9 16h.01M15 16h.01"/>',
+  gtlive:'<path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-6h4v6"/>',
+  gtmap:'<path d="M9 4 3.500 6.500v13L9 17l6 3 5.500-2.500v-13L15 7z"/><path d="M9 4v13M15 7v13"/>'
 };
 const svg = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>';
 const $ = i => document.getElementById(i);
@@ -955,10 +959,11 @@ const TABS = [['today','today'],['words','wnav'],['club','club'],['haru','haru']
 const follow = h => {
   const c = CVIEW.find(v => v[2] === h), g = /^(travel|study|living|need)(?:-(\w+))?$/.exec(h); jump = '';
   if (c) { tab = 'club'; clubView = c[0]; return true; }
-  if (g) { tab = 'help'; view = 'home'; whoTab = g[1]; gOpen = g[2] || ''; $('find').value = ''; jump = g[2] ? 'row-' + g[2] : 'who'; return true; }
+  if (g) { tab = 'help'; view = 'home'; whoTab = g[1]; gOpen = g[2] || ''; $('find').value = ''; jump = g[2] ? 'row-' + g[2] : 'guides'; return true; }
   const mp = /^map(?:-(\w+))?$/.exec(h); if (mp) { tab = 'help'; view = 'map'; mapAt = mp[1] && Object.hasOwn(KMAP, mp[1]) ? mp[1] : ''; mapTown = ''; jump = mapAt ? 'mregion' : ''; return true; }
   const pp = /^prep-(\w+)$/.exec(h); if (pp) { tab = 'help'; view = 'prep'; prepOpen = pp[1]; jump = 'prep-' + pp[1]; return true; }
   if (h.startsWith('find/')) { try { found = decodeURIComponent(h.slice(5)).slice(0, 60); } catch (e) { found = ''; } tab = 'help'; view = 'home'; $('find').value = found; return true; }   // a question typed on the homepage
+  const ca = /^cards(?:-(eat|pharm|taxi|store|home))?$/.exec(h); if (ca) { tab = 'help'; view = 'cards'; cardCat = ca[1] || 'eat'; return true; }
   if (Object.hasOwn(PLACE, h)) { tab = 'help'; view = PLACE[h]; return true; }
   if (TABS.some(x => x[0] === h)) { tab = h; if (h === 'help') { view = 'home'; $('find').value = found; } return true; }
   return false;
@@ -971,8 +976,10 @@ function route() {
   for (const x of TABS) $(x[0]).hidden = x[0] !== id;
   $('nav').replaceChildren(...TABS.map(x => { const b = el('button'); b.innerHTML = svg(x[0]); b.append(el('span', '', t(x[1]))); if (x[0] === id) b.setAttribute('aria-current', 'page'); b.onclick = () => { found = whoTab = gOpen = clubOpen = ''; visit(x[0]); }; return b; }));
   if (id === 'haru') drawSets();
+  paintGuideTabs();
 }
-Object.assign(UI.en, {vneed:'Need help', vstudy:'Study guide', vtravel:'Travel guide', vliving:'Living guide', vcards:'Restaurant cards'}); Object.assign(UI.ko, {vneed:'도움이 필요해요', vstudy:'유학 안내', vtravel:'여행 안내', vliving:'생활 안내', vcards:'식당 카드'}); Object.assign(UI.zh, {vneed:'需要帮助', vstudy:'留学指南', vtravel:'旅行指南', vliving:'生活指南', vcards:'餐厅卡片'});
+function paintGuideTabs() { const bar = $('gtabs'), w = whoNow(), cur = view === 'map' ? 'map' : w === 'need' ? 'need' : w === 'travel' ? 'travel' : 'live'; bar.hidden = tab !== 'help'; for (const b of bar.children) { if (tab === 'help' && b.dataset.g === cur) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); } }
+Object.assign(UI.en, {vneed:'Need help', vstudy:'Study guide', vtravel:'Travel guide', vliving:'Living guide', vcards:'Restaurant cards'}); Object.assign(UI.ko, {vneed:'도움이 필요해요', vstudy:'유학 안내', vtravel:'여행 안내', vliving:'생활 안내', vcards:'식당 카드'}); Object.assign(UI.zh, {vneed:'需要帮助', vstudy:'留学指南', vtravel:'旅行指南', vliving:'生活指南', vcards:'餐厅卡片'}); Object.assign(UI.en, {gneed:'Need', gtravel:'Travel', glive:'Live', gmap:'Map', scards:'Show cards'}); Object.assign(UI.ko, {gneed:'도움', gtravel:'여행', glive:'생활', gmap:'지도', scards:'보여 주는 카드'}); Object.assign(UI.zh, {gneed:'求助', gtravel:'旅行', glive:'生活', gmap:'地图', scards:'展示卡片'});
 UI.en.club = 'Community'; UI.ko.club = '커뮤니티'; UI.zh.club = '社区';
 // ===== Weather: weather.json is replaced every morning from the Korea Meteorological Administration's nationwide bulletin =====
 const WXC = [[['Seoul and around','서울·경기·인천','首都圈'],'서울|Seoul|首尔,인천|Incheon|仁川,수원|Suwon|水原,파주|Paju|坡州,동두천|Dongducheon|东豆川,이천|Icheon|利川,백령도|Baengnyeongdo|白翎岛'],[['Gangwon','강원','江原'],'춘천|Chuncheon|春川,원주|Wonju|原州,철원|Cheorwon|铁原,영월|Yeongwol|宁越,대관령|Daegwallyeong|大关岭,속초|Sokcho|束草,강릉|Gangneung|江陵,동해|Donghae|东海'],[['Chungcheong','충청','忠清'],'대전|Daejeon|大田,세종|Sejong|世宗,청주|Cheongju|清州,충주|Chungju|忠州,추풍령|Chupungnyeong|秋风岭,천안|Cheonan|天安,홍성|Hongseong|洪城,보령|Boryeong|保宁'],[['Jeolla','전라','全罗'],'전주|Jeonju|全州,군산|Gunsan|群山,정읍|Jeongeup|井邑,남원|Namwon|南原,고창|Gochang|高敞,광주|Gwangju|光州,목포|Mokpo|木浦,여수|Yeosu|丽水,순천|Suncheon|顺天,완도|Wando|莞岛'],[['Gyeongsang','경상','庆尚'],'부산|Busan|釜山,대구|Daegu|大邱,울산|Ulsan|蔚山,창원|Changwon|昌原,구미|Gumi|龟尾,포항|Pohang|浦项,안동|Andong|安东,상주|Sangju|尚州,울진|Uljin|蔚珍,울릉도|Ulleungdo|郁陵岛,통영|Tongyeong|统营,진주|Jinju|晋州,거창|Geochang|居昌'],[['Jeju','제주','济州'],'제주|Jeju|济州,서귀포|Seogwipo|西归浦']].map(([g, s]) => [g, s.split(',').map(x => x.split('|'))]);
@@ -1363,6 +1370,7 @@ const STUDY = [
 const LIVING = [
  {id:'start', n:['First 7 days, first 30 days','처음 7일, 처음 30일','头7天、头30天'], s:['A checklist that remembers your ticks','체크한 것을 기억하는 목록','会记住打勾的清单'], b:[
   ['p',['For a stay of more than 90 days. Your ticks stay on this phone. We cannot see them.','90일 넘게 지낼 분을 위한 목록이에요. 체크한 것은 이 휴대폰에만 남고, 우리는 볼 수 없어요.','适合停留超过90天的人。打勾记录只保存在这部手机上，我们看不到。']],
+  ['deadline'],
   ['check','a',['First 7 days','처음 7일','头7天'],[
     ['addr',['Keep a paper that shows your address: the contract, or a letter from your dorm or host.','사는 곳을 보여 주는 서류를 챙겨요. 계약서나 기숙사, 집주인의 확인서예요.','留好住址证明：租房合同，或宿舍、房东开的证明。']],
     ['sim',['Get a SIM or eSIM. A passport is enough for a prepaid one.','유심이나 이심을 준비해요. 선불은 여권만 있으면 돼요.','办好SIM卡或eSIM。预付卡只要护照就行。'],['SIM, eSIM and Wi-Fi','유심, eSIM, 와이파이','SIM卡、eSIM和Wi-Fi'],'travel-sim'],
@@ -1424,7 +1432,7 @@ const LIVING = [
   ['note',['Not legal advice. For contract trouble, call the Korea Legal Aid Corporation: 132.','법률 상담이 아니에요. 계약 문제는 대한법률구조공단 132에 물어보세요.','以上不是法律咨询。合同纠纷请拨打大韩法律救助公团：132。']]]},
  {id:'movein', n:['First things at home','집에서 처음 하는 일','在家里先做的事'], s:['Boiler, address, parcels, gas and leaks','보일러, 주소, 택배, 가스와 누수','锅炉、地址、快递、燃气和漏水'], b:[
   ['p',['First day in a Korean home? Check these things to start your life there.','한국 집에 처음 들어왔나요? 괜찮아요. 아래 세 가지만 확인하면 생활을 시작할 수 있어요.','刚到韩国的住处？别担心，先确认下面几件事，就可以开始生活了。']],
-  ['table',[[['전원 (power)','전원','전원'],['Turns the controller on or off.','조절기를 켜고 끕니다.','打开或关闭控制器。']],[['난방 (heating)','난방','난방'],['Turns on the floor heating.','바닥 난방을 켭니다.','打开地暖。']],[['온돌 (floor heating)','온돌','온돌'],['Heats the room by the floor temperature.','바닥 온도를 기준으로 난방해요.','按地板温度加热房间。']],[['실내 (room temperature)','실내','실내'],['Heats the room by the room air temperature.','실내 공기 온도를 기준으로 난방해요.','按室内空气温度加热。']],[['온수 (hot water)','온수','온수'],['Heats water for the shower and the sink.','샤워와 세면에 쓰는 물을 데워요.','加热洗澡和洗脸用的水。']],[['외출 (away)','외출','외출'],['A setting for when you leave home.','외출할 때 쓰는 설정이에요.','出门时用的设置。']]],['Words on the boiler controller','보일러 조절기 버튼','锅炉控制器的按钮']],
+  ['btns',['Words on the boiler controller','보일러 조절기 버튼','锅炉控制器的按钮'],[['전원','Turns the controller on or off.','조절기를 켜고 끕니다.','打开或关闭控制器。'],['난방','Turns on the floor heating.','바닥 난방을 켭니다.','打开地暖。'],['온돌','Heats the room by the floor temperature.','바닥 온도를 기준으로 난방해요.','按地板温度加热房间。'],['실내','Heats the room by the room air temperature.','실내 공기 온도를 기준으로 난방해요.','按室内空气温度加热房间。'],['온수','Heats water for the shower and the sink.','샤워와 세면에 쓰는 물을 데워요.','加热洗澡和洗脸用的水。'],['외출','A setting for when you leave home.','외출할 때 쓰는 설정이에요.','出门时用的设置。']],['Button names and what they do are different on each model. Check the manual or ask the landlord first.','버튼 이름과 기능은 제품마다 달라요. 처음에는 설명서나 집주인에게 물어보세요.','按钮名称和功能因型号而异。请先看说明书或问房东。']],
   ['note',['Button names and what they do are different on each model. Check the manual or ask the landlord first.','버튼 이름과 기능은 제품마다 달라요. 처음에는 설명서나 집주인에게 물어보세요.','按钮名称和功能因型号而异。请先看说明书或问房东。']],
   ['steps',['Turn on the heating','난방 켜는 법','怎样开暖气'],[['Turn on the power and choose 난방 or 온돌. Change the temperature a little at a time.','전원을 켜고 난방이나 온돌을 고르세요. 온도는 조금씩 바꾸세요.','打开电源，选择 난방 或 온돌，温度一点一点调。'],['The floor takes time to warm up. Wait a little before you change the setting again.','바닥이 따뜻해지는 데 시간이 걸려요. 조금 기다렸다가 다시 조절하세요.','地板变暖需要时间，等一会儿再调。'],['In winter, do not turn the boiler off to save money. The pipes can freeze and break.','겨울에는 아끼려고 보일러 전원을 끄지 마세요. 물이 얼어 고장 날 수 있어요.','冬天不要为了省电关掉锅炉，水管可能冻坏。'],['If water leaks or the boiler has a problem, tell the landlord or the building office. Ask before you touch anything.','물이 새거나 보일러에 문제가 생기면 집주인이나 관리사무소에 알리세요. 직접 고치기 전에 먼저 물어보세요.','漏水或锅炉有问题？请告诉房东或管理处，动手前先问清楚。']]],
   ['dots',['Gas smell: do this now','가스 냄새가 나면','闻到燃气味时'],[['Do not turn on a light or any electrical switch. Do not use a fan or a lighter.','불이나 전기 스위치를 켜지 말고, 선풍기나 환풍기도 켜지 마세요.','不要开灯或任何电器开关，不要开电扇，也不要用打火机。'],['Turn off the gas valve and open the windows and doors to let the gas out.','가스 밸브를 잠그고 창문과 문을 활짝 열어 환기하세요.','关上燃气开关，打开门窗通风。'],['Leave the home. Call 119 or the gas company from outside, and tell your neighbors.','집 밖으로 나온 뒤 밖에서 119나 가스 회사에 전화하고, 이웃에게도 알리세요.','先离开家，在外面拨打119或燃气公司电话，并告诉邻居。']]],
@@ -1441,7 +1449,17 @@ const LIVING = [
   ['say','물이 새요. 고쳐 주세요.','muri saeyo. gochyeo juseyo','Water is leaking. Please fix it.','漏水了，请修一下。'],
   ['tel',[['119',['Fire and ambulance','불, 구급차','火灾、急救']]]],
   ['link',['Problems with your home','집에 문제가 생겼을 때','住房遇到问题'],'need-house'],['link',['Bills: power, gas, water, internet','공과금 내기: 전기, 가스, 수도, 인터넷','缴费：电、燃气、水、网络'],'living-utility'],
+  ['link',['All Korean buttons: boiler, trash bags, kiosk','한글 버튼 모두 보기: 보일러·봉투·키오스크','查看全部韩文按钮：锅炉、垃圾袋、自助机'],'living-buttons'],
   ['note',['This is general information. Boiler buttons, gas and water systems are different in each home. Ask the landlord, the building office or the gas company.','일반 안내예요. 보일러 버튼과 가스·수도 시설은 집마다 달라요. 집주인, 관리사무소나 가스 회사에 확인하세요.','以上是一般信息。锅炉按钮和燃气、水路因房子而异，请向房东、管理处或燃气公司确认。']]]},
+ {id:'buttons', n:['Korean buttons: boiler, trash bags, kiosk','한글 버튼 짚어 주기: 보일러·봉투·키오스크','认读韩文按钮：锅炉、垃圾袋、自助机'], s:['The Korean words you see on machines','기계에 적힌 한글이 무슨 뜻인지','机器上的韩文是什么意思'], b:[
+  ['p',['The Korean words you see most, as buttons. Find the word on your machine and point at it.','가장 자주 보는 한글 버튼을 모았어요. 기계에서 본 글자를 찾아 손가락으로 짚어 보여 주세요.','这里收集了最常见的韩文按钮。在机器上找到那个词，用手指给对方看。']],
+  ['btns',['Boiler controller','보일러 조절기','锅炉控制器'],[['전원','Turns the controller on or off.','조절기를 켜고 끕니다.','打开或关闭控制器。'],['난방','Turns on the floor heating.','바닥 난방을 켭니다.','打开地暖。'],['온돌','Heats the room by the floor temperature.','바닥 온도를 기준으로 난방해요.','按地板温度加热房间。'],['실내','Heats the room by the room air temperature.','실내 공기 온도를 기준으로 난방해요.','按室内空气温度加热房间。'],['온수','Heats water for the shower and the sink.','샤워와 세면에 쓰는 물을 데워요.','加热洗澡和洗脸用的水。'],['외출','A setting for when you leave home.','외출할 때 쓰는 설정이에요.','出门时用的设置。']],['Button names and what they do are different on each model. Check the manual or ask the landlord first.','버튼 이름과 기능은 제품마다 달라요. 처음에는 설명서나 집주인에게 물어보세요.','按钮名称和功能因型号而异。请先看说明书或问房东。']],
+  ['btns',['Trash bags','종량제 봉투','计量垃圾袋'],[['일반쓰레기','General waste','일반 쓰레기','一般垃圾'],['음식물쓰레기','Food waste','음식물 쓰레기','厨余垃圾']],['Bag colours and rules are different in each town. Use the official bag of the town you live in.','봉투 색과 규칙은 지역마다 달라요. 내가 사는 지역의 종량제 봉투를 쓰세요.','垃圾袋颜色和规定因地区而异。请使用你所在地区的计量垃圾袋。']],
+  ['btns',['Store and kiosk buttons','가게·키오스크 버튼','商店、自助机按钮'],[['카드결제','Pay by card','카드로 결제','刷卡支付'],['현금','Cash','현금','现金'],['포장','Takeout','포장','打包带走'],['매장','Eat here','매장에서 먹기','堂食'],['취소','Cancel','취소','取消']],['Words on the screen are different in each store. Ask the staff if you are not sure.','화면에 나오는 말은 가게마다 달라요. 잘 모르겠으면 직원에게 물어보세요.','屏幕上的用语因商店而异。不确定请问店员。']],
+  ['link',['First things at home','집에서 처음 하는 일','在家里先做的事'],'living-movein'],
+  ['link',['Open the trash guide','쓰레기 안내 열기','打开扔垃圾说明'],'trash'],
+  ['note',['Button names and colours can be different on each machine and in each town. These are the words you will see most often.','버튼 이름과 색은 기계와 지역마다 다를 수 있어요. 가장 자주 보는 말을 모았어요.','按钮名称和颜色可能因机器和地区而异。这里收集的是最常见的用语。']]]},
+
  {id:'med', n:['Clinics and pharmacies','병원과 약국','医院与药店'], s:['English help, words for the pharmacist','외국어 도움, 약국에서 쓰는 말','外语帮助、在药店怎么说'], b:[
   ['dots',null,[['For a cold or a small problem, go to a clinic (의원) first. A university hospital usually wants a referral letter.','감기나 가벼운 문제는 동네 의원에 먼저 가요. 대학병원은 보통 진료의뢰서가 필요해요.','感冒等小问题先去诊所（의원）。大学医院一般需要转诊单。'],['Need a doctor who speaks English? Call 1330, or 120 in Seoul, and ask for one near you.','외국어가 되는 병원은 1330이나 서울 120에 물어보면 알려 줘요.','需要会英语或中文的医生，请拨打1330，首尔也可拨打120询问。'],['Medical advice by phone and emergencies, day and night: 119.','전화 의료 상담과 응급은 119, 하루 종일 돼요.','电话医疗咨询和紧急情况都打119，全天开通。'],['Bring your passport or residence card. Your insurance works with the card.','여권이나 외국인등록증을 가져가요. 건강보험은 등록증으로 확인해요.','请带护照或外国人登录证，健康保险凭登录证确认。']]],
   ['sub',['At the pharmacy, say','약국에서 이렇게 말해요','在药店可以说']],
@@ -1502,6 +1520,64 @@ const CARDS = [
  {id:'c9', n:['More water or side dishes','물과 반찬 더 부탁하기','加水和加小菜'], e:'Could I have some more water and a little more of this side dish? If it is self-service, please show me where it is.', k:'물과 이 반찬을 조금 더 주실 수 있을까요? 셀프라면 어디에 있는지 알려 주세요.', z:'可以再给我一些水和这个小菜吗？如果是自助的，请告诉我在哪里。', h:['Point to the dish you want more of, and take only what you will eat.','더 먹고 싶은 반찬을 가리키고, 먹을 만큼만 받으세요.','用手指一下想加的小菜，吃多少拿多少。']}
 ];
 const ALLERGY = [['Peanuts','땅콩','花生'],['Tree nuts','견과류','坚果'],['Shellfish','갑각류(새우·게)','甲壳类（虾、蟹）'],['Eggs','계란','鸡蛋'],['Dairy','우유','奶制品'],['Wheat (gluten)','밀가루(글루텐)','小麦（麸质）']];
+// Cards to show people: the restaurant cards above, plus pharmacy, taxi, convenience store and home
+const CARD_CATS = [
+ {id:'eat', n:['Restaurant cards','식당 카드','餐厅卡片'], to:'직원분께 보여 드려요'},
+ {id:'pharm', n:['Pharmacy','약국','药房'], to:'약사님께 보여 드려요', note:['Only to say how you feel. In an emergency call 119.','불편한 곳을 말할 때 쓰는 카드예요. 응급이면 119에 전화하세요.','只用于说明哪里不舒服。紧急情况请拨打119。']},
+ {id:'taxi', n:['Taxi','택시','出租车'], to:'기사님께 보여 드려요', note:['Show the address on your phone together with this card.','휴대폰에 띄운 주소를 이 카드와 함께 보여 주세요.','请把手机上的地址和这张卡一起给司机看。']},
+ {id:'store', n:['Convenience store','편의점','便利店'], to:'점원에게 보여 드려요', note:['At the till or the kiosk.','계산대나 무인 기계 앞에서 보여 주세요.','在收银台或自助机前出示。']},
+ {id:'home', n:['Home','집주인·관리사무소','房东·管理处'], to:'집주인·관리사무소에 보여 드려요', note:['Show this to your landlord or the building office.','집주인이나 관리사무소에 보여 주세요.','请给房东或管理处看。']}
+];
+const SCARDS = [
+ {id:'p1', cat:'pharm', n:['Fever','열이 나요','发烧'], e:'I have a fever.', k:'열이 나요.', z:'我发烧了。'},
+ {id:'p2', cat:'pharm', n:['Cold medicine','감기약','感冒药'], e:'Cold medicine, please.', k:'감기약 주세요.', z:'请给我感冒药。'},
+ {id:'p3', cat:'pharm', n:['Allergy','알레르기','过敏'], e:'I have an allergy.', k:'알레르기가 있어요.', z:'我有过敏。'},
+ {id:'p4', cat:'pharm', n:['Prescription','처방전','处方'], e:'I have a prescription.', k:'처방전 있어요.', z:'我有处方。'},
+ {id:'t1', cat:'taxi', n:['Take me here','여기로 가 주세요','去这里'], e:'Please take me here.', k:'여기로 가 주세요.', z:'请带我去这里。'},
+ {id:'t2', cat:'taxi', n:['Stop here','여기서 세워 주세요','在这里停车'], e:'Please stop here.', k:'여기서 세워 주세요.', z:'请在这里停车。'},
+ {id:'t3', cat:'taxi', n:['Open the trunk','트렁크 열어 주세요','打开后备箱'], e:'Please open the trunk.', k:'트렁크 열어 주세요.', z:'请打开后备箱。'},
+ {id:'t4', cat:'taxi', n:['Pay by card','카드로 계산할게요','刷卡付款'], e:'I will pay by card.', k:'카드로 계산할게요.', z:'我用卡付款。'},
+ {id:'s1', cat:'store', n:['A bag, please','봉투 주세요','要袋子'], e:'A bag, please', k:'봉투 주세요.', z:'请给我一个袋子。'},
+ {id:'s2', cat:'store', n:['Heat it up','데워 주세요','加热'], e:'Please heat it up.', k:'데워 주세요.', z:'请帮我加热。'},
+ {id:'s3', cat:'store', n:['Receipt','영수증 주세요','小票'], e:'A receipt, please.', k:'영수증 주세요.', z:'请给我小票。'},
+ {id:'s4', cat:'store', n:['Top up transit card','교통카드 충전해 주세요','充值交通卡'], e:'Please top up my transit card.', k:'교통카드 충전해 주세요.', z:'请帮我充值交通卡。'},
+ {id:'h1', cat:'home', n:['Heating not working','보일러가 안 돼요','暖气不工作'], e:'The heating does not work.', k:'보일러가 안 돼요.', z:'暖气不工作。'},
+ {id:'h2', cat:'home', n:['Water leak','물이 새요','漏水'], e:'Water is leaking. Please fix it.', k:'물이 새요. 고쳐 주세요.', z:'漏水了，请修一下。'},
+ {id:'h3', cat:'home', n:['Please check','확인 부탁드립니다','请确认'], e:'Please check it.', k:'확인 부탁드립니다.', z:'请您确认一下。'}
+];
+// Key deadlines, checked 28 December 2026: Immigration Act art. 31, 36 and 25; NHIS regional subscriber rule
+const DEADLINES = [
+ {when:['Within 90 days of arrival','입국 후 90일 안에','入境后90天内'],
+  title:['Register as a foreign resident','외국인등록 하기','办理外国人登录'],
+  desc:['Staying more than 90 days? Register within 90 days of arrival and book your visit on HiKorea early. Short stays of 90 days or less are not registered. If you are granted a status of stay or change your status, you register at that time. Some visas are exempt.','90일 넘게 머물면 입국한 날부터 90일 안에 외국인등록을 해요. 하이코리아에서 방문 예약을 일찍 하세요. 90일 이하로 머무는 단기 체류는 등록 대상이 아니에요. 체류자격을 새로 받거나 바꿀 때는 그때 등록해요. 비자에 따라 면제되는 경우도 있어요.','停留超过90天，须在入境后90天内办理外国人登录，并尽早在HiKorea预约。停留90天以内的短期停留无需登录。获得居留资格或变更资格时，当时办理登录。部分签证可免于登录。']},
+ {when:['Within 15 days of moving','이사한 날부터 15일 안에','搬家后15天内'],
+  title:['Report your new address','새 주소 신고하기','申报新地址'],
+  desc:['Registered? Each time you move, report your new address within 15 days at the new community center or immigration office. A fine can apply if you are late.','외국인등록을 했나요? 이사할 때마다 15일 안에 새 주소지의 주민센터나 출입국에 새 주소를 신고해요. 늦으면 범칙금이 나올 수 있어요.','已经办理外国人登录？每次搬家后15天内，到新住址的居民中心或出入境机关申报新地址。逾期可能被罚款。']},
+ {when:['After 6 months in Korea','입국 후 6개월','入境6个月后'],
+  title:['National Health Insurance','국민건강보험 가입','加入国民健康保险'],
+  desc:['Most foreigners join the National Health Insurance as regional subscribers after 6 months in Korea. Students on D-2 and some other visas join from entry when the conditions are met. The NHIS signs you up; you do not apply.','대부분의 외국인은 입국 후 6개월이 지나면 국민건강보험 지역가입자가 돼요. 유학(D-2) 등 일부 비자는 조건을 갖추면 입국일부터 가입해요. 따로 신청하지 않아도 공단에서 가입시켜요.','大多数外国人入境6个月后成为国民健康保险地区参保人。留学（D-2）等部分签证在满足条件时从入境日起参保。无需申请，公团会自动办理。']},
+ {when:['Before your stay ends','체류기간이 끝나기 전에','停留期结束前'],
+  title:['Extend your stay','체류기간 연장하기','延长停留期'],
+  desc:['You can apply from 4 months before your stay ends, and always before it expires. Apply online at HiKorea or book a visit. Processing takes time, so apply early.','체류기간이 끝나기 4개월 전부터 신청할 수 있고, 꼭 기간이 끝나기 전에 신청해야 해요. 하이코리아에서 온라인으로 신청하거나 방문 예약을 하세요. 처리에 시간이 걸리니 일찍 신청하세요.','可在停留期结束前4个月起申请，务必在到期前办理。可在HiKorea在线申请或预约到访。办理需要时间，请尽早申请。']}
+];
+function deadlineCard() {
+  const box = el('section', 'deadline'), h = el('h3', '', tri('Key deadlines: do not miss these', '놓치면 불이익이 있어요: 꼭 챙길 기한', '重要期限：别错过')); h.id = 'dlh'; box.setAttribute('aria-labelledby', 'dlh');
+  box.append(h, el('p', 'dsub', tri('For people staying in Korea. Rules depend on your visa.', '한국에 머무는 분을 위한 기한이에요. 비자에 따라 달라요.', '给在韩国停留的人。规定因签证而异。')));
+  const ol = el('ol', 'dl');
+  DEADLINES.forEach(d => { const li = el('li'); li.append(el('span', 'dpill', tri(...d.when)), el('b', '', tri(...d.title)), el('p', '', tri(...d.desc))); ol.append(li); });
+  const r = el('div', 'row'), g = id => { const x = LIVING.find(y => y.id === id); return tri(...x.n); };
+  [['living-arc', g('arc')], ['living-tax', g('tax')]].forEach(([to, label]) => { const b = el('button', '', label); b.onclick = () => visit(to); r.append(b); });
+  const sp = el('p', 'note dsrc'), ck = el('span', '', tri('Checked', '확인한 날', '核对日期') + ': '); ck.append(el('bdi', '', '2026-12-28')); sp.append(ck, ' \u00b7 ' + tri('Official pages', '공식 페이지', '官方页面') + ': ');
+  ['www.hikorea.go.kr', 'www.law.go.kr', 'www.nhis.or.kr'].forEach(h => { const a = el('a', '', h); a.href = 'https://' + h; a.target = '_blank'; a.rel = 'noopener'; a.dir = 'ltr'; sp.append(a, ' '); });
+  box.append(ol, r, sp, el('p', 'note dnote', tri('Visa types and personal situations have exceptions. Confirm your case with 1345 or HiKorea before you act.', '비자와 상황에 따라 예외가 있어요. 하시기 전에 1345나 하이코리아에서 꼭 확인하세요.', '签证和个人情况可能有例外。办理前请务必通过1345或HiKorea确认。')));
+  return box;
+}
+function btnPanel(head, items, note) {
+  const box = el('div', 'btns'), keys = el('div', 'keys' + (items.length <= 2 ? ' two' : '')), h = el('h4', '', tri(...head)); box.append(h);
+  items.forEach(([ko, en, kod, zhd]) => { const w = el('div', 'k'), b = el('span', 'kb', ko), sm = el('small', '', S.lang === 'ko' ? kod : isZh() ? zhd : tx(en)); b.lang = 'ko'; w.append(b, sm); keys.append(w); });
+  box.append(keys); if (note) box.append(el('p', 'note', tri(...note))); return box;
+}
+
 const GUIDE_POST = `\u{1F4CC} [Ultimate 2027 Survival Guide] Essential Apps & Life Hacks for Travelers & New Expats in Korea \u{1F1F0}\u{1F1F7}
 
 Welcome to Korea! Whether you\u2019re visiting for a week or just unpacked your bags for a long-term stay, Korea runs on its own digital ecosystem. Save this master guide before you head out\u2014it will save you hours of frustration on Day 1!
@@ -1588,8 +1664,8 @@ function paintStart() { const all = startAll(), n = all.filter(k => S.fd[k]).len
 const SRC = {
   'travel-entry':['2026-12-28','www.k-eta.go.kr','www.e-arrivalcard.go.kr'],
   'study-apply':['2026-12-28','www.studyinkorea.go.kr'], 'study-visa':['2026-12-28','www.visa.go.kr'], 'study-cost':['2026-12-28','www.studyinkorea.go.kr','www.nhis.or.kr'], 'study-first':['2026-12-28','www.hikorea.go.kr'],
-  'living-start':['2026-12-28','www.hikorea.go.kr','www.nhis.or.kr'], 'living-arc':['2026-12-28','www.hikorea.go.kr','www.easylaw.go.kr','unipass.customs.go.kr'], 'living-study':['2026-12-28','www.hikorea.go.kr','www.nhis.or.kr','www.topik.go.kr'],
-  'living-tax':['2026-12-28','www.nts.go.kr','www.nhis.or.kr'], 'living-home':['2026-12-28','www.easylaw.go.kr','www.iros.go.kr'], 'living-movein':['2026-12-28','www.juso.go.kr','ems.epost.go.kr','parcel.epost.go.kr','www.kgs.or.kr'], 'living-med':['2026-12-26','www.e-gen.or.kr','www.nhis.or.kr'], 'living-work':['2026-12-26','www.hikorea.go.kr','www.work24.go.kr'], 'living-drive':['2026-12-28','www.safedriving.or.kr'],
+  'living-start':['2026-12-28','www.hikorea.go.kr','www.law.go.kr','www.nhis.or.kr'], 'living-arc':['2026-12-28','www.hikorea.go.kr','www.easylaw.go.kr','unipass.customs.go.kr'], 'living-study':['2026-12-28','www.hikorea.go.kr','www.nhis.or.kr','www.topik.go.kr'],
+  'living-tax':['2026-12-28','www.nts.go.kr','www.nhis.or.kr'], 'living-home':['2026-12-28','www.easylaw.go.kr','www.iros.go.kr'], 'living-movein':['2026-12-28','www.juso.go.kr','ems.epost.go.kr','parcel.epost.go.kr','www.kgs.or.kr'], 'living-buttons':['2026-12-28','www.easylaw.go.kr','www.kgs.or.kr','www.mois.go.kr'], 'living-med':['2026-12-26','www.e-gen.or.kr','www.nhis.or.kr'], 'living-work':['2026-12-26','www.hikorea.go.kr','www.work24.go.kr'], 'living-drive':['2026-12-28','www.safedriving.or.kr'],
   'living-scam':['2026-12-28','www.fss.or.kr','www.easylaw.go.kr'], 'living-utility':['2026-12-28','online.kepco.co.kr','www.easylaw.go.kr'], 'living-leave':['2026-12-28','www.hikorea.go.kr','www.nps.or.kr','www.nhis.or.kr'],
   'need-lost':['2026-12-28','minwon24.police.go.kr','www.hikorea.go.kr'], 'need-care':['2026-12-28','www.e-gen.or.kr'], 'need-job':['2026-12-28','labor.moel.go.kr'], 'need-house':['2026-12-28','www.easylaw.go.kr','www.myhome.go.kr'], 'need-disaster':['2026-12-28','www.safekorea.go.kr','eng.safekorea.go.kr','www.mois.go.kr']
 };
@@ -1605,6 +1681,7 @@ function blocks(list) {
     if (k === 'steps') { head(a); const o = el('ol', 'gsteps'); b.forEach(x => o.append(el('li', '', tri(...x)))); p.append(o); }
     if (k === 'dots') { head(a); p.append(dotList(b)); }
     if (k === 'table') { head(b); const u = el('ul', 'gtable'); a.forEach(([n, x]) => { const l = el('li'); l.append(el('b', '', tri(...n)), el('p', '', tri(...x))); u.append(l); }); p.append(u); }
+    if (k === 'deadline') p.append(deadlineCard()); if (k === 'btns') p.append(btnPanel(a, b, c));
     if (k === 'say') p.append(sayRow(a, b, c, d)); if (k === 'check') p.append(tickList(a, b, c)); if (k === 'vs') { head(a); p.append(vsTable([null, b, c], d)); }
     if (k === 'copy') { head(a); const w = el('div', 'words'); b.forEach(x => { const q = el('button', '', x); q.lang = 'ko'; q.onclick = () => copyText(x, 1); w.append(q); }); p.append(w); }
     if (k === 'link') { let r = p.lastChild; if (!r || !r.classList.contains('row')) p.append(r = el('div', 'row')); const q = el('button', '', tri(...a)); q.onclick = () => visit(b); r.append(q); }
@@ -1629,7 +1706,7 @@ const checked = () => el('p', 'note', tri('Checked on 26 December 2026. Prices a
 const allergyText = (c, i) => { const a = S.al.filter(x => ALLERGY[x]).map(x => ALLERGY[x][i]); return c.replace('{}', '[' + (a.length ? a.join(i === 2 ? '、' : ' / ') : '___') + ']'); };
 const cardKo = c => c.pick ? allergyText(c.k, 1) : c.k, cardEn = c => c.pick ? allergyText(c.e, 0) : c.e, cardZh = c => hz(c.pick ? allergyText(c.z, 2) : c.z), cardTx = c => c.pick ? tx(c.e).replace('{}', S.al.length ? S.al.map(i => tx(ALLERGY[i][0])).join(', ') : '…') : tx(c.e);
 function showCard(c, from) {
-  const o = el('div'), bar = el('div', 'bar'), x = el('button', '', tri('Close', '닫기', '关闭')), m = el('div', 'msg', cardKo(c)); o.id = 'card'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', tri(...c.n)); m.lang = 'ko'; const s = el('span', '', c.say ? '이 글을 봐 주세요' : '직원분께 보여 드려요'); s.lang = 'ko'; const cp = el('button', '', t('cp')); cp.onclick = () => copyText(cardKo(c), 1); bar.append(s, cp, x); o.append(bar, m, el('small', '', isZh() ? cardZh(c) : S.lang === 'en' ? cardEn(c) : cardTx(c)));
+  const o = el('div'), bar = el('div', 'bar'), x = el('button', '', tri('Close', '닫기', '关闭')), m = el('div', 'msg', cardKo(c)); o.id = 'card'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', tri(...c.n)); m.lang = 'ko'; const s = el('span', '', c.to || (c.say ? '이 글을 봐 주세요' : '직원분께 보여 드려요')); s.lang = 'ko'; const cp = el('button', '', t('cp')); cp.onclick = () => copyText(cardKo(c), 1); bar.append(s, cp, x); o.append(bar, m, el('small', '', isZh() ? cardZh(c) : S.lang === 'en' ? cardEn(c) : cardTx(c)));
   const shut = () => { removeEventListener('keydown', key); o.remove(); from.focus(); }, key = e => { if (e.key === 'Escape') shut(); if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === x ? cp : x).focus(); } }; x.onclick = shut; addEventListener('keydown', key); document.body.append(o); x.focus();
 }
 // The 12-page PDF: members download it, everyone else sees two pages of it on the website and can join
@@ -1676,17 +1753,30 @@ function drawPrep() {
   const head = el('div', 'ptop'); head.append(el('h3', '', tri('Korea pre-trip checklist', '한국 여행 준비 체크리스트', '韩国行前清单')), el('small', '', n + ' / ' + PREP.length));
   box.replaceChildren(head, prepBar(), ...(any ? [el('p', 'note', tri('Partner links are marked. We earn a commission when you book, at no extra cost to you.', '제휴 링크에는 표시가 있어요. 예약하면 수수료를 받아요. 가격은 그대로예요.', '合作链接都有标记。你预订时我们会获得佣金，你不用多付钱。'))] : []), ...(n === PREP.length ? [el('p', 'ptip', tri('You are ready to fly.', '이제 떠날 준비가 됐어요.', '你可以出发了。'))] : []), ul, checked());
 }
+let cardCat = 'eat';
+function cardNode(c, to) {
+  const b = el('div', 'show'), k = el('div', 'big', cardKo(c)), m = el('p', '', S.lang === 'ko' ? '' : isZh() ? cardZh(c) : S.lang === 'en' ? cardEn(c) : cardTx(c)), r = el('div', 'row'), s = el('button', 'main', tri('Show it big', '크게 보기', '放大显示')), y = el('button', '', t('listen')), q = el('button', '', t('cp')), ok = () => { if (c.pick && !S.al.length) { toast(tri('Choose your allergy first.', '알레르기를 먼저 골라 주세요.', '请先选择过敏原。')); return false; } return true; }; k.lang = 'ko'; b.id = 'show-' + c.id; b.append(el('h4', '', tri(...c.n))); b.firstChild.style.cssText = 'margin:0;font-size:17px';
+  if (c.pick) { const h = el('div', 'chips'); ALLERGY.forEach((a, i) => { const z = el('button', '', tri(...a)); z.setAttribute('aria-pressed', S.al.includes(i)); z.onclick = () => { S.al = S.al.includes(i) ? S.al.filter(w => w !== i) : [...S.al, i].sort(); keep(); z.setAttribute('aria-pressed', S.al.includes(i)); k.textContent = cardKo(c); if (S.lang !== 'ko') m.textContent = isZh() ? cardZh(c) : S.lang === 'en' ? cardEn(c) : cardTx(c); }; h.append(z); }); b.append(h); }
+  s.onclick = () => { if (ok()) showCard(to ? Object.assign({to}, c) : c, s); }; y.onclick = () => { if (ok()) say(cardKo(c)); }; q.onclick = () => { if (ok()) copyText(cardEn(c) + '\n\n' + cardKo(c), 1); }; r.append(s, ...(canSpeak ? [y] : []), q); b.append(k); if (S.lang !== 'ko') b.append(m); if (c.h) b.append(el('p', 'note', tri(...c.h))); b.append(r); return b;
+}
+function drawCards() {
+  const cd = $('hv-cards'), cat = CARD_CATS.find(c => c.id === cardCat) || CARD_CATS[0], list = cat.id === 'eat' ? CARDS : SCARDS.filter(c => c.cat === cat.id), chips = el('div', 'chips cats');
+  CARD_CATS.forEach(c => { const b = el('button', '', tri(...c.n)); b.setAttribute('aria-pressed', c.id === cat.id); b.onclick = () => { cardCat = c.id; drawCards(); const f = cd.querySelector('.chips.cats [aria-pressed=true]'); if (f) f.focus({preventScroll:true}); if (tab === 'help' && view === 'cards') try { history.replaceState(history.state, '', '#' + (c.id === 'eat' ? 'cards' : 'cards-' + c.id)); } catch (e) {} }; chips.append(b); });
+  const nodes = [el('h3', '', tri('Cards to show people', '사람에게 보여 주는 카드', '给别人看的卡片')), Object.assign(el('p', '', tri('Show the card to the person in front of you. A screenshot works without internet.', '눈앞의 사람에게 카드를 보여 주세요. 캡처해 두면 인터넷 없이도 쓸 수 있어요.', '把卡片给面前的人看。截图后没有网络也能用。')), {style:'margin-top:6px'}), chips];
+  if (cat.note) nodes.push(Object.assign(el('p', 'note', tri(...cat.note)), {style:'margin-top:0'}));
+  list.forEach(c => nodes.push(cardNode(c, cat.to)));
+  if (cat.id === 'eat' && HOST) { const all = el('button', '', tri('Copy all nine cards for a post', '카드 9장 모두 복사 (게시글용)', '复制全部九张（发帖用）')), ar = el('div', 'row'); all.onclick = () => copyText('\u{1F4F1} [Save to Phone] Korea Restaurant Flashcards (Show to Staff!)\n\n' + CARDS.map((c, i) => (i + 1) + '. ' + c.n[0] + '\nEnglish: ' + (c.pick ? c.e.replace('{}', '[Peanuts / Tree Nuts / Shellfish / Eggs / Dairy / Wheat-Gluten]') : c.e) + '\n한국어: "' + (c.pick ? c.k.replace('{}', '[땅콩 / 견과류 / 갑각류(새우·게) / 계란 / 우유 / 밀가루(글루텐)]') : c.k) + '"').join('\n\n') + '\n\n\u{1F4F1} Pro-Tip: Screenshot the cards you need and save them in a "Korea Food" folder on your phone so you can pull them up offline in 2 seconds! Need a custom translation for another allergy or diet? Comment below and our local hosts will translate it for you! \u{1F447}\u{1F4AC}'); ar.append(all); nodes.push(ar); }
+  cd.replaceChildren(...nodes);
+}
 function drawGuides() {
-  const tr = $('hv-travel'), lv = $('hv-living'), cd = $('hv-cards'), g = x => ({id:x.id, n:tri(...x.n), s:tri(...x.s)});
+  const tr = $('hv-travel'), lv = $('hv-living'), st = $('hv-study'), g = x => ({id:x.id, n:tri(...x.n), s:tri(...x.s)});
   const cp = el('button', '', tri('Copy the whole guide (English)', '전체 안내 복사 (영어)', '复制整篇指南（英文）')); cp.onclick = () => copyText(GUIDE_POST); const row = el('div', 'row'); row.append(cp);
   tr.replaceChildren(prepCard(), sheet(), openList(TRAVEL, g, x => withShare(blocks(x.b), 'travel-' + x.id, tri(...x.n))), ...(HOST ? [row] : []), checked());
-  lv.replaceChildren(startCard(), openList(LIVING, g, x => withShare(blocks(x.b), 'living-' + x.id, tri(...x.n))), checked()); $('hv-need').replaceChildren(openList(NEED, g, x => withShare(blocks(x.b), 'need-' + x.id, tri(...x.n))), el('p', 'note', tri('Checked on 28 December 2026. Rules and prices change, so look at the official page too.','2026년 12월 28일에 확인했어요. 규칙과 요금은 바뀌니 공식 안내도 확인하세요.','于2026年12月28日确认。规定和价格会变，也请查看官方信息。'))); $('hv-study').replaceChildren(startCard(), openList(STUDY, g, x => withShare(blocks(x.b), 'study-' + x.id, tri(...x.n))), el('p', 'note', tri('Checked on 28 December 2026. Rules and prices change, so look at the official page too.','2026년 12월 28일에 확인했어요. 규칙과 요금은 바뀌니 공식 안내도 확인하세요.','于2026年12月28日确认。规定和价格会变，也请查看官方信息。')));
+  lv.replaceChildren(...(gOpen === 'start' ? [] : [deadlineCard()]), startCard(), openList(LIVING, g, x => withShare(blocks(x.b), 'living-' + x.id, tri(...x.n))), checked());
+  st.replaceChildren(el('h3', 'gsub', tri('Preparing to study', '유학을 준비해요', '准备留学')), openList(STUDY, g, x => withShare(blocks(x.b), 'study-' + x.id, tri(...x.n))), el('p', 'note', tri('Checked on 28 December 2026. Rules and prices change, so look at the official page too.', '2026년 12월 28일에 확인했어요. 규칙과 요금은 바뀌니 공식 안내도 확인하세요.', '于2026年12月28日确认。规定和价格会变，也请查看官方信息。')));
+  $('hv-need').replaceChildren(openList(NEED, g, x => withShare(blocks(x.b), 'need-' + x.id, tri(...x.n))), el('p', 'note', tri('Checked on 28 December 2026. Rules and prices change, so look at the official page too.', '2026년 12월 28일에 확인했어요. 규칙과 요금은 바뀌니 공식 안내도 확인하세요.', '于2026年12月28日确认。规定和价格会变，也请查看官方信息。')));
   paintStart();
-  const all = el('button', '', tri('Copy all nine cards for a post','카드 9장 모두 복사 (게시글용)','复制全部九张（发帖用）')), ar = el('div', 'row'); all.onclick = () => copyText('\u{1F4F1} [Save to Phone] Korea Restaurant Flashcards (Show to Staff!)\n\n' + CARDS.map((c, i) => (i + 1) + '. ' + c.n[0] + '\nEnglish: ' + (c.pick ? c.e.replace('{}', '[Peanuts / Tree Nuts / Shellfish / Eggs / Dairy / Wheat-Gluten]') : c.e) + '\n한국어: "' + (c.pick ? c.k.replace('{}', '[땅콩 / 견과류 / 갑각류(새우·게) / 계란 / 우유 / 밀가루(글루텐)]') : c.k) + '"').join('\n\n') + '\n\n\u{1F4F1} Pro-Tip: Screenshot the cards you need and save them in a "Korea Food" folder on your phone so you can pull them up offline in 2 seconds! Need a custom translation for another allergy or diet? Comment below and our local hosts will translate it for you! \u{1F447}\u{1F4AC}'); ar.append(all);
-  cd.replaceChildren(el('h3', '', tri('Cards to show restaurant staff', '식당 직원에게 보여 주는 카드', '给餐厅店员看的卡片')), Object.assign(el('p', '', tri('Show the card to the staff. A screenshot works without internet.', '카드를 직원에게 보여 주세요. 캡처해 두면 인터넷 없이도 쓸 수 있어요.', '把卡片给店员看。截图后没有网络也能用。')), {style:'margin-top:6px'}), ...CARDS.map(c => {
-    const b = el('div', 'show'), k = el('div', 'big', cardKo(c)), m = el('p', '', S.lang === 'ko' ? '' : isZh() ? cardZh(c) : S.lang === 'en' ? cardEn(c) : cardTx(c)), r = el('div', 'row'), s = el('button', 'main', tri('Show it big', '크게 보기', '放大显示')), y = el('button', '', t('listen')), q = el('button', '', t('cp')), ok = () => { if (c.pick && !S.al.length) { toast(tri('Choose your allergy first.', '알레르기를 먼저 골라 주세요.', '请先选择过敏原。')); return false; } return true; }; k.lang = 'ko'; b.id = 'show-' + c.id; b.append(el('h4', '', tri(...c.n))); b.firstChild.style.cssText = 'margin:0;font-size:17px';
-    if (c.pick) { const h = el('div', 'chips'); ALLERGY.forEach((a, i) => { const z = el('button', '', tri(...a)); z.setAttribute('aria-pressed', S.al.includes(i)); z.onclick = () => { S.al = S.al.includes(i) ? S.al.filter(w => w !== i) : [...S.al, i].sort(); keep(); z.setAttribute('aria-pressed', S.al.includes(i)); k.textContent = cardKo(c); if (S.lang !== 'ko') m.textContent = isZh() ? cardZh(c) : S.lang === 'en' ? cardEn(c) : cardTx(c); }; h.append(z); }); b.append(h); }
-    s.onclick = () => { if (ok()) showCard(c, s); }; y.onclick = () => { if (ok()) say(cardKo(c)); }; q.onclick = () => { if (ok()) copyText(cardEn(c) + '\n\n' + cardKo(c), 1); }; r.append(s, ...(canSpeak ? [y] : []), q); b.append(k); if (S.lang !== 'ko') b.append(m); if (c.h) b.append(el('p', 'note', tri(...c.h))); b.append(r); return b; }), ...(HOST ? [ar] : []));
+  drawCards();
 }
 function drawRules() {
   const [h, p, six, rh, rp, end] = GUIDELINES, box = $('rulebox'), text = k => [h[k], p[k], ...six.map(([n, l]) => n[k] + '\n' + l.map((x, i) => (i ? '\u2022 ' : '') + x[k]).join('\n')), rh[k] + '\n' + rp[k], end[k]].join('\n\n');
@@ -1734,7 +1824,7 @@ ICON.tr = '<path d="M4 6h9M8.500 4v2M6 6c.6 3.300 2.800 5.800 6 7M11 6c-.6 3.500
 Object.assign(UI.en, {help:'Find it in Korea', helpn:'Guide', findp:'Search: transit card, batteries, clinic…', findn:'Search the app', back:'Guide', tfood:'Rule of thumb: food waste is what animals can eat. Bones, shells, big seeds, onion skins and tea leaves go in the official bag.', quick:'Shortcuts', qtrash:'Trash', qtr:'Translate', qcards:'Food cards'});
 Object.assign(UI.ko, {help:'한국 안내', helpn:'안내', findp:'찾기: 교통카드, 건전지, 병원…', findn:'앱에서 찾기', back:'안내', tfood:'쉽게 기억하기: 음식물 쓰레기는 동물이 먹을 수 있는 것이에요. 뼈, 껍데기, 큰 씨, 양파 껍질, 찻잎은 종량제 봉투에 버려요.', quick:'바로가기', qtrash:'쓰레기', qtr:'번역', qcards:'식당 카드'});
 Object.assign(UI.zh, {help:'韩国指南', helpn:'指南', findp:'搜索：交通卡、电池、医院…', findn:'在应用里搜索', back:'指南', tfood:'简单记法：厨余是动物能吃的东西。骨头、贝壳、大果核、洋葱皮、茶叶放进计量垃圾袋。', quick:'快捷入口', qtrash:'扔垃圾', qtr:'翻译', qcards:'餐厅卡片'});
-const TOOLS = {map:['map','vmap'], rail:['rail','vrail'], bus:['bus','vbus'], eat:['eat','veat'], air:['airport','vair'], trash:['trash','vtrash'], cards:['cards','vcards'], tr:['words','tr']}, TICON = {trash:'gen', cards:'food'};
+const TOOLS = {map:['map','vmap'], rail:['rail','vrail'], bus:['bus','vbus'], eat:['eat','veat'], air:['airport','vair'], trash:['trash','vtrash'], cards:['cards','scards'], tr:['words','tr']}, TICON = {trash:'gen', cards:'food'};
 function tiles(box, list, short) { box.replaceChildren(...list.map(k => { const b = el('button'); b.innerHTML = svg(TICON[k] || k); b.append(el('span', '', t(short && UI.en['q' + k] ? 'q' + k : TOOLS[k][1]))); b.onclick = () => { found = ''; gOpen = ''; visit(TOOLS[k][0]); }; return b; })); }
 const names3 = k => ['en','ko','zh'].map(l => UI[l][k]);
 // Extra words people may type, beside the titles and the text itself
@@ -1771,7 +1861,8 @@ const KEYS = {
   cash:'currency money won dollar yen yuan exchange rate wowpass atm 환전소 달러 엔화 위안 원화 환율 현금 인출 兑换 货币 汇率 美元 取款', sim:'usim esim wifi wi-fi data internet phone number roaming 010 kt skt lg 심카드 데이터 인터넷 로밍 전화번호 공항 와이파이 手机卡 流量 上网 漫游',
   bus:'express intercity bus timetable terminal kobus bustago schedule 버스 시간표 터미널 첫차 막차 예매 大巴 长途汽车 时刻表 客运站', eat:'restaurant food best michelin where to eat lunch dinner 식당 음식점 밥집 추천 미쉐린 점심 저녁 餐厅 好吃 推荐 米其林',
   rail:'metro subway line station map timetable last train first train transfer way finder 노선도 시간표 막차 첫차 환승 역 길찾기 线路图 时刻表 末班车 首班车', air:'incheon airport arex bus limousine terminal flight t1 t2 공항버스 공항철도 터미널 비행기 机场 大巴 航站楼',
-  trash:'garbage recycling bag bin waste sofa 분리수거 종량제 봉투 재활용 음식물 가구 스티커 垃圾 分类 垃圾袋', cards:'vegan vegetarian halal allergy spicy staff show 비건 채식 할랄 알레르기 못 먹어요 素食 清真 过敏', tr:'translate papago 번역 통역 翻译',
+  trash:'garbage recycling bag bin waste sofa 분리수거 종량제 봉투 재활용 음식물 가구 스티커 垃圾 分类 垃圾袋', cards:'vegan vegetarian halal allergy spicy staff show pharmacy medicine cold fever prescription taxi trunk kiosk receipt bag heat top up boiler leak check 비건 채식 할랄 알레르기 못 먹어요 약국 감기 처방전 택시 트렁크 영수증 봉투 데워 키오스크 보일러 누수 素食 清真 过敏 药房 感冒 处方 出租车 后备箱 小票 袋子 加热 锅炉 漏水',
+  buttons:'buttons kiosk keypad boiler panel trash bag food waste card cash takeout here cancel 전원 난방 온돌 실내 온수 외출 일반쓰레기 음식물쓰레기 카드결제 현금 포장 매장 취소 버튼 按钮 锅炉 地暖 垃圾袋 刷卡 打包 取消', tr:'translate papago 번역 통역 翻译',
   wx:'weather temperature rain snow cold hot forecast 날씨 기온 비 눈 추위 더위 일기예보 天气 温度 下雨 下雪', join:'sign up login google register account join member 가입 로그인 회원가입 구글 계정 登录 注册 加入 会员', badge:'badge role 뱃지 배지 역할 호패 徽章', rules:'guidelines rules about 규칙 이용 규칙 소개 守则 规定'
 };
 const TKEYS = {'Furniture and mattress':'sofa bed chair desk table 소파 침대 의자 책상 식탁 沙发 床 椅子 桌子'};
@@ -1789,7 +1880,7 @@ function index() {
   for (const [k, l] of EAT) for (const x of l.split(';')) { const [c, ko, en, d] = x.split('|'), D = DISH[d], w = EATCITY[k] || CITY.find(y => y[0] === k); add(names3('veat'), [en + ' ' + ko, ko, en + ' ' + ko], [D[0] + ', ' + w[0], w[1] + ' · ' + D[1], w[2] + ' · ' + D[2]], [ko, en, D], [w], () => { eatAt = k; visit('eat'); }); }
   for (const [k, l] of Object.entries(SIGHTS)) { const w = CITY.find(y => y[0] === k); add(names3('vmap'), w, null, [w], '', () => visit('map-' + k)); for (const x of l.split(';')) { const [ko, en, cn, kind] = x.split('|'); add(names3('vmap'), [en + ' ' + ko, ko, cn + ' ' + ko], w, [ko, en, cn], [w, KIND[kind]], () => visit('map-' + k)); } }
   for (const [n, list] of NEARBY) for (const [w, q] of list) add(names3('vmap'), w, n, [w, q], '', () => visit('map'));
-  for (const c of CARDS) add(names3('vcards'), c.n, null, [c.n, KEYS.cards], [c.e, c.k, c.z], () => { follow('cards'); go('help', 'cards', 'show-' + c.id); });
+  for (const c of [...CARDS, ...SCARDS]) add(names3('scards'), c.n, null, [c.n, KEYS.cards, c.cat === 'eat' ? '' : c.cat], [c.e, c.k, c.z], () => { follow('cards'); cardCat = c.cat || 'eat'; go('help', cardCat === 'eat' ? 'cards' : 'cards-' + cardCat, 'show-' + c.id); });
   for (const n of NUMS) add(['Phone','전화','电话'], [n[0] + ' ' + n[1], n[0] + ' ' + n[2], n[0] + ' ' + zh(n[1])], [n[3], n[4], zh(n[3])], [n[0], n[1], n[2], zh(n[1])], [n[3], n[4], zh(n[3])], null, n[0].replace(/-/g, ''));
   for (const d of DESTS) add(names3('vair'), [d.n[0], d.n[1], zh(d.n[0])], null, [d.n[0], d.n[1], zh(d.n[0])], '', () => { S.air = {...S.air, d:d.id}; keep(); drawAir(); visit('airport'); });
   for (const x of TRASH) { const b = BINS.find(y => y[0] === x[2]); add(['Trash','쓰레기','垃圾'], [x[0], x[1], zh(x[0])], [b[1] + ' (' + b[2] + ')', b[2], zh(b[1])], [x[0], x[1], zh(x[0]), TKEYS[x[0]] || ''], [x[3], x[4], zh(x[3])], () => { bin = 'all'; $('tsearch').value = pick(x[0], x[1]).replace(/\s*[(（].*$/, ''); drawTrash(); follow('trash'); go('help', 'trash', 'twhere'); }); }
@@ -1822,9 +1913,11 @@ function drawFind() {
 function drawHome() {
   const b = $('find'); b.placeholder = t('findp'); b.setAttribute('aria-label', t('findn')); $('seek').setAttribute('aria-label', t('findn')); $('hback').textContent = (S.lang === 'ar' ? '\u2192 ' : '\u2190 ') + t('back');
   const call = (n, w) => { const a = el('a'); a.href = 'tel:' + n; a.append(el('b', '', n), el('span', '', w)); return a; }, more = el('button', '', tri('All help numbers', '도움 전화 모두 보기', '全部求助电话')); more.onclick = () => visit('numbers');
-  $('sos').replaceChildren(call('119', tri('Fire, ambulance', '불, 구급차', '火警、急救')), call('112', tri('Police', '경찰', '报警')), call('1330', tri(...['Travel help','관광 통역','旅游咨询'])), call('1345', tri(...['Visas and daily life','비자와 생활','签证和生活'])), more); tiles($('tools'), ['map','rail','bus','air','eat','trash','cards']); $('quick').setAttribute('aria-label', t('quick')); tiles($('quick').firstElementChild, ['rail','eat','trash','tr'], true);
-  $('who').replaceChildren(...[['travel',['Visiting','여행 중이에요','来旅行']],['study',['Preparing to study','유학을 준비해요','准备留学']],['living',['Living here','살고 있어요','在这里生活']],['need',['Need help','도움이 필요해요','需要帮助']]].map(([k, n]) => { const c = el('button', '', tri(...n)); c.setAttribute('aria-pressed', whoNow() === k); c.onclick = () => { if (k === 'need' || k === 'study') whoTab = k; else { S.who = k; whoTab = ''; } gOpen = ''; keep(); drawHome(); $('who').querySelector('[aria-pressed=true]').focus({preventScroll:true}); }; return c; }));
-  $('hv-travel').hidden = whoNow() !== 'travel'; $('hv-study').hidden = whoNow() !== 'study'; $('hv-living').hidden = whoNow() !== 'living'; $('hv-need').hidden = whoNow() !== 'need'; drawFind();
+  $('sos').replaceChildren(call('119', tri('Fire, ambulance', '불, 구급차', '火警、急救')), call('112', tri('Police', '경찰', '报警')), call('1330', tri(...['Travel help','관광 통역','旅游咨询'])), call('1345', tri(...['Visas and daily life','비자와 생활','签证和生活'])), more); tiles($('tools'), ['rail','bus','air','eat','trash','cards']); $('quick').setAttribute('aria-label', t('quick')); tiles($('quick').firstElementChild, ['rail','eat','trash','tr'], true);
+  const G = [['need','gneed','gtneed'],['travel','gtravel','gttravel'],['live','glive','gtlive'],['map','gmap','gtmap']];
+  $('gtabs').replaceChildren(...G.map(([g, k, ic]) => { const bt = el('button'); bt.dataset.g = g; bt.innerHTML = svg(ic); bt.append(el('span', '', t(k))); bt.onclick = () => { found = ''; gOpen = ''; if (g === 'travel' || g === 'live') { S.who = g === 'travel' ? 'travel' : 'living'; keep(); } whoTab = g === 'need' ? 'need' : g === 'travel' ? 'travel' : g === 'live' ? 'living' : ''; visit(g === 'live' ? 'living' : g); }; return bt; }));
+  const w = whoNow(), live = w === 'living' || w === 'study';
+  $('hv-travel').hidden = w !== 'travel'; $('hv-study').hidden = !live; $('hv-living').hidden = !live; $('hv-need').hidden = w !== 'need'; paintGuideTabs(); drawFind();
 }
 const whoNow = () => whoTab || S.who || (B.r && B.r !== 'visit' ? 'living' : 'travel');
 S.fw = old.fw && typeof old.fw === 'object' ? old.fw : {};

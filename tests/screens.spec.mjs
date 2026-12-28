@@ -504,7 +504,8 @@ test('easy to scan: the app has the homepage\'s six names, the Live list is on i
       const app = await page.locator(`#hv-${kind} .gsit`).evaluateAll(a => a.map(h => [h.innerText.trim(), [...h.nextElementSibling.querySelectorAll('button[id^=row-]')].map(b => b.id.slice(4))]));
       const by = a => a.sort((x, y) => x[1][0] < y[1][0] ? -1 : 1); expect(by(app), `${l} ${kind}`).toEqual(by(home.map(([n, to]) => [n, to.filter(x => x.startsWith(kind + '-')).map(x => x.slice(kind.length + 1))]).filter(x => x[1].length))); await fits(page, `${l} ${kind} groups`);
     }
-    await expect(page.locator('#hv-living .deadline .dl')).toBeHidden(); await expect(page.locator('#hv-living button[id^=row-]').first()).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('#hv-living .deadline .dl')).toBeHidden(); const row = page.locator('#hv-living button[id^=row-]').first(); await expect(row, `${l}: the first guide of Live`).toBeInViewport({ ratio: 1 });
+    const wide = await page.addStyleTag({ content: '#hbase *,#hv-living *{letter-spacing:.2em}' }); await expect(row, `${l}: the first guide of Live, with letters a fifth wider as in other fonts`).toBeInViewport({ ratio: 1 }); await wide.evaluate(e => e.remove());
     const cut = await page.locator('#find').evaluate(i => { const c = document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(i).font; const p = getComputedStyle(i); return c.measureText(i.placeholder).width - (i.clientWidth - parseFloat(p.paddingLeft) - parseFloat(p.paddingRight)); }); expect(cut, `${l}: the example in the search box is cut off`).toBeLessThanOrEqual(0);
   }
   await page.goto(site + 'app/#living'); await page.selectOption('#lang', 'en'); await page.locator('#hv-living .deadline summary').click(); await expect(page.locator('#hv-living .deadline .dl li').first()).toBeVisible();

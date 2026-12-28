@@ -473,6 +473,8 @@ nav button[aria-current]{color:var(--acc);font-weight:600}
 details.deadline{padding-block:0}details.deadline[open]{padding-bottom:14px}.deadline summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding-block:10px;cursor:pointer;list-style:none}.deadline summary::-webkit-details-marker{display:none}#hv-living .deadline summary h3{margin:0;font-size:19px}.deadline summary::after{content:"+";flex:none;width:26px;text-align:center;font:400 28px/1 system-ui,sans-serif;color:var(--acc)}.deadline[open] summary::after{content:"\2212"}.deadline summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 /* Room to spare: letters are wider on some phones, and the first guide must still be on the first screen */
 #hv-home>.in:first-child{padding-top:18px!important}#hv-home .find{margin-top:10px}:is(#hv-travel,#hv-living)>:first-child{margin-top:0}#hv-living .prepc.start{padding-block:10px}#hv-living>details.deadline{margin-bottom:6px}#hv-living>details.deadline summary{min-height:50px;padding-block:7px}:is([lang=my],[lang=km]) #hv-living>details.deadline summary{padding-top:12px}
+/* These two scripts look larger than others at the same size and take more lines */
+:is([lang=my],[lang=km]) :is(.prepc b,.rowhead b){font-size:17px;line-height:1.5}:is([lang=my],[lang=km]) #hv-living .deadline summary h3{font-size:17px;line-height:1.5}:is([lang=my],[lang=km]) .rowhead small{font-size:14px;line-height:1.4}
 #allg{width:100%;min-height:50px;margin-top:10px;font-weight:600}
 /* Olive Young: store finder, store cards and weekly picks */
 .oyreg{display:grid;gap:0;margin-top:8px;border-top:1px solid var(--line)}

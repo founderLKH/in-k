@@ -40,6 +40,8 @@
   {"id":"tuition","kind":"유학","name":"대학 평균 등록금","says":["About 7,270,000 won a year"],"official":["https://www.kcue.or.kr"],"checked":"2026-12-28","every":60,"next":"2027-04-30","note":"해마다 4월 말 공시"},
   {"id":"study-cost","kind":"유학","name":"어학당 학비와 한 달 생활비","says":["1,200,000 to 1,800,000 won for 10 weeks","750,000 to 1,000,000 won a month"],"official":["https://www.studyinkorea.go.kr"],"checked":"2026-12-28","every":30,"next":"","note":""},
   {"id":"michelin","kind":"생활","name":"맛집 목록의 해","says":["MICHELIN Bib Gourmand 2026","read between October and December 2026"],"official":["https://guide.michelin.com/kr/ko"],"checked":"2026-12-26","every":60,"next":"2027-03-05","note":"2027년판이 나오면 운영자에게 알린다. 목록은 여기서 고치지 않는다"},
+  {"id":"emergency-ready","kind":"생활","name":"Emergency Ready 앱 긴급재난문자 지원 언어(22개, 2026년 6월 15일부터)","says":["22 languages since 15 June 2026"],"official":["https://www.mois.go.kr","https://www.korea.kr"],"checked":"2026-12-28","every":30,"next":"","note":"행정안전부 다국어 재난안전 앱. 지원 언어가 늘면 앱과 16개 언어 번역을 함께 고친다"},
+  {"id":"1330-hours","kind":"생활","name":"1330 관광통역안내 8개 언어와 운영 시간(07:00~24:00)","says":["Travel help and interpreting in 8 languages. Every day, 07:00 to 24:00."],"official":["https://www.mois.go.kr","https://english.visitkorea.or.kr"],"checked":"2026-12-28","every":30,"next":"","note":"한국관광공사 1330. 언어별 운영 시간이 더 짧다는 지자체 안내가 있어 확인 필요"},
   {"id":"help-numbers","kind":"생활","name":"도움 전화 112, 119, 1330, 1345","says":["Save the help numbers: 112, 119, 1330 and 1345"],"official":["https://www.hikorea.go.kr","https://english.visitkorea.or.kr"],"checked":"2026-12-28","every":30,"next":"","note":""}
  ]
 }

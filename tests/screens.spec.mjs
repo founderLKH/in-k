@@ -61,12 +61,12 @@ test('someone preparing to study finds five guides from the homepage, and can co
     await page.goto(site + (l === 'en' ? '' : l + '/')); const tiles = page.locator('#need a[href*="#study-"]'); await expect(tiles).toHaveCount(5);
     for (const to of await tiles.evaluateAll(a => a.map(e => e.getAttribute('href').split('#')[1]))) { await page.goto(`${site}app/#${to}`); await expect(page.locator(`#row-${to.slice(6)}`)).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane')).toBeVisible(); await fits(page, `${l} ${to}`); }
   }
-  await page.goto(site + 'app/#study'); await expect(page.locator('#who [aria-pressed=true]')).toHaveText('أستعد للدراسة'); await page.selectOption('#lang', 'en'); await expect(page.locator('#hv-study button[id^=row-]')).toHaveCount(5); await page.locator('#find').fill('goshiwon'); await expect(page.locator('#fout')).toContainText('A room for students');
+  await page.goto(site + 'app/#study'); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('إقامة'); await expect(page.locator('#hv-study')).toBeVisible(); await expect(page.locator('#hv-living')).toBeVisible(); await page.selectOption('#lang', 'en'); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live'); await expect(page.locator('#hv-study button[id^=row-]')).toHaveCount(5); await page.locator('#find').fill('goshiwon'); await expect(page.locator('#fout')).toContainText('A room for students');
 });
 test('the new living guides, restaurant cards and preparation steps open and fit in every language', async ({ page, site }) => {
   test.setTimeout(60000);
   for (const l of LANGS) {
-    await page.goto(site + (l === 'en' ? '' : l + '/')); const more = page.locator('#need .more a'); await expect(more).toHaveCount(22); await fits(page, `${l} homepage`);
+    await page.goto(site + (l === 'en' ? '' : l + '/')); const more = page.locator('#need .more a'); await expect(more).toHaveCount(23); await fits(page, `${l} homepage`);
     for (const id of ['scam', 'utility', 'leave']) { await page.goto(`${site}app/#living-${id}`); await expect(page.locator(`#row-${id}`)).toHaveAttribute('aria-expanded', 'true'); await fits(page, `${l} ${id}`); }
     await page.goto(site + 'app/#cards'); await expect(page.locator('#show-c9')).toBeVisible(); await expect(page.locator('#hv-cards .show')).toHaveCount(9); await fits(page, `${l} cards`);
     await page.goto(site + 'app/#prep'); await expect(page.locator('#hv-prep ul.prep > li')).toHaveCount(10); await fits(page, `${l} prep`);
@@ -90,9 +90,9 @@ test('the first 30 days: ticks stay on the phone, and the way there and back is 
     await page.goto(site + (l === 'en' ? '' : l + '/')); await page.locator('.go a').nth(1).click(); await expect(page.locator('#row-start')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane .prep li')).toHaveCount(13); await fits(page, `${l} first days`);
     for (const id of ['arc', 'home']) { await page.goto(`${site}app/#living-${id}`); await expect(page.locator(id === 'arc' ? '.pane .vs tr' : '.pane .prep li')).toHaveCount(7); await expect(page.locator('.pane .src a').first()).toHaveAttribute('href', /^https:/); await expect(page.locator('.pane .src + .note')).toHaveCount(/^(en|ko)$/.test(l) ? 0 : 1); await fits(page, `${l} ${id}`); }
   }
-  await page.goto(site + 'app/#living-start'); await page.selectOption('#lang', 'en'); server.seen.length = 0; await page.locator('#t-a-sim').check(); await page.locator('label[for=t-b-bank]').click(); await expect(page.locator('.prepc.start small')).toHaveText(['2 / 13', '2 / 13']); expect(server.seen).toEqual([]);   // nothing is sent
+  await page.goto(site + 'app/#living-start'); await page.selectOption('#lang', 'en'); server.seen.length = 0; await page.locator('#t-a-sim').check(); await page.locator('label[for=t-b-bank]').click(); await expect(page.locator('.prepc.start small')).toHaveText('2 / 13'); expect(server.seen).toEqual([]);   // nothing is sent
   await page.reload(); await expect(page.locator('#t-a-sim')).toBeChecked(); await expect(page.locator('#t-b-bank')).toBeChecked(); await page.locator('#t-a-sim').uncheck(); await expect(page.locator('#hv-living .prepc.start small')).toHaveText('1 / 13');
-  await page.locator('.tgo', { hasText: 'Bank and sending money' }).click(); await expect(page.locator('#row-money')).toHaveAttribute('aria-expanded', 'true'); await page.goto(site + 'app/#study'); await page.locator('#hv-study .prepc.start').click(); await expect(page.locator('#row-start')).toBeInViewport();
+  await page.locator('.tgo', { hasText: 'Bank and sending money' }).click(); await expect(page.locator('#row-money')).toHaveAttribute('aria-expanded', 'true'); await page.goto(site + 'app/#study'); await expect(page.locator('#hv-living .prepc.start')).toBeVisible(); await page.locator('#hv-living .prepc.start').click(); await expect(page.locator('#row-start')).toBeInViewport();
   await page.goto(site + 'app/#help'); await page.locator('#find').fill('checklist first week'); await expect(page.locator('#fout')).toContainText('First 7 days, first 30 days'); for (const n of ['119', '112', '1330', '1345']) await expect(page.locator(`#sos a[href="tel:${n}"]`)).toHaveCount(1);
 });
 test('everything to tap in the lists of the homepage is large enough for a thumb', async ({ page, site }) => {
@@ -149,7 +149,7 @@ test.describe('app', () => {
   test('a Korean sentence can be shown in big letters, copied and closed, and the numbers can be called', async ({ page, site }) => {
     await page.goto(site + 'app/#need-lost'); await expect(page.locator('.pane a[href="tel:15771234"]')).toBeVisible(); const big = page.getByRole('button', { name: 'Show it big: 지갑을 잃어버렸어요.' }); await big.click();
     const card = page.getByRole('dialog'); await expect(card.locator('.msg')).toHaveText('지갑을 잃어버렸어요.'); await expect(card.getByRole('button', { name: 'Copy' })).toBeVisible(); await fits(page, 'big card'); await card.getByRole('button', { name: 'Close' }).click(); await expect(card).toHaveCount(0); await expect(big).toBeFocused();
-    await page.locator('#who button', { hasText: 'Living here' }).click(); await expect(page.locator('#hv-need')).toBeHidden(); await expect(page.locator('#hv-living')).toBeVisible(); await page.locator('#who button', { hasText: 'Need help' }).click(); await expect(page.locator('#hv-need')).toBeVisible();
+    await page.locator('#gtabs button', { hasText: 'Live' }).click(); await expect(page.locator('#hv-need')).toBeHidden(); await expect(page.locator('#hv-living')).toBeVisible(); await expect(page.locator('#hv-study')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live'); await page.locator('#gtabs button', { hasText: 'Need' }).click(); await expect(page.locator('#hv-need')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Need');
   });
   test('the notice about the closed arrival card site goes away by itself', async ({ page, context, site }) => {
     for (const [day, n] of [['2027-01-06T23:00:00+09:00', 1], ['2027-01-07T00:30:00+09:00', 0]]) { await context.clock.setFixedTime(new Date(day)); await page.goto('about:blank'); await page.goto(`${site}app/#travel-entry`); await expect(page.locator('#row-entry')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane').getByText('closed for maintenance')).toHaveCount(n); }
@@ -334,4 +334,61 @@ test('without internet the app says what still works, and says nothing when it i
 
 test('the questions under the guidelines open the introduction with that question in it', async ({ page, site }) => {
   await settings(page, { group: 'https://www.facebook.com/groups/example', notice: {}, sns: {}, partners: {}, maps: {} }); await page.goto(site + 'app/#group'); const q = page.locator('.starts button').first(), words = await q.textContent(); await q.click(); await expect(page.locator('#cbody textarea').first()).toHaveValue(words);
+});
+
+test('the guide has four bottom tabs (Need, Travel, Live, Map), and the old addresses still open the right group', async ({ page, site }) => {
+  await page.goto(site + 'app/#help'); const tabs = page.locator('#gtabs button'); await expect(tabs).toHaveText(['Need', 'Travel', 'Live', 'Map']); await expect(page.locator('#gtabs')).toBeVisible();
+  for (const box of await tabs.evaluateAll(a => a.map(e => Math.round(e.getBoundingClientRect().height)))) expect(box).toBeGreaterThanOrEqual(44);
+  await tabs.nth(1).click(); await expect(page).toHaveURL(/#travel$/); await expect(page.locator('#hv-travel')).toBeVisible(); await expect(page.locator('#hv-living')).toBeHidden(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Travel');
+  await tabs.nth(2).click(); await expect(page).toHaveURL(/#living$/); await expect(page.locator('#hv-living')).toBeVisible(); await expect(page.locator('#hv-study')).toBeVisible(); await expect(page.locator('#hv-travel')).toBeHidden(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live');
+  await tabs.nth(0).click(); await expect(page).toHaveURL(/#need$/); await expect(page.locator('#hv-need')).toBeVisible(); await expect(page.locator('#hv-living')).toBeHidden(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Need'); await fits(page, 'need tab');
+  await tabs.nth(3).click(); await expect(page).toHaveURL(/#map$/); await expect(page.locator('#hv-map')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Map'); await fits(page, 'map tab');
+  for (const [h, label, sel] of [['need-disaster', 'Need', '#hv-need'], ['travel-entry', 'Travel', '#hv-travel'], ['living-arc', 'Live', '#hv-living'], ['study-apply', 'Live', '#hv-study'], ['map-Busan', 'Map', '#hv-map']]) { await page.goto(`${site}app/#${h}`); await expect(page.locator('#gtabs [aria-current=page]'), h).toHaveText(label); await expect(page.locator(sel), h).toBeVisible(); }
+  await page.goto(site + 'app/#today'); await expect(page.locator('#gtabs')).toBeHidden();
+  await page.goto(site + 'app/#travel'); await page.selectOption('#lang', 'ar'); await expect(page.locator('html')).toHaveAttribute('lang', 'ar'); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('سفر'); await fits(page, 'ar guide tabs');
+  const xs = await page.locator('#gtabs button').evaluateAll(a => a.map(e => Math.round(e.getBoundingClientRect().left))); expect(xs[0], 'Arabic runs right to left').toBeGreaterThan(xs[3]);
+});
+test('cards to show people: pharmacy, taxi, convenience store and home, in big Korean letters', async ({ page, site }) => {
+  await page.goto(site + 'app/#cards'); await expect(page.locator('#hv-cards .chips.cats button')).toHaveText(['Restaurant cards', 'Pharmacy', 'Taxi', 'Convenience store', 'Home']); await expect(page.locator('#hv-cards .show')).toHaveCount(9); await expect(page.locator('#show-c9')).toBeVisible();
+  await page.locator('#hv-cards .chips.cats button', { hasText: 'Pharmacy' }).click(); await expect(page).toHaveURL(/#cards-pharm$/); await expect(page.locator('#hv-cards .show')).toHaveCount(4);
+  await expect(page.locator('#show-p1 .big')).toHaveText('열이 나요.'); await expect(page.locator('#show-p1 p')).toHaveText('I have a fever.'); await expect(page.locator('#show-p1 h4')).toHaveText('Fever');
+  await expect(page.locator('#hv-cards .show .big')).toContainText(['열이 나요.', '감기약 주세요.', '알레르기가 있어요.', '처방전 있어요.']);
+  await page.locator('#show-p1 button.main').click(); await expect(page.getByRole('dialog').locator('.msg')).toHaveText('열이 나요.'); await expect(page.getByRole('dialog').locator('.bar span')).toHaveText('약사님께 보여 드려요'); await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+  await page.locator('#hv-cards .chips.cats button', { hasText: 'Taxi' }).click(); await expect(page.locator('#hv-cards .show .big')).toContainText(['여기로 가 주세요.', '여기서 세워 주세요.', '트렁크 열어 주세요.', '카드로 계산할게요.']); await fits(page, 'taxi cards');
+  await page.locator('#hv-cards .chips.cats button', { hasText: 'Convenience store' }).click(); await expect(page.locator('#hv-cards .show .big')).toContainText(['봉투 주세요.', '데워 주세요.', '영수증 주세요.', '교통카드 충전해 주세요.']); await expect(page.locator('#show-s1 p')).toHaveText('A bag, please');
+  await page.locator('#hv-cards .chips.cats button', { hasText: 'Home' }).click(); await expect(page.locator('#hv-cards .show .big')).toContainText(['보일러가 안 돼요.', '물이 새요. 고쳐 주세요.', '확인 부탁드립니다.']); await fits(page, 'home cards');
+  await page.goto(site + 'app/#cards-home'); await expect(page.locator('#hv-cards .show')).toHaveCount(3); await expect(page.locator('#show-h1 .big')).toHaveText('보일러가 안 돼요.');
+  await page.goto(site + 'app/#cards-pharm'); await page.selectOption('#lang', 'ja'); await expect(page.locator('html')).toHaveAttribute('lang', 'ja'); await expect(page.locator('#show-p1 p')).toHaveText('熱があります。'); await expect(page.locator('#hv-cards .show')).toHaveCount(4); await fits(page, 'ja show cards');
+  for (const l of ['ko', 'ar', 'my']) { await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', l); await expect(page.locator('#hv-cards .show')).toHaveCount(4); await fits(page, `${l} show cards`); }
+});
+test('key deadlines timeline: the dates, the official pages and 1345, in every language', async ({ page, site }) => {
+  test.setTimeout(90000);
+  await page.goto(site + 'app/#living'); const card = page.locator('#hv-living > .deadline'); await expect(card).toBeVisible(); await expect(card.locator('.dl li')).toHaveCount(4);
+  for (const t of ['Key deadlines: do not miss these', '90 days', '15 days', '6 months', '4 months']) await expect(card).toContainText(t);
+  await expect(card.locator('.dsrc')).toContainText('Checked: 2026-12-28'); for (const h of ['www.hikorea.go.kr', 'www.law.go.kr', 'www.nhis.or.kr']) await expect(card.locator(`.dsrc a[href="https://${h}"]`)).toHaveCount(1);
+  await expect(card.locator('.dnote')).toContainText('1345'); await expect(card.locator('a[href="tel:1345"]')).toHaveCount(1);
+  await card.getByRole('button', { name: 'First 3 months: residence card' }).click(); await expect(page.locator('#row-arc')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live');
+  await page.goto(site + 'app/#living-start'); await expect(page.locator('.pane .deadline .dl li')).toHaveCount(4); await expect(page.locator('#hv-living > .deadline')).toHaveCount(0); await expect(page.locator('.pane .deadline .dsrc')).toContainText('2026-12-28');
+  for (const l of LANGS) { await page.goto(`${site}app/#living`); await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('#hv-living .deadline .dl li')).toHaveCount(4); await expect(page.locator('#hv-living .deadline .dsrc')).toContainText('2026-12-28'); await fits(page, `${l} deadlines`); }
+});
+test('Korean button cards: boiler, trash bags and kiosk, and the home guide uses the boiler panel', async ({ page, site }) => {
+  test.setTimeout(90000);
+  await page.goto(site + 'app/#living-buttons'); await expect(page.locator('#row-buttons')).toHaveAttribute('aria-expanded', 'true');
+  const panels = page.locator('.pane .btns'); await expect(panels).toHaveCount(3);
+  await expect(panels.nth(0).locator('.kb')).toHaveText(['전원', '난방', '온돌', '실내', '온수', '외출']); await expect(panels.nth(0).locator('.k small').first()).toHaveText('Turns the controller on or off.'); await expect(panels.nth(0)).toContainText('different on each model');
+  await expect(panels.nth(1).locator('.kb')).toHaveText(['일반쓰레기', '음식물쓰레기']); await expect(panels.nth(1).locator('.k small')).toHaveText(['General waste', 'Food waste']); await expect(panels.nth(1)).toContainText('different in each town');
+  await expect(panels.nth(2).locator('.kb')).toHaveText(['카드결제', '현금', '포장', '매장', '취소']); await expect(panels.nth(2).locator('.k small')).toHaveText(['Pay by card', 'Cash', 'Takeout', 'Eat here', 'Cancel']);
+  await expect(page.locator('.pane .src a').first()).toHaveAttribute('href', /^https:/);
+  await page.goto(site + 'app/#living-movein'); await expect(page.locator('.pane .btns')).toHaveCount(1); await expect(page.locator('.pane .btns .kb')).toHaveText(['전원', '난방', '온돌', '실내', '온수', '외출']);
+  await page.locator('.pane button', { hasText: 'All Korean buttons: boiler, trash bags, kiosk' }).click(); await expect(page.locator('#row-buttons')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane .btns')).toHaveCount(3);
+  await page.goto(site + 'app/#living-buttons'); for (const l of LANGS) { await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('.pane .btns')).toHaveCount(3); await expect(page.locator('.pane .btns .kb')).toHaveCount(13); await fits(page, `${l} buttons`); }
+  await page.selectOption('#lang', 'ja'); await expect(page.locator('.pane .btns').nth(2).locator('.k small').first()).toHaveText('カードで払う');
+  await page.selectOption('#lang', 'ar'); await expect(page.locator('.pane .btns').nth(2).locator('.k small').first()).toHaveText('الدفع بالبطاقة');
+});
+test('the homepage starts with two ways in: visiting Korea, or living and studying here', async ({ page, site }) => {
+  test.setTimeout(60000);
+  for (const l of LANGS) { await page.goto(site + (l === 'en' ? '' : l + '/')); const a = page.locator('#branch a'); await expect(a).toHaveCount(2); await expect(a.nth(0)).toHaveAttribute('href', /app\/#travel$/); await expect(a.nth(1)).toHaveAttribute('href', /app\/#living$/); await expect(page.locator('#branch h2')).not.toBeEmpty(); await fits(page, `${l} start here`); }
+  for (const [p, n, hash, sel] of [['', 0, 'travel', '#hv-travel'], ['ko/', 1, 'living', '#hv-living'], ['ar/', 0, 'travel', '#hv-travel']]) {
+    await page.goto(site + p); await page.locator('#branch a').nth(n).click(); await expect(page).toHaveURL(new RegExp('app/#' + hash + '$')); await expect(page.locator(sel)).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toBeVisible(); await fits(page, `branch to ${hash} ${p}`);
+  }
 });

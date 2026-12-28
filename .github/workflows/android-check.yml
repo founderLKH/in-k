@@ -36,6 +36,7 @@ jobs:
 
   phone:
     needs: build
+    permissions: { contents: write } # 찍은 화면을 이 가지의 docs/screens에 둔다
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
@@ -71,3 +72,10 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'shots-${{ matrix.api }}', path: 'shots-${{ matrix.api }}', retention-days: 14 }
+      - name: 찍은 화면을 저장소에 두기
+        if: always() && github.event_name == 'push'
+        run: |
+          mkdir -p docs/screens/${{ matrix.api }} && cp shots-${{ matrix.api }}/*.png docs/screens/${{ matrix.api }}/ || exit 0
+          git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add docs/screens && git commit -qm "Screens from the phone test (Android API ${{ matrix.api }}) [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done

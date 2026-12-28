@@ -39,7 +39,7 @@ def byid(i, wait=20):
 def tab(i): n = byid(i); sh('input', 'tap', *map(str, middle(n))); time.sleep(1.5)
 front = lambda: (re.search(r'(?:mCurrentFocus|topResumedActivity|mResumedActivity)[^\n]*?([\w.]+)/[\w.$]+', sh('dumpsys', 'window') + sh('dumpsys', 'activity', 'activities')) or [0, ''])[1]
 def shot(name): open(f'{OUT}/{name}.png', 'wb').write(adb('exec-out', 'screencap', '-p', binary=True))
-def check(name, good, more=''): print(('통과  ' if good else '실패  ') + name, more); None if good else (bad.append(name), shot('fail-' + str(len(bad))))
+def check(name, good, more=''): print(('통과  ' if good else '실패  ') + name, more); None if good else (bad.append(name), shot('fail-' + str(len(bad))), print('    화면의 글:', ' | '.join(w for w in (words(n).strip() for n in screen()) if w)[:700]))
 def start(*extra): sh('am', 'start', '-W', '-n', f'{PKG}/.MainActivity', *extra); time.sleep(2)
 
 adb('install', '-r', '-g', APK)
@@ -58,6 +58,7 @@ tab('tab_faq'); tap('Is it really free'); check('질문을 누르면 답이 나�
 
 tab('tab_guide'); got = find('New in Korea|Trash days', 90); check('가이드가 앱 안에서 열린다', got is not None and PKG in front()); time.sleep(3); shot('2-guide')
 start('-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'trash'); check('다른 앱에서 공유한 말로 찾는다', find('(?i)trash', 60) is not None and PKG in front()); time.sleep(2); shot('5-search')
+tab('tab_home'); tap('(?i)cheat sheet'); check('치트 시트가 앱 안에서 열린다', find('(?i)survival|free pdf|download', 60) is not None and PKG in front()); time.sleep(3); shot('5b-cheatsheet')
 tab('tab_home'); tap('My first 30 days'); check('홈의 바로 가기가 가이드를 연다', find('(?i)first 7 days|SIM|day', 60) is not None); time.sleep(3); shot('6-first30')
 sh('input', 'keyevent', 'BACK'); time.sleep(2); check('뒤로 가기: 앞 페이지로 가고 앱은 닫히지 않는다', PKG in front(), front())
 

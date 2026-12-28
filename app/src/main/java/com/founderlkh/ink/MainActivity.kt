@@ -130,6 +130,7 @@ class MainActivity : AppCompatActivity() {
         // 정부 서비스가 아니라는 것과 정보의 출처를 앱 안에서도 밝힌다
         for ((name, site) in SOURCES) link(ui.homeSources, name) { guide.outside(site) }
         link(ui.homeSources, getString(R.string.privacy)) { open(Links.BASE + "privacy.html") }
+        link(ui.homeSources, getString(R.string.del_me)) { open(Links.BASE + "privacy.html#delete") }     // Play 정책: 계정을 지우는 길을 앱 안에서도 찾을 수 있게
         for (title in listOf(ui.homeTitle, ui.homeLinksTitle, ui.homeSheetTitle, ui.homePromiseTitle, ui.homeWhyTitle, ui.homeSourcesTitle, ui.sosTitle, ui.faqTitle)) ViewCompat.setAccessibilityHeading(title, true)
         ui.homeSheet.setOnClickListener { open(Links.BASE + "cheatsheet/") }
     }

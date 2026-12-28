@@ -76,7 +76,7 @@ if OLD:
 else:
     tab('tab_guide'); check('가이드가 앱 안에서 열린다', find('New in Korea|Trash days', 90) is not None and PKG in front()); time.sleep(3); shot('2-guide')
     start('-a', 'android.intent.action.SEND', '-t', 'text/plain', '--es', 'android.intent.extra.TEXT', 'trash'); check('다른 앱에서 공유한 말로 찾는다', find('Trash guide', 60) is not None and PKG in front()); time.sleep(2); shot('5-search')
-    tab('tab_home'); check('홈에서 치트 시트를 누른다', reach('(?i)cheat sheet$')); check('치트 시트가 앱 안에서 열린다', find('(?i)survival|free pdf|download|sheet', 60) is not None and PKG in front() and byid('guideShare') is not None); time.sleep(3); shot('5b-cheatsheet')
+    tab('tab_home'); check('홈에서 치트 시트를 누른다', reach(r'(?i)cheat sheet\s*$')); check('치트 시트가 앱 안에서 열린다', find('(?i)survival|free pdf|download|sheet', 60) is not None and PKG in front() and byid('guideShare') is not None); time.sleep(3); shot('5b-cheatsheet')
     start(); tab('tab_home'); check('홈의 첫 30일을 누른다', back_to_top() and tap('My first 30 days')); check('홈의 바로 가기가 가이드를 연다', find('(?i)first 7 days', 60) is not None); time.sleep(3); shot('6-first30')
     sh('input', 'keyevent', 'BACK'); time.sleep(2); check('뒤로 가기: 앞 페이지로 가고 앱은 닫히지 않는다', PKG in front(), front())
 

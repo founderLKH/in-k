@@ -456,7 +456,11 @@ test('Olive Young stores and this week’s K-Beauty picks: official pages, map s
   await expect(page.locator('.pane .oy-region').first().locator('a')).toHaveCount(3);
   await expect(page.locator('.pane .oy-region').first().locator('a').first()).toHaveAttribute('href', /^https:\/\/map\.naver\.com\/p\/search\//);
   await expect(page.locator('#oy-myeongdong a[href="https://m.oliveyoung.co.kr/m/mtn/store/information/D176"]')).toHaveCount(1);
-  await expect(page.locator('#oy-daejeon a[href*="visitkorea.or.kr"]')).toHaveCount(1);
+  await expect(page.locator('#oy-daejeon a[href="https://m.oliveyoung.co.kr/m/mtn/store/information/DE7B"]')).toHaveCount(1);
+  await expect(page.locator('#oy-daejeon .oytag')).toHaveText(['10:00–23:00', 'Tax refund']);
+  await expect(page.locator('#oy-jeju a[href="https://m.oliveyoung.co.kr/m/mtn/store/information/DF7B"]')).toHaveCount(1);
+  await expect(page.locator('#oy-jeju')).toContainText('Jeju City Hall');
+  await expect(page.locator('#oy-jeju .oytag')).toHaveText(['10:30–23:00']);
   await expect(page.locator('.pane .src')).toContainText('2026-12-28'); await expect(page.locator('.pane .src a[href="https://www.oliveyoung.co.kr"]')).toHaveCount(1);
   await expect(page.locator('.pane .oystat')).toContainText('Not sponsored');
   await expect(page.locator('.oypicks .oychk')).toContainText('2026-12-28'); await expect(page.locator('.oypicks .oychk a')).toHaveAttribute('href', /getBestList/);

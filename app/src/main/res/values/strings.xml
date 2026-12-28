@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 홈페이지의 글을 그대로 옮긴 것. 글을 바꿀 때는 홈페이지와 함께 바꾸기 -->
+<resources>
+    <string name="app_name" translatable="false">IN-K</string>
+    <string name="mail" translatable="false">koica710047@gmail.com</string>
+    <string name="web_lang"></string>
+    <string name="tab_home">Home</string>
+    <string name="tab_guide">Guide</string>
+    <string name="tab_sos">Emergency</string>
+    <string name="tab_faq">FAQ</string>
+    <string name="sos_hint">Tap a number to open your phone screen. Then you press call.</string>
+    <string name="refresh">Refresh</string>
+    <string name="share">Share</string>
+    <string name="browser">Open in browser</string>
+    <string name="off_title">You are offline</string>
+    <string name="off_body">The guide needs the internet the first time. Help numbers still work.</string>
+    <string name="retry">Try again</string>
+    <string name="join_title">Sign-in opens in your browser</string>
+    <string name="join_body">Google does not allow sign-in inside an app window like this one. Join and sign in on the IN-K website, and come back here to read.</string>
+    <string name="join_go">Open the Join page</string>
+    <string name="no_app">No app on this phone can open this.</string>
+    <string name="dl_start">The download has started.</string>
+    <string name="loading">Loading the guide</string>
+    <string name="sources">Where the information comes from</string>
+    <string name="slogan">Everything in Korea, shared by people who love it.</string>
+    <string name="ask">New in Korea? Find out what to do next, in your language.</string>
+    <string name="lead">Trash days for 230 towns, subway times, 372 intercity bus routes and Korean phrases to show at a restaurant. Free in 16 languages, no sign-up needed.</string>
+    <string name="sheet">Cheat sheet</string>
+    <string name="sheet_d">12 phone pages for your trip or your first weeks. They work without internet. PDF, in English.</string>
+    <string name="sheet_n">Pages 5 and 6 are open to everyone. Join free to get all 12.</string>
+    <string name="promise">What we promise</string>
+    <string name="p1">Every guide is free to read, even if you do not join.</string>
+    <string name="p2">A place to make friends, not to date. No unwanted messages.</string>
+    <string name="p3">We write down the date we checked each price, time and rule.</string>
+    <string name="p4">No hidden ads. Partner links are always marked.</string>
+    <string name="why">Why I made IN-K</string>
+    <string name="story">I love to travel, and I like people from other countries. Coming back from a trip abroad, I saw foreigners standing in a long line at immigration. I wanted to help them, so I made IN-K.</string>
+    <string name="run">Run by Munger</string>
+    <string name="notgov">IN-K is a private community, not a government service.</string>
+    <string name="need">Need help?</string>
+    <string name="sos_fire">Fire and ambulance</string>
+    <string name="sos_police">Police</string>
+    <string name="sos_travel">Travel help</string>
+    <string name="sos_visa">Visas and daily life</string>
+    <string name="faq">Common questions</string>
+    <string name="contact">Contact</string>
+    <string name="reply">Write in any language. We reply in your language within 24 hours.</string>
+    <string name="first30">My first 30 days</string>
+    <string name="trip">Planning a trip</string>
+    <string name="study">Preparing to study</string>
+    <string name="living">Living in Korea</string>
+    <string name="privacy">Privacy</string>
+    <string name="q1">Is it really free?</string>
+    <string name="q2">What do I need to join?</string>
+    <string name="q3">Do I need to speak Korean?</string>
+    <string name="q4">Is this official information?</string>
+    <string name="q5">Where do the numbers come from?</string>
+    <string name="q6">Is the community open?</string>
+    <string name="q7">How do I stay safe?</string>
+    <string name="q8">What do you keep about me?</string>
+    <string name="a1">Yes. You can read every guide without joining, and nothing is sold on this site.</string>
+    <string name="a2">A Google account, and you must be 19 or older. We do not ask for your visa, phone number or ID, and there is no approval to wait for. The PDF download button opens right after you join. Without a Google account, everything is open to you except the full PDF and the community.</string>
+    <string name="a3">No. The guides are in 16 languages, and the translator opens Google Translate in 28. Claude, an AI, translated the guides, and no native speaker has checked them yet. If a sentence looks wrong, please write to us.</string>
+    <string name="a4">No. IN-K is a private community. Rules for visas, tax and insurance change, so check the official site or call 1345 before you decide.</string>
+    <string name="a5">Trash days come from each town’s own website, and bus times from the land ministry’s open data. Restaurants come from the MICHELIN Guide, Tripadvisor and Trip.com. We read them between October and December 2026, so check again before you go.</string>
+    <string name="a6">Not yet. We will write the place, time, language and cost here before the first meetup.</string>
+    <string name="a7">Meet in a public place and tell a friend where you are. Never lend money or show your ID. Anyone reported for harassment is removed. In danger, call 112.</string>
+    <string name="a8">If you only read, we count the visit but do not know who you are. If you join, we get your name, e-mail and profile picture address from Google. You can delete them at any time on the Join screen.</string>
+</resources>

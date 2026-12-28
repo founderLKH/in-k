@@ -1,0 +1,63 @@
+# 올릴 때마다: 코드 검사(Lint), 시험, 빌드, 그리고 진짜 안드로이드 화면(에뮬레이터)에서 눌러 보기. 키는 쓰지 않는다
+name: 안드로이드 검사
+on:
+  push:
+    branches: [android, main]
+    paths-ignore: ['docs/**', '**.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: 'check-${{ github.ref }}', cancel-in-progress: true }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: gradle }
+      - run: chmod +x gradlew
+      - run: ./gradlew lint testDebugUnitTest assembleDebug bundleRelease -PunsignedRelease=true --stacktrace
+      - name: 서명 정보가 없으면 릴리스가 멈추고 이유를 말하는지
+        run: |
+          if ./gradlew bundleRelease > out.txt 2>&1; then echo "서명 없이 만들어졌습니다"; exit 1; fi
+          grep -q "keystore.properties" out.txt
+      - name: 권한과 버전
+        run: |
+          AAPT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/aapt2
+          $AAPT dump badging app/build/outputs/apk/debug/app-debug.apk | grep -E "^package|sdkVersion|targetSdkVersion|uses-permission"
+          ls -la app/build/outputs/bundle/release app/build/outputs/apk/debug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: reports, path: 'app/build/reports', retention-days: 7, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: debug-apk, path: 'app/build/outputs/apk/debug/*.apk', retention-days: 14 }
+
+  phone:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { api: [36, 28] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: debug-apk, path: apk }
+      - name: 에뮬레이터를 빠르게
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: 에뮬레이터 켜기
+        run: |
+          IMG="system-images;android-${{ matrix.api }};google_apis;x86_64"
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "$IMG" emulator platform-tools > /dev/null
+          echo no | $ANDROID_HOME/cmdline-tools/latest/bin/avdmanager create avd -n phone -k "$IMG" -d pixel_5
+          nohup $ANDROID_HOME/emulator/emulator -avd phone -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 4096 -cores 4 > emulator.log 2>&1 &
+          timeout 600 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - name: 눌러 보기와 화면 사진
+        run: PATH=$ANDROID_HOME/platform-tools:$PATH python3 scripts/device_check.py apk/app-debug.apk shots-${{ matrix.api }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'shots-${{ matrix.api }}', path: 'shots-${{ matrix.api }}', retention-days: 14 }

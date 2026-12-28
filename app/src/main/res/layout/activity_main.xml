@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/paper" android:orientation="vertical">
+
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+
+        <!-- 홈: 슬로건, 바로 가기, 치트 시트, 약속, 만든 이유, 출처 -->
+        <ScrollView android:id="@+id/home" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="24dp">
+            <LinearLayout style="@style/Column">
+                <ImageView android:layout_width="96dp" android:layout_height="96dp" android:layout_marginTop="20dp" android:contentDescription="@string/app_name" android:src="@drawable/logo" />
+                <TextView android:id="@+id/homeTitle" style="@style/Big" android:text="@string/slogan" />
+                <TextView style="@style/Body" android:text="@string/ask" />
+                <TextView style="@style/Soft" android:text="@string/lead" />
+                <TextView android:id="@+id/homeLinksTitle" style="@style/Title" android:text="@string/tab_guide" />
+                <LinearLayout android:id="@+id/homeLinks" style="@style/List" />
+                <TextView android:id="@+id/homeSheetTitle" style="@style/Title" android:text="@string/sheet" />
+                <TextView style="@style/Body" android:text="@string/sheet_d" />
+                <TextView style="@style/Soft" android:text="@string/sheet_n" />
+                <Button android:id="@+id/homeSheet" style="@style/Main" android:text="@string/sheet" />
+                <TextView android:id="@+id/homePromiseTitle" style="@style/Title" android:text="@string/promise" />
+                <LinearLayout android:id="@+id/homePromises" style="@style/List" />
+                <TextView android:id="@+id/homeWhyTitle" style="@style/Title" android:text="@string/why" />
+                <TextView style="@style/Body" android:text="@string/story" />
+                <TextView style="@style/Soft" android:text="@string/run" />
+                <TextView android:id="@+id/homeSourcesTitle" style="@style/Title" android:text="@string/sources" />
+                <TextView style="@style/Body" android:text="@string/notgov" />
+                <LinearLayout android:id="@+id/homeSources" style="@style/List" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 가이드: 홈페이지 -->
+        <LinearLayout android:id="@+id/guide" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:visibility="gone" tools:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/bar" android:gravity="end" android:orientation="horizontal">
+                <ImageButton android:id="@+id/guideHome" style="@style/Tool" android:contentDescription="@string/tab_guide" android:src="@drawable/ic_home" />
+                <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+                <ImageButton android:id="@+id/guideRefresh" style="@style/Tool" android:contentDescription="@string/refresh" android:src="@drawable/ic_refresh" />
+                <ImageButton android:id="@+id/guideShare" style="@style/Tool" android:contentDescription="@string/share" android:src="@drawable/ic_share" />
+                <ImageButton android:id="@+id/guideBrowser" style="@style/Tool" android:contentDescription="@string/browser" android:src="@drawable/ic_browser" />
+            </LinearLayout>
+            <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress" android:layout_width="match_parent" android:layout_height="wrap_content" android:contentDescription="@string/loading" android:max="100" app:indicatorColor="@color/red" app:trackColor="@color/line" app:trackThickness="3dp" />
+            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/swipe" android:layout_width="match_parent" android:layout_height="match_parent">
+                <FrameLayout android:id="@+id/webBox" android:layout_width="match_parent" android:layout_height="match_parent" />
+            </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+        </LinearLayout>
+
+        <!-- 긴급: 누르면 전화 화면이 열린다 -->
+        <ScrollView android:id="@+id/sos" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="24dp" android:visibility="gone">
+            <LinearLayout style="@style/Column">
+                <TextView android:id="@+id/sosTitle" style="@style/Big" android:text="@string/need" />
+                <TextView style="@style/Soft" android:text="@string/sos_hint" />
+                <LinearLayout android:id="@+id/sosList" style="@style/List" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- 질문: 홈페이지의 질문 여덟 개와 메일 -->
+        <ScrollView android:id="@+id/faq" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="24dp" android:visibility="gone">
+            <LinearLayout style="@style/Column">
+                <TextView android:id="@+id/faqTitle" style="@style/Big" android:text="@string/faq" />
+                <LinearLayout android:id="@+id/faqList" style="@style/List" />
+                <TextView style="@style/Soft" android:layout_marginTop="20dp" android:text="@string/reply" />
+                <Button android:id="@+id/faqMail" style="@style/Main" android:drawableStart="@drawable/ic_mail" android:text="@string/mail" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/bar" app:itemIconTint="@color/tab" app:itemTextColor="@color/tab" app:labelVisibilityMode="labeled" app:menu="@menu/tabs" app:paddingBottomSystemWindowInsets="false" />
+</LinearLayout>

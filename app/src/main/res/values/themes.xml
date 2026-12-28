@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 밝은 화면과 어두운 화면은 휴대폰 설정을 따른다. 가이드의 웹 화면도 함께 바뀐다 -->
+    <style name="Theme.Ink" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy</item>
+        <item name="colorOnPrimary">@color/on_main</item>
+        <item name="colorSecondaryContainer">@color/line</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+    </style>
+
+    <!-- 시작 화면(SplashScreen API) -->
+    <style name="Theme.Ink.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Ink</item>
+    </style>
+
+    <style name="Column"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:orientation">vertical</item><item name="android:paddingHorizontal">20dp</item></style>
+    <style name="List"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:orientation">vertical</item><item name="android:layout_marginTop">6dp</item></style>
+    <style name="Text"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textAlignment">viewStart</item><item name="android:textColor">@color/ink</item></style>
+    <style name="Big" parent="Text"><item name="android:layout_marginTop">20dp</item><item name="android:textSize">28sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">serif</item></style>
+    <style name="Title" parent="Text"><item name="android:layout_marginTop">32dp</item><item name="android:textSize">22sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">serif</item></style>
+    <style name="Body" parent="Text"><item name="android:layout_marginTop">10dp</item><item name="android:textSize">17sp</item><item name="android:lineSpacingMultiplier">1.2</item></style>
+    <style name="Soft" parent="Text"><item name="android:layout_marginTop">8dp</item><item name="android:textSize">16sp</item><item name="android:lineSpacingMultiplier">1.2</item><item name="android:textColor">@color/soft</item></style>
+    <style name="Row" parent="Text"><item name="android:background">@drawable/row</item><item name="android:clickable">true</item><item name="android:focusable">true</item><item name="android:gravity">center_vertical</item><item name="android:minHeight">56dp</item><item name="android:paddingVertical">10dp</item><item name="android:drawablePadding">12dp</item><item name="android:textSize">18sp</item></style>
+    <style name="Main" parent="Widget.Material3.Button"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:layout_marginTop">14dp</item><item name="android:minHeight">52dp</item><item name="android:textSize">17sp</item><item name="cornerRadius">8dp</item></style>
+    <style name="Tool"><item name="android:layout_width">52dp</item><item name="android:layout_height">48dp</item><item name="android:background">?selectableItemBackgroundBorderless</item><item name="android:scaleType">center</item></style>
+</resources>

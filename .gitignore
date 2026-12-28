@@ -1,0 +1,14 @@
+# 키와 비밀번호는 절대 올리지 않는다
+*.jks
+*.keystore
+keystore.properties
+*.base64
+google-services.json
+
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/

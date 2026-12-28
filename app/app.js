@@ -1639,12 +1639,12 @@ const OYSTORES = [
  {id:'hongdae', n:['Hongdae Town','홍대 타운','Hongdae Town'], ko:'홍대 타운', addr:'서울특별시 마포구 홍익로6길 57', h:'10:00–22:30', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DE3C', src:'oy'},
  {id:'seongsu', n:['Olive Young N Seongsu','올리브영N 성수','Olive Young N Seongsu'], ko:'올리브영N 성수', addr:'서울특별시 성동구 연무장7길 13 팩토리얼 성수', h:'10:00–22:00', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DE25', src:'oy'},
  {id:'gangnam', n:['Gangnam Town','강남 타운','Gangnam Town'], ko:'강남 타운', addr:'서울특별시 서초구 강남대로 429 동일빌딩 1~3층', h:'10:00–22:30', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DAEA', src:'oy'},
- {id:'guwol', n:['Guwol Town','구월 타운','Guwol Town'], ko:'구월 타운', addr:'인천광역시 남동구 예술로 126', h:'10:00–23:00', svc:['refund','instant'], off:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=148504', src:'kto'},
+ {id:'guwol', n:['Guwol Town','구월 타운','Guwol Town'], ko:'구월 타운', addr:'인천광역시 남동구 예술로 126 LINK126 2층 215호, 216호', h:'10:00–23:00', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DB3B', src:'oy'},
  {id:'seomyeon', n:['Seomyeon Town','서면 타운','Seomyeon Town'], ko:'서면 타운', addr:'부산광역시 부산진구 중앙대로 704-1', h:'10:00–23:00', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DE4D', src:'oy'},
  {id:'daegu', n:['Daegu Town','대구 타운','Daegu Town'], ko:'대구 타운', addr:'대구광역시 중구 동성로5길 33', h:'10:30–22:30', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DB47', src:'oy'},
- {id:'daejeon', n:['Daejeon Town','대전 타운','Daejeon Town'], ko:'대전 타운', addr:'대전광역시 서구 둔산로 29', h:'10:00–23:00', svc:['refund','instant'], off:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147035', src:'kto'},
- {id:'gwangju', n:['Gwangju Town','광주 타운','Gwangju Town'], ko:'광주 타운', addr:'전남광주통합특별시 동구 충장로 87-2', h:'10:30–22:30', svc:['refund','instant'], off:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=147976', src:'kto'},
- {id:'jeju', n:['Jeju Town','제주 타운','Jeju Town'], ko:'제주 타운', addr:'제주특별자치도 제주시 광양11길 2', h:'10:30–23:00', svc:['refund','instant'], off:'https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=202056', src:'kto'}
+ {id:'daejeon', n:['Daejeon Town','대전 타운','Daejeon Town'], ko:'대전 타운', addr:'대전광역시 서구 둔산로 29', h:'10:00–23:00', svc:['refund'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DE7B', src:'oy'},
+ {id:'gwangju', n:['Gwangju Town','광주 타운','Gwangju Town'], ko:'광주 타운', addr:'전남광주통합특별시 동구 충장로 87-2', h:'10:30–22:30', svc:['refund','instant'], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DE21', src:'oy'},
+ {id:'jeju', n:['Jeju City Hall','제주시청점','济州市厅店'], ko:'제주시청점', addr:'제주특별자치도 제주시 중앙로 246 1~4층', h:'10:30–23:00', svc:[], off:'https://m.oliveyoung.co.kr/m/mtn/store/information/DF7B', src:'oy'}
 ];
 const OYCATS = {serum:['Skincare · Serum','스킨케어 · 세럼','护肤 · 精华'], cream:['Skincare · Cream','스킨케어 · 크림','护肤 · 面霜'], mask:['Mask','마스크팩','面膜'], sun:['Sunscreen','선케어','防晒'], makeup:['Makeup','메이크업','彩妆'], cleanse:['Cleansing','클렌징','洁面']};
 let KB = null, kbTry = false, foldOpen = '';   // foldOpen: the part that stays open when the page is drawn again
@@ -1797,7 +1797,7 @@ const SRC = {
   'living-kids':['2026-12-28','www.edu4mc.or.kr','www.easylaw.go.kr','nip.kdca.go.kr'], 'living-tax':['2026-12-28','www.nts.go.kr','www.nhis.or.kr'], 'living-home':['2026-12-28','www.easylaw.go.kr','www.iros.go.kr'], 'living-movein':['2026-12-28','www.juso.go.kr','ems.epost.go.kr','parcel.epost.go.kr','www.kgs.or.kr'], 'living-buttons':['2026-12-28','www.easylaw.go.kr','www.kgs.or.kr','www.mois.go.kr'], 'living-med':['2026-12-26','www.e-gen.or.kr','www.nhis.or.kr'], 'living-work':['2026-12-26','www.hikorea.go.kr','www.work24.go.kr'], 'living-drive':['2026-12-28','www.safedriving.or.kr'],
   'living-scam':['2026-12-28','www.fss.or.kr','www.easylaw.go.kr'], 'living-utility':['2026-12-28','online.kepco.co.kr','www.easylaw.go.kr'], 'living-leave':['2026-12-28','www.hikorea.go.kr','www.nps.or.kr','www.nhis.or.kr'],
   'need-safe':['2026-12-28','www.mogef.go.kr','www.easylaw.go.kr'], 'need-lost':['2026-12-28','minwon24.police.go.kr','www.hikorea.go.kr'], 'need-care':['2026-12-28','www.e-gen.or.kr'], 'need-job':['2026-12-28','labor.moel.go.kr'], 'need-house':['2026-12-28','www.easylaw.go.kr','www.myhome.go.kr'], 'need-disaster':['2026-12-28','www.safekorea.go.kr','eng.safekorea.go.kr','www.mois.go.kr'],
-  'travel-oliveyoung':['2026-12-28','www.oliveyoung.co.kr','m.oliveyoung.co.kr','english.visitkorea.or.kr']
+  'travel-oliveyoung':['2026-12-28','www.oliveyoung.co.kr','m.oliveyoung.co.kr']
 };
 const byAI = () => /^(en|ko)$/.test(S.lang) ? '' : tri('This text was translated by Claude, not yet checked by a native speaker.', '', '译文由Claude翻译，尚未经母语者校对。');
 // 비자, 의료, 법, 돈에 관한 안내. 결정하기 전에 공식 페이지를 보라는 말이 늘 붙는다 (검사 tests/cards.mjs가 공식 주소와 전화가 있는지 본다)

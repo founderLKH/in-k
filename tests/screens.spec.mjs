@@ -422,13 +422,13 @@ test('cards to show people: pharmacy, taxi, convenience store and home, in big K
 });
 test('key deadlines timeline: the dates, the official pages and 1345, in every language', async ({ page, site }) => {
   test.setTimeout(90000);
-  await page.goto(site + 'app/#living'); const card = page.locator('#hv-living > .deadline'); await expect(card).toBeVisible(); await expect(card.locator('.dl li')).toHaveCount(4);
+  await page.goto(site + 'app/#living'); const card = page.locator('#hv-living > .deadline'); await expect(card).toBeVisible(); await card.locator('summary').click(); await expect(card.locator('.dl li')).toHaveCount(4); await expect(card.locator('.dl li').first()).toBeVisible();   // closed until tapped, so that the list of guides is on the first screen
   for (const t of ['Key deadlines: do not miss these', '90 days', '15 days', '6 months', '4 months']) await expect(card).toContainText(t);
   await expect(card.locator('.dsrc')).toContainText('Checked: 2026-12-28'); for (const h of ['www.hikorea.go.kr', 'www.law.go.kr', 'www.nhis.or.kr']) await expect(card.locator(`.dsrc a[href="https://${h}"]`)).toHaveCount(1);
   await expect(card.locator('.dnote')).toContainText('1345'); await expect(card.locator('a[href="tel:1345"]')).toHaveCount(1);
   await card.getByRole('button', { name: 'First 3 months: residence card' }).click(); await expect(page.locator('#row-arc')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live');
   await page.goto(site + 'app/#living-start'); await expect(page.locator('.pane .deadline .dl li')).toHaveCount(4); await expect(page.locator('#hv-living > .deadline')).toHaveCount(0); await expect(page.locator('.pane .deadline .dsrc')).toContainText('2026-12-28');
-  for (const l of LANGS) { await page.goto(`${site}app/#living`); await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('#hv-living .deadline .dl li')).toHaveCount(4); await expect(page.locator('#hv-living .deadline .dsrc')).toContainText('2026-12-28'); await fits(page, `${l} deadlines`); }
+  for (const l of LANGS) { await page.goto(`${site}app/#living`); await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { en: 'en', zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('#hv-living .deadline .dl li')).toHaveCount(4); await expect(page.locator('#hv-living .deadline .dl li').first()).toBeVisible(); await expect(page.locator('#hv-living .deadline .dsrc')).toContainText('2026-12-28'); await fits(page, `${l} deadlines`); }
 });
 test('Korean button cards: boiler, trash bags and kiosk, and the home guide uses the boiler panel', async ({ page, site }) => {
   test.setTimeout(90000);
@@ -493,4 +493,23 @@ test('the bottom of the app is one row of buttons, and a chosen guide starts rig
   await page.goto(`${site}app/#today`); await page.selectOption('#lang', 'en'); await page.locator('#nav button').last().click(); await expect(page.locator('#sos a').first()).toBeInViewport(); await expect(page.locator('#tools')).toBeVisible();
   await page.locator('#gtabs button', { hasText: 'Travel' }).click(); await expect(page.locator('#tools')).toBeHidden(); await expect(page.locator('#hv-travel button').first()).toBeInViewport();
   await page.locator('#gtabs button', { hasText: 'Help' }).click(); await expect(page.locator('#sos a').first()).toBeInViewport(); await expect(page.locator('#hv-need button[id^=row-]').first()).toBeInViewport();
+});
+test('easy to scan: the app has the homepage\'s six names, the Live list is on its first screen, and a long guide says what is inside', async ({ page, site }) => {
+  test.setTimeout(90000);
+  for (const l of LANGS) {
+    await page.goto(site + (l === 'en' ? '' : l + '/')); const home = await page.locator('#need details').evaluateAll(a => a.map(d => [d.querySelector('summary').innerText.trim(), [...d.querySelectorAll('a')].map(x => x.getAttribute('href').split('#')[1])]));
+    await expect(page.locator('[data-k=langl]')).toHaveText(/\S{2}/); await expect(page.locator('[data-k=ainote]')).toHaveText(/Claude/);   // who translated the page is said on the page
+    for (const kind of ['travel', 'living']) {
+      await page.goto(`${site}app/#${kind}`); await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', { zh: 'zh-Hans', tw: 'zh-Hant' }[l] || l); await expect(page.locator('html')).not.toHaveClass(/tl/);
+      const app = await page.locator(`#hv-${kind} .gsit`).evaluateAll(a => a.map(h => [h.innerText.trim(), [...h.nextElementSibling.querySelectorAll('button[id^=row-]')].map(b => b.id.slice(4))]));
+      const by = a => a.sort((x, y) => x[1][0] < y[1][0] ? -1 : 1); expect(by(app), `${l} ${kind}`).toEqual(by(home.map(([n, to]) => [n, to.filter(x => x.startsWith(kind + '-')).map(x => x.slice(kind.length + 1))]).filter(x => x[1].length))); await fits(page, `${l} ${kind} groups`);
+    }
+    await expect(page.locator('#hv-living .deadline .dl')).toBeHidden(); await expect(page.locator('#hv-living button[id^=row-]').first()).toBeInViewport({ ratio: 1 });
+    const cut = await page.locator('#find').evaluate(i => { const c = document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(i).font; const p = getComputedStyle(i); return c.measureText(i.placeholder).width - (i.clientWidth - parseFloat(p.paddingLeft) - parseFloat(p.paddingRight)); }); expect(cut, `${l}: the example in the search box is cut off`).toBeLessThanOrEqual(0);
+  }
+  await page.goto(site + 'app/#living'); await page.selectOption('#lang', 'en'); await page.locator('#hv-living .deadline summary').click(); await expect(page.locator('#hv-living .deadline .dl li').first()).toBeVisible();
+  for (const [at, n] of [['need-disaster', 5], ['travel-rules', 14], ['living-start', 3], ['living-movein', 5], ['living-leave', 4], ['living-utility', 3]]) {
+    await page.goto(`${site}app/#${at}`); const links = page.locator('.pane .toc button'); await expect(links.first()).toBeVisible(); expect(await links.count(), at).toBeGreaterThanOrEqual(n); const last = links.last(), name = (await last.innerText()).trim(); await last.click(); await expect(page.locator('.pane :is(h3,h4,.gtable b)', { hasText: name }).last()).toBeInViewport(); await fits(page, at);
+  }
+  await page.goto(site + 'app/#today'); await page.getByRole('button', { name: 'All guides' }).click(); await expect(page).toHaveURL(/#help$/); await expect(page.locator('#find')).toBeVisible();
 });

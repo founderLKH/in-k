@@ -255,3 +255,33 @@ test.describe('counting visitors', () => {
     await on(page, site); expect(sent).toEqual([]); await on(page, site + '?count'); expect(sent.length).toBe(1);
   });
 });
+
+// The map companies are not asked here: small stand-ins note where the map was put. What the real maps look like is seen on the live site, with the operator's own keys.
+const SDK = {
+  naver: [/oapi\.map\.naver\.com/, `window.naver = { maps: { LatLng: function (a, b) { this.at = [a, b]; }, Map: function (box, o) { window.made = ['naver', ...o.center.at, o.zoom]; } } };`],
+  kakao: [/dapi\.kakao\.com/, `window.kakao = { maps: { load: f => f(), LatLng: function (a, b) { this.at = [a, b]; }, ZoomControl: function () {}, ControlPosition: { RIGHT: 1 }, Map: function (box, o) { window.made = ['kakao', ...o.center.at, o.level]; this.addControl = () => {}; } } };`],
+  tmap: [/apis\.openapi\.sk\.com/, `document.write('<script>window.Tmapv3 = { LatLng: function (a, b) { this.at = [a, b]; }, Map: function (id, o) { window.made = ["tmap", ...o.center.at, o.zoom]; } };<\\/script>');`]
+};
+const mapStands = async page => { const asked = []; for (const k in SDK) await page.route(SDK[k][0], r => { asked.push(r.request().url()); return r.fulfill({ contentType: 'text/javascript', body: SDK[k][1] }); }); return asked; };
+const MAPKEYS = { naver: 'testnaver1', kakao: 'testkakao1', tmap: 'testtmap1' };
+
+test('without a key there is no real map, and no map company hears of the visitor', async ({ page, site }) => {
+  const asked = await mapStands(page); await page.goto(site); await expect(page.locator('#kmap .kmap')).toBeVisible(); await expect(page.locator('#live')).toBeHidden();
+  await page.goto(site + 'app/#map'); await expect(page.locator('#hv-map .kmap')).toBeVisible(); await expect(page.getByRole('button', { name: 'Show the map here' })).toHaveCount(0); expect(asked).toEqual([]);
+});
+
+test('with the keys, the maps of NAVER, Kakao and TMAP open inside the homepage, and only after a tap', async ({ page, site }) => {
+  await settings(page, { notice: {}, sns: {}, partners: {}, maps: MAPKEYS }); const asked = await mapStands(page); await page.goto(site + 'ko/'); const box = page.locator('#live'); await expect(box).toBeVisible(); await expect(box.getByRole('button')).toHaveText(['NAVER', 'Kakao', 'TMAP']); await expect(box.locator('iframe')).toHaveCount(0); expect(asked).toEqual([]);
+  for (const [name, made, language] of [['NAVER', ['naver', 36.2, 127.9, 7], 'language=ko'], ['Kakao', ['kakao', 36.2, 127.9, 13], ''], ['TMAP', ['tmap', 36.2, 127.9, 7], '']]) {
+    const b = box.getByRole('button', { name }); await b.click(); await expect(b).toHaveAttribute('aria-pressed', 'true'); const kind = made[0];
+    await expect.poll(() => page.frame({ url: u => u.search.includes('m=' + kind) })?.evaluate(() => window.made).catch(() => null)).toEqual(made); expect(asked.at(-1)).toContain(MAPKEYS[kind]); expect(asked.at(-1)).toContain(language);
+  }
+  await fits(page, 'the homepage with a map');
+});
+
+test('the real map in the app opens at the chosen region, and a map that does not come leaves a way out', async ({ page, site }) => {
+  await settings(page, { notice: {}, sns: {}, partners: {}, maps: { ...MAPKEYS, tmap: '' } }); const asked = await mapStands(page); await page.goto(site + 'app/#map-Busan'); await page.getByRole('button', { name: 'Show the map here' }).click();
+  const at = kind => page.frame({ url: u => u.search.includes('m=' + kind) }); await expect.poll(() => at('naver')?.evaluate(() => window.made).catch(() => null)).toEqual(['naver', 35.1796, 129.0756, 11]); expect(asked[0]).toContain('language=en'); await fits(page, 'the app with a map');
+  await page.unroute(SDK.kakao[0]); await page.route(SDK.kakao[0], r => r.abort()); await page.locator('.mapapp').getByRole('button', { name: 'KakaoMap' }).click(); const out = page.frameLocator('iframe.live').getByRole('link', { name: 'KakaoMap' }); await expect(out).toBeVisible(); await expect(out).toHaveAttribute('href', 'https://map.kakao.com/');
+  await page.locator('.mapapp').getByRole('button', { name: 'TMAP' }).click(); await expect(page.locator('iframe.live')).toHaveCount(0);
+});

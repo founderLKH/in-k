@@ -20,7 +20,7 @@ test('every script can be read by a browser', () => {
 test('settings.js: the operator can edit it safely', () => {
   const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); const s = w.INK_SET; assert.ok(s, 'INK_SET is missing');
   const web = (v, what) => assert.ok(v === '' || /^https:\/\/\S+$/.test(v), `${what} must start with https:// or be empty, but is "${v}"`);
-  web(s.notice.link, 'notice link'); web(s.group, 'group'); web(s.mail, 'mail'); web(s.visits || '', 'visits'); for (const k in s.sns) web(s.sns[k], k);
+  web(s.notice.link, 'notice link'); web(s.group, 'group'); web(s.mail, 'mail'); web(s.visits || '', 'visits'); for (const k in s.sns) web(s.sns[k], k); assert.deepEqual(Object.keys(s.maps), ['naver', 'kakao', 'tmap']); for (const k in s.maps) assert.ok(s.maps[k] === '' || /^[\w-]{6,80}$/.test(s.maps[k]), `the ${k} map key is only letters and numbers`);
   for (const k in s.partners) if (s.partners[k] !== '') { assert.ok(Array.isArray(s.partners[k]) && s.partners[k].length === 2 && s.partners[k][1], `partner ${k} needs [address, words]`); web(s.partners[k][0], `partner ${k}`); }
 });
 
@@ -139,7 +139,18 @@ test('the app shows no Simplified character to a reader of Traditional Chinese',
 test('the guides for future students: official pages with their source, and what we do not know is said', () => {
   const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const STUDY'), app.indexOf('const LIVING')), guides = part.split(/\n \{id:'/).slice(1); assert.deepEqual(guides.map(g => g.slice(0, g.indexOf("'"))), ['apply', 'visa', 'room', 'cost', 'first']);
   const urls = [...part.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]); assert.ok(urls.length > 2); for (const u of urls) assert.ok(/^https:\/\/[\w.-]+\.go\.kr(\/|$)/.test(u) && src.includes(new URL(u).host), u);
-  assert.match(part, /\[확인 필요: 2027년 건강보험료\]/); for (const n of ['20,000,000', '16,000,000', '10,000,000', '8,000,000', '7,270,000', '750,000', '1,000,000', '35,000']) assert.ok(part.includes(n), n);
+  for (const n of ['79,320', '83,500', '20,000,000', '16,000,000', '10,000,000', '8,000,000', '7,270,000', '750,000', '1,000,000', '35,000']) assert.ok(part.includes(n), n);
+});
+
+// docs/facts.json is what the daily look at the official pages works from, so nothing that can change may be missing from it
+test('every price, percentage and year in the app is on the daily list, and the list says what the app says', () => {
+  const app = read('app/app.js'), { facts, skip } = JSON.parse(fs.readFileSync(new URL('../docs/facts.json', import.meta.url), 'utf8')), says = facts.flatMap(f => f.says), said = new Set(), day = /^20\d\d-[01]\d-[0-3]\d$/;
+  for (const [, en, ko] of app.matchAll(/'((?:[^'\\\n]|\\.)*)',\s*'((?:[^'\\\n]|\\.)*)',\s*'(?:[^'\\\n]|\\.)*'/g)) if (/[가-힣]/.test(ko)) said.add(en); assert.ok(said.size > 900, `only ${said.size} sentences`);
+  const watched = [...said].filter(t => /\d[\d,]* won|\d%|\b202[6-9]\b|US dollars/.test(t)); assert.ok(watched.length > 40, `only ${watched.length} with a number`);
+  assert.deepEqual(watched.filter(t => !says.some(s => t.includes(s)) && !skip.some(s => t.includes(s))), [], 'put these in docs/facts.json');
+  assert.deepEqual(says.filter(s => !app.includes(s)), [], 'the app no longer says this');
+  assert.equal(new Set(facts.map(f => f.id)).size, facts.length);
+  for (const f of facts) { assert.ok(['비자', '보험', '요금', '일', '집', '교통', '유학', '생활'].includes(f.kind) && f.name && f.says.length, f.id); assert.ok(day.test(f.checked) && (f.next === '' || day.test(f.next)) && f.every > 0 && f.every <= 90, f.id); assert.ok(f.official.length && f.official.every(u => /^https:\/\//.test(u)), f.id); if (/^(비자|보험|일|집)$/.test(f.kind)) for (const u of f.official) assert.match(new URL(u).host, /\.(go|or)\.kr$/, f.id); }
 });
 
 test('scams, bills and leaving Korea: in the living guides and on every homepage, with a number to call and the source written down', () => {
@@ -207,3 +218,10 @@ test('nothing private is in the files', () => {
 });
 
 test('agreeing to e-mails is never decided for the reader', () => { for (const f of pages.concat('app/app.js').filter(f => files.includes(f))) assert.doesNotMatch(read(f), /<input[^>]*id="(mail|j-mail|ok|age)"[^>]*\schecked/, f); });
+
+test('the real map inside the page: keys only from settings.js, and no question about where the visitor is', () => {
+  const m = read('map/index.html'), regions = [...m.match(/const AT = \{(.*?)\};/s)[1].matchAll(/(\w+):\[([\d.]+),([\d.]+),(\d+)\]/g)], app = read('app/app.js'), city = [...app.slice(app.indexOf('const CITY = [')).split('];')[0].matchAll(/\['(\w+)','/g)].map(x => x[1]).sort();
+  assert.deepEqual(regions.map(r => r[1]).sort(), city); for (const [, k, lat, lng] of regions) assert.ok(lat > 33 && lat < 39 && lng > 126 && lng < 130, k);
+  assert.doesNotMatch(m, /geolocation|getCurrentPosition/); assert.match(m, /name="robots" content="noindex"/); assert.doesNotMatch(m, /(?:ncpKeyId|appkey|appKey)=\w/);
+  const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); assert.doesNotMatch(read('settings.js'), /secret["']?\s*:/i); assert.ok(w.INK_SET.maps);
+});

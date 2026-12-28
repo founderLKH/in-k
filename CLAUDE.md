@@ -12,6 +12,8 @@
 | '도움이 필요해요', '유학을 준비해요' 안내 | `app/app.js`의 `NEED`, `STUDY`, 출처는 `docs/SOURCES.md` |
 | '나의 첫 30일'과 집 계약 전 체크리스트 | `app/app.js`의 `LIVING` 안 `'check'`. 항목의 짧은 이름(`sim` 등)은 체크 기록의 열쇠라 바꾸지 않기 |
 | 대한민국 지도 | `app/app.js`의 `KMAP`(모양), `SIGHTS`(가 볼 곳), `NEARBY`(생활 장소), `mapUrl`(네이버지도, 카카오맵, 티맵 주소). 위치는 묻지 않기 |
+| 화면 안의 진짜 지도 | `settings.js`의 `maps`에 운영자가 자기 키를 넣은 회사만 켜짐. 지도 화면은 `map/index.html`. 누르기 전에는 지도 회사에 아무것도 보내지 않기 |
+| 바뀔 수 있는 규칙과 금액 | `docs/facts.json`. `node tests/facts.mjs`가 오늘 확인할 것을 알려 줌. 앱에 새 금액, 비율, 연도를 넣으면 여기에도 넣기(검사가 봄) |
 | 안내 아래의 확인한 날과 공식 페이지 | `app/app.js`의 `SRC`. 안내를 다시 확인하면 날짜를 고치고 `docs/SOURCES.md`도 고치기 |
 | 앱의 틀과 모양 | `app/index.html` |
 | 앱의 다른 언어 | `app/lang/*.json` (영어 문장이 열쇠, 번역이 값) |

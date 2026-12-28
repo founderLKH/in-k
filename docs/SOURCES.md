@@ -1,6 +1,6 @@
 # 안내의 출처
 
-앱의 안내가 무엇을 보고 쓴 것인지 적은 목록입니다. 안내 아래에 보이는 확인한 날과 공식 페이지는 `app/app.js`의 `SRC`에 있습니다. 고칠 때는 공식 페이지를 다시 보고, 여기와 앱의 확인 날짜를 함께 고칩니다. 상태는 `현재 시행 / 시행 예정 / 확인 필요`로 나눕니다.
+앱의 안내가 무엇을 보고 쓴 것인지 적은 목록입니다. 바뀔 수 있는 금액과 날짜를 언제 다시 보는지는 `docs/facts.json`에 있습니다. 안내 아래에 보이는 확인한 날과 공식 페이지는 `app/app.js`의 `SRC`에 있습니다. 고칠 때는 공식 페이지를 다시 보고, 여기와 앱의 확인 날짜를 함께 고칩니다. 상태는 `현재 시행 / 시행 예정 / 확인 필요`로 나눕니다.
 
 ## 물건을 잃어버렸을 때 (`#need-lost`, 2026년 12월 28일 확인)
 
@@ -68,7 +68,8 @@
 | 4년제 평균 등록금 1년 7,270,300원 | 2026학년도 | https://www.kcue.or.kr/_upload/news/2026/04/29/application_e74914d14194c1a4deb8295856105c91.pdf |
 | 어학당 10주 1,200,000~1,800,000원 | 날짜 없음, 다시 볼 것 | https://studyinkorea.go.kr/ko/plan/schoolType.do |
 | 생활비 한 달 750,000~1,000,000원 | 날짜 없음, 다시 볼 것 | https://studyinkorea.go.kr/ko/life/livingExpense.do |
-| 유학생 건강보험 2026년 한 달 79,320원 | 현재 시행. **[확인 필요: 2027년 건강보험료]** | https://sungshin.ac.kr/bbs/main_eng/4941/152421/artclView.do |
+| 유학생 건강보험 2026년 한 달 79,320원 | 현재 시행 | https://sungshin.ac.kr/bbs/main_eng/4941/152421/artclView.do |
+| 유학생 건강보험 2027년 한 달 약 83,500원 | 시행 예정 (2027년 1월). 외국인 평균 158,630원에서 167,030원으로 오른다는 공단 공지의 절반을 계산한 값. **[확인 필요: 유학생의 정확한 금액, 1월 고지서나 공단 공지]** | https://edi.nhis.or.kr |
 | 90일 안에 외국인등록 | 현재 시행 (출입국관리법 제31조) | https://www.easylaw.go.kr/CSA/template/hwp/csm/2853/2-3-1-1/parsed/content.view.html , https://www.hikorea.go.kr |
 | 선불 유심은 여권, 후불은 외국인등록증, 은행은 여권이나 외국인등록증 | 은행과 통신사마다 다름 | https://studyinkorea.go.kr/ko/life/livingAndHousing.do |
 
@@ -116,7 +117,7 @@
 | --- | --- |
 | 입국 준비 `#travel-entry` | https://www.k-eta.go.kr , https://www.e-arrivalcard.go.kr |
 | 한국에서 유학하기 `#living-study` | https://www.hikorea.go.kr , https://www.nhis.or.kr , https://www.topik.go.kr |
-| 세금과 건강보험 `#living-tax` | https://www.nts.go.kr , https://www.nhis.or.kr |
+| 세금과 건강보험 `#living-tax` (28일) | https://www.nts.go.kr , https://www.nhis.or.kr . 단일세율은 2026년 월급 19%, 2027년 월급 21%: 조세특례제한법 제18조의2, 법률 제22152호(2026년 12월 22일 공포), https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=292831 . 영어 상담 1588-0560: https://www.nts.go.kr/english/cm/cntnts/cntntsView.do?mi=10795&cntntsId=8328 |
 | 병원과 약국 `#living-med` | https://www.e-gen.or.kr , https://www.nhis.or.kr |
 | 일자리와 비자 `#living-work` | https://www.hikorea.go.kr , https://www.work24.go.kr |
 | 한국에서 운전하기 `#living-drive` | https://www.safedriving.or.kr |
@@ -133,7 +134,7 @@
 | 티맵은 한국어와 영어 | 현재 (앱스토어 설명) | https://apps.apple.com/kr/app/id431589174 |
 | 가 볼 만한 곳의 이름 | 이름만 적음. 여는 시간과 요금은 적지 않고 지도 앱에서 보게 함 | https://korean.visitkorea.or.kr |
 
-IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 스스로 찾는 것입니다. 화면 안에 네이버·카카오 지도를 넣으려면 운영자가 직접 개발자 계정을 만들고 사이트 주소를 등록해야 합니다.
+IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 스스로 찾는 것입니다. 화면 안의 진짜 지도(`map/index.html`)는 운영자가 자기 키를 `settings.js`의 `maps`에 넣은 회사만 켜집니다. 사용법의 출처: 네이버 https://navermaps.github.io/maps.js.ncp/docs/tutorial-2-Getting-Started.html (한국어, 영어, 중국어, 일본어 지도), 카카오 https://apis.map.kakao.com/web/guide/ (하루 300,000번까지 무료, 계정의 첫 앱만), 티맵 https://tmapapi.tmapmobility.com/terms.html (지도 보기 하루 100,000번까지 무료).
 
 ## 홈페이지의 숫자
 

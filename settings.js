@@ -26,6 +26,12 @@ window.INK_SET = {
     tour:      ""    // DMZ, 경주, 전주 같은 하루 여행
   },
 
+  // 4-1. 화면 안에 보이는 진짜 지도. 키를 넣은 회사의 지도 버튼만 홈페이지와 앱에 나옵니다. 비워 두면 안 보입니다.
+  //   naver: 네이버 클라우드 Maps의 Client ID (Client Secret은 절대 넣지 않기). 등록할 주소 https://founderlkh.github.io
+  //   kakao: 카카오 디벨로퍼스의 JavaScript 키 (REST API 키와 어드민 키는 절대 넣지 않기). 등록할 주소 https://founderlkh.github.io
+  //   tmap:  SK open API의 appKey. 등록한 주소에서만 쓰게 막는 기능을 확인하지 못했으니 꼭 무료 상품으로만 만들기
+  maps: { naver: "", kakao: "", tmap: "" },
+
   // 5. 메일 발송 서비스 주소. 있으면 가입 화면에 이메일 수신 동의 칸이 나옵니다. (Claude가 넣습니다)
   mail: "https://script.google.com/macros/s/AKfycbzJQAJAKFYjrxQGMCQE1HdQ0P7Zas8tMbuy_2J3dunA_LATfG06GujtTCEO6pjCwKVT/exec",
 

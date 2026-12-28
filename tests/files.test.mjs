@@ -84,7 +84,7 @@ test('the description for search engines is one short text, not three', () => {
 
 test('the guides on entry papers, studying and driving are in every language', () => {
   const app = read('app/app.js'), said = [];
-  for (const id of ['entry', 'study', 'drive']) { const parts = app.split(`\n {id:'${id}'`).slice(1).map(x => x.split('\n {id:')[0]); assert.ok(parts.length, id); for (const x of parts) for (const m of x.matchAll(/\['((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)'\]/g)) said.push(m[1].replaceAll('\\u2019', '\u2019')); }
+  for (const id of ['entry', 'study', 'drive', 'apply', 'visa', 'room', 'cost', 'first']) { const parts = app.split(`\n {id:'${id}'`).slice(1).map(x => x.split('\n {id:')[0]); assert.ok(parts.length, id); for (const x of parts) for (const m of x.matchAll(/\['((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)','((?:[^'\\]|\\.)+)'\]/g)) said.push(m[1].replaceAll('\\u2019', '\u2019')); }
   assert.ok(said.length > 60, `only ${said.length} sentences found`);
   for (const l of LANGS.filter(l => !['ko', 'zh', 'tw'].includes(l))) { const d = json(`app/lang/${l}.json`).d, none = said.filter(x => !d[x]); assert.deepEqual(none, [], `${l}: no translation`); for (const x of said) for (const n of x.match(/\d[\d,]*\d|\d/g) || []) assert.ok(d[x].includes(n), `${l}: ${n} is missing in "${d[x]}"`); }
 });
@@ -92,7 +92,7 @@ test('the guides on entry papers, studying and driving are in every language', (
 test('every homepage shows the way to the guides, keeps its four promises and says where notes stay', () => {
   const app = read('app/app.js'), speak = new Set([...app.slice(app.indexOf('const TRTO'), app.indexOf('const TRSAY')).matchAll(/\['(\w+)'/g)].map(m => m[1])); for (const m of app.slice(app.indexOf('const MORE'), app.indexOf('const TRTO')).matchAll(/\['(\w+)','[^']+','[^']+'/g)) speak.add(m[1]);
   for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) {
-    const h = read(f); for (const to of ['travel-entry', 'airport', 'rail', 'trash', 'living-arc', 'living-study', 'living-work', 'living-tax', 'living-drive', 'numbers', 'need-lost', 'need-care', 'need-job', 'need-house', 'words']) assert.match(h, new RegExp(`href="[^"]*app/#${to}"`), `${f}: no way to #${to}`);
+    const h = read(f); for (const to of ['travel-entry', 'airport', 'rail', 'trash', 'living-arc', 'living-study', 'living-home', 'study-apply', 'study-visa', 'study-room', 'study-cost', 'study-first', 'living-work', 'living-tax', 'living-drive', 'numbers', 'need-lost', 'need-care', 'need-job', 'need-house', 'words']) assert.match(h, new RegExp(`href="[^"]*app/#${to}"`), `${f}: no way to #${to}`);
     const vows = h.match(/<ul class="vows">(.*?)<\/ul>/s)[1]; for (const p of ['p1', 'p2', 'p3', 'p4']) assert.ok(vows.includes(`data-k="${p}"`), `${f}: ${p} is not shown`);
     assert.match(h, /data-k="keep"[^>]*>[^<]{30,}</, `${f}: nothing about where notes stay`); const many = h.match(/data-k="u_tr28">([^<]+)</)[1]; assert.ok(many.includes(String(speak.size)), `${f}: "${many}" but the translator has ${speak.size}`);
   }
@@ -120,12 +120,28 @@ test('the Traditional Chinese pages have no Simplified characters left', () => {
 });
 
 test('every guide for a problem has an official page, a number to call, Korean to show, and its source written down', () => {
-  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const LIVING')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 4);
+  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const NEED'), app.indexOf('const STUDY')), guides = part.split(/\n \{id:'/).slice(1); assert.equal(guides.length, 4);
   for (const g of guides) {
     const id = g.slice(0, g.indexOf("'")), urls = [...g.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]), tels = [...g.match(/\['tel',\[(.*?)\]\]\]/s)[1].matchAll(/\['([\d-]{3,9})',\[/g)].map(m => m[1]);
     assert.ok(urls.length > 0 && urls.every(u => /^https:\/\/[\w.-]+\.(go|or)\.kr(\/|$)/.test(u)), `${id}: ${urls}`); assert.ok(tels.length > 1, `${id}: ${tels}`); assert.ok((g.match(/\['say',/g) || []).length > 2, id);
     for (const x of [...urls, ...tels]) assert.ok(src.includes(x), `${id}: ${x} is not in docs/SOURCES.md`);
   }
+});
+
+test('the guides for future students: official pages with their source, and what we do not know is said', () => {
+  const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), part = app.slice(app.indexOf('const STUDY'), app.indexOf('const LIVING')), guides = part.split(/\n \{id:'/).slice(1); assert.deepEqual(guides.map(g => g.slice(0, g.indexOf("'"))), ['apply', 'visa', 'room', 'cost', 'first']);
+  const urls = [...part.matchAll(/'(https:\/\/[^']+)'\]/g)].map(m => m[1]); assert.ok(urls.length > 2); for (const u of urls) assert.ok(/^https:\/\/[\w.-]+\.go\.kr(\/|$)/.test(u) && src.includes(new URL(u).host), u);
+  assert.match(part, /\[확인 필요: 2027년 건강보험료\]/); for (const n of ['20,000,000', '16,000,000', '10,000,000', '8,000,000', '7,270,000', '750,000', '1,000,000', '35,000']) assert.ok(part.includes(n), n);
+});
+
+test('the old address of the cheat sheet leads to the page, and every link to the PDF is a real file', () => {
+  assert.match(read('cheatsheet.html'), /location\.replace\("cheatsheet\/"/); assert.match(read('cheatsheet.html'), /<a href="cheatsheet\/">/);
+  const pdf = 'cheatsheet/Korea_Travel_Survival_CheatSheet_2027.pdf', size = fs.statSync(path.join(ROOT, pdf)).size; assert.ok(size > 1e5);
+  for (const f of ['app/app.js', 'cheatsheet/index.html', 'index.html', ...LANGS.map(l => `${l}/index.html`)]) for (const m of read(f).matchAll(/[\w./]*\w\.pdf/g)) assert.ok(m[0].endsWith('Korea_Travel_Survival_CheatSheet_2027.pdf'), `${f}: ${m[0]}`);
+});
+
+test('beside the contact address: how we reply, or that it is not decided yet, and where to send a wrong translation', () => {
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f); assert.match(h, /id="reply">\[[^\]]{8,}\]</, f); assert.match(h, /<details id="q3">.*?<a (?=[^>]*#contact)(?=[^>]*data-k="wrong")[^>]*>[^<]{4,}<\/a>.*?<\/details>/s, f); assert.match(h, /<div id="contact">.*?class="contact">.*?data-k="wrongc"/s, f); }
 });
 
 test('the privacy text says the same in Korean, English, Khmer and Burmese', () => {

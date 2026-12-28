@@ -55,6 +55,18 @@ test('the plain address opens in English, and their own language is one tap away
     await p.goto(site); await mine.click(); await expect(p).toHaveURL(site + l + '/'); await expect(mine).toBeHidden(); await p.goto(site); await expect(p.locator('#lang')).toHaveValue(l); await expect(mine).toBeHidden(); await c.close();   // a choice is kept
   }
 });
+test('someone preparing to study finds five guides from the homepage, and can come back to them', async ({ page, site }) => {
+  test.setTimeout(60000);
+  for (const l of LANGS) {
+    await page.goto(site + (l === 'en' ? '' : l + '/')); const tiles = page.locator('#need a[href*="#study-"]'); await expect(tiles).toHaveCount(5);
+    for (const to of await tiles.evaluateAll(a => a.map(e => e.getAttribute('href').split('#')[1]))) { await page.goto(`${site}app/#${to}`); await expect(page.locator(`#row-${to.slice(6)}`)).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane')).toBeVisible(); await fits(page, `${l} ${to}`); }
+  }
+  await page.goto(site + 'app/#study'); await expect(page.locator('#who [aria-pressed=true]')).toHaveText('أستعد للدراسة'); await page.selectOption('#lang', 'en'); await expect(page.locator('#hv-study button[id^=row-]')).toHaveCount(5); await page.locator('#find').fill('goshiwon'); await expect(page.locator('#fout')).toContainText('A room for students');
+});
+test('the old cheat sheet address opens the page, and a wrong translation can be reported', async ({ page, site }) => {
+  await page.goto(site + 'cheatsheet.html'); await expect(page).toHaveURL(/\/cheatsheet\/$/); await expect(page.locator('#go')).toBeVisible();
+  await page.goto(site + '#q3'); await page.locator('#q3 a[href="#contact"]').click(); await expect(page.locator('#contact')).toBeInViewport(); await expect(page.locator('#contact .contact')).toHaveText(/@/); await expect(page.locator('#reply')).toContainText('To be confirmed');
+});
 test('the examples in the search box find a guide in every language', async ({ page, site }) => {
   test.setTimeout(60000);
   for (const l of LANGS) for (const n of [0, 1]) {
@@ -154,6 +166,11 @@ test.describe('joining', () => {
   test('leaving asks once more, then deletes the account', async ({ page, site }) => {
     await begin(page, site); await page.check('#j-age'); await page.check('#j-rules'); await page.click('#j-google'); await page.getByRole('button', { name: 'Leave IN-K' }).click(); expect(await page.evaluate(() => window.__deleted)).toBe(0); await page.getByRole('button', { name: 'Press again to delete your account' }).click(); await expect(page.locator('#j-google')).toBeVisible(); expect(await page.evaluate(() => window.__deleted)).toBe(1);
   });
+  test('after joining, the PDF button is there in the app and on the homepage, and it downloads the PDF', async ({ page, site }) => {
+    await begin(page, site); await member(page); await finish(page); const file = 'Korea_Travel_Survival_CheatSheet_2027.pdf';
+    const inApp = page.locator('#cbody a.sheet[download]'); await expect(inApp).toBeVisible(); let got = page.waitForEvent('download'); await inApp.click(); expect((await got).suggestedFilename()).toBe(file);
+    await page.goto(site); const home = page.locator('#getpdf'); await expect(home).toHaveText('Download the PDF'); got = page.waitForEvent('download'); await home.click(); const d = await got; expect(d.suggestedFilename()).toBe(file); expect(await d.failure()).toBeNull();
+  });
   test('the cheat sheet page: both boxes needed, e-mails optional, then the PDF', async ({ page, site }) => {
     const sent = await login(page); await page.goto(site + 'cheatsheet/'); await expect(page.locator('#mailrow')).toBeVisible(); await expect(page.locator('#mail')).not.toBeChecked(); await page.click('#go'); await expect(page.locator('#err')).toContainText('tick both boxes'); await page.check('#age'); await page.check('#ok');
     const got = page.waitForEvent('download'); await page.click('#go'); expect((await got).suggestedFilename()).toBe('Korea_Travel_Survival_CheatSheet_2027.pdf'); await expect(page.locator('#box')).toContainText('You are in.'); expect(sent.filter(a => a === 'on')).toEqual([]);
@@ -172,14 +189,15 @@ test('the other pages open and fit the phone', async ({ page, site }) => {
 const sameMonth = n => new Date(+NOON + 324e5).toISOString().slice(0, 7) === new Date(+NOON + 324e5 + n * 864e5).toISOString().slice(0, 7);
 test.describe('counting visitors', () => {
   const HOST = 'https://script.google.com/macros/s/TEST/exec';
-  // one second on the page takes no time here; `ticks` tells when the page has had its three seconds
+  // One second on the page takes no time here. `ticks` counts the seconds since visit.js was ready (it runs before DOMContentLoaded), not since the page began: on a busy computer the file is late.
+  // `asked` is how many visits are still on their way. Only when both are settled may a check look at the result or open the next page.
   async function counter(page, { visits = HOST, quick = true, more = '' } = {}) {
     const sent = []; await settings(page, { visits }); await page.route('https://script.google.com/**', r => { sent.push(JSON.parse(r.request().postData())); return r.fulfill({ body: 'ok' }); });
-    if (quick) await page.addInitScript(`window.__countMe = true; window.__ticks = 0; { const every = setInterval; window.setInterval = (f, ms, ...x) => every(() => { f(); if (ms === 1000) window.__ticks++; }, ms === 1000 ? 5 : ms, ...x); setInterval(() => {}, 1000); } ${more}`);
+    if (quick) await page.addInitScript(`window.__countMe = true; window.__ticks = window.__asked = 0; { const every = setInterval, send = fetch; window.setInterval = (f, ms, ...x) => every(f, ms === 1000 ? 5 : ms, ...x); addEventListener('DOMContentLoaded', () => setInterval(() => window.__ticks++, 1000));
+      window.fetch = (u, o) => { if (!String(u).startsWith('https://script.google.com/')) return send(u, o); window.__asked++; return send(u, o).finally(() => window.__asked--); }; } ${more}`);
     return sent;
   }
-  const waited = page => expect.poll(() => page.evaluate(() => window.__ticks)).toBeGreaterThan(12);
-  const on = async (page, where) => { await page.goto(where); await waited(page); await page.evaluate(() => new Promise(ok => setTimeout(ok))); };
+  const on = async (page, where) => { await page.goto(where); await expect.poll(() => page.evaluate(() => window.__ticks > 12 && window.__asked === 0)).toBe(true); };
   test('one person is one person: once a day, and the homepage and the app are told apart', async ({ page, site, context }) => {
     const sent = await counter(page); await on(page, site + 'ko/'); await on(page, site); await on(page, site + 'app/'); await on(page, site + 'app/#trash');
     expect(sent).toEqual([{ w: 'home', l: 'ko', d: 1, n: 1, m: 1 }, { w: 'app', l: expect.any(String) }]);

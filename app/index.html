@@ -248,7 +248,7 @@ ol{padding-inline-start:1.4em;margin:12px 0 0}ol li{padding-block:5px}
 <div class="in" style="padding-top:26px"><h2 data-t="help">Find it in Korea</h2><div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input id="find" type="search" autocomplete="off" enterkeyhint="search" maxlength="60"></div></div>
 <div class="in" id="fout" aria-live="polite" hidden></div>
 <div id="hbase"><div class="in"><div class="sos" id="sos"></div><div class="tools" id="tools"></div></div>
-<div class="in block" style="padding-top:18px"><div class="seg" id="who" role="group"></div><div id="hv-travel"></div><div id="hv-living"></div><div id="hv-need"></div></div></div>
+<div class="in block" style="padding-top:18px"><div class="seg" id="who" role="group"></div><div id="hv-travel"></div><div id="hv-study"></div><div id="hv-living"></div><div id="hv-need"></div></div></div>
 </div>
 <div class="in block" id="hv-prep" style="padding-top:18px" hidden></div>
 <div class="in block" id="hv-nums" style="padding-top:18px" hidden><h3 data-t="vnums">Phone numbers</h3><ul class="nums" id="nums"></ul><p class="note" data-t="checked">Numbers and hours checked on 26 December 2026.</p></div>
@@ -267,7 +267,7 @@ ol{padding-inline-start:1.4em;margin:12px 0 0}ol li{padding-block:5px}
 #tlist b,.sched b{display:block;font-weight:600;line-height:1.35}#tlist .to{font-weight:500}#tlist .how,.sched .how{color:var(--soft);font-size:15px}
 </style>
 <style>
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:10px 0 6px}.seg button{min-height:56px;padding:6px 8px;font-size:17px;line-height:1.2}@media(max-width:480px){.seg{gap:6px}#who button{padding:6px 2px;font-size:14px}}@media(max-width:345px){#who button{font-size:13px}}.seg button[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:10px 0 6px}.seg button{min-height:56px;padding:6px 8px;font-size:17px;line-height:1.2}@media(max-width:480px){.seg{gap:6px}#who{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}#who button{min-height:48px;padding:6px 8px;font-size:15px}}@media(max-width:345px){#who button{font-size:13px}}.seg button[aria-pressed=true]{background:var(--sel);color:var(--onsel);border-color:var(--sel)}
 .rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:16px -6px 4px;padding:0;list-style:none}
 .rail li{position:relative;padding-top:26px;text-align:center;font-size:12px;line-height:1.25;color:var(--soft);overflow-wrap:normal;word-break:keep-all}
 .rail li::before{content:"";position:absolute;top:8px;inset-inline-start:calc(-50% + 7px);inset-inline-end:calc(50% + 7px);height:4px;background:var(--line)}

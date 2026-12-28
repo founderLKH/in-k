@@ -11,6 +11,9 @@ window.INK_SET = {
   // 2. 페이스북 그룹 주소. 넣으면 앱의 글쓰기 양식, 환영 글, 그룹 열기 버튼이 켜집니다.
   group: "",
 
+  // 2-1. 문의 답변 안내. 홈페이지 맨 아래 이메일 옆에 나옵니다. 비워 두면 "[확인 필요: 답변 언어/응답 시간]"이 보입니다. 예: { en: "We reply in English and Korean, within 3 days.", ko: "영어와 한국어로 3일 안에 답해요." }  적지 않은 언어에는 en이 보입니다.
+  reply: { },
+
   // 3. SNS 주소. https:// 로 시작하게 넣습니다.
   sns: { Instagram: "", Threads: "", TikTok: "", YouTube: "", Facebook: "", Reddit: "" },
 

@@ -56,6 +56,24 @@
 
 분쟁조정위원회 전화번호는 공식 페이지에서 확인하지 못해 앱에 넣지 않았습니다. 수리를 누가 하는지는 계약마다 달라 "보통"이라고만 썼습니다.
 
+## 유학을 준비할 때 (`#study-…`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 지원 시기(봄 학기 전해 9~11월, 가을 학기 4~6월), 서류, TOPIK 3급 이상 | 현재 시행. 페이지는 대학원과 편입 기간만 적음. 학부는 같은 사이트의 2027년 봄 모집 공고(10~11월)로 확인. 학교마다 다름 | https://studyinkorea.go.kr/ko/plan/schoolType.do , https://www.studyinkorea.go.kr/en/receipt/OnlineReceipt11.do |
+| 정부 장학금 GKS, 학부 2026년 9월 15~30일, 대학원 2026년 2월 12~25일 | 지난 모집. 다음 날짜는 새로 확인할 것 | https://www.mofa.go.kr/kh-en/brd/m_25856/view.do?seq=102 , https://www.mofa.go.kr/us-boston-en/brd/m_4558/view.do?seq=761392 |
+| 표준입학허가서, 거주지 관할 공관에 신청, 첫 비자 D-2 2년 이내, D-4 6개월 이하, 35개 나라 결핵 진단서 | 현재 시행 (법무부 사증발급 안내매뉴얼 2026년 1월) | https://www.cnfgc.or.kr/common/static/pdf/visa/visaIssuanceGuide.pdf , https://www.visa.go.kr |
+| 재정 증명 20,000,000원/16,000,000원, 어학연수 10,000,000원/8,000,000원 | 대사관이 정한 예. 나라마다 다르고 유지 기간도 다름 (이란 6개월, 몽골 30일) | https://overseas.mofa.go.kr/ir-en/wpge/m_11373/contents.do , https://www.visaforkorea.mn/study-visa-d-2-1d-2-4 |
+| 기숙사, 하숙, 월세 | 현재 시행 | https://studyinkorea.go.kr/ko/life/livingAndHousing.do |
+| 4년제 평균 등록금 1년 7,270,300원 | 2026학년도 | https://www.kcue.or.kr/_upload/news/2026/04/29/application_e74914d14194c1a4deb8295856105c91.pdf |
+| 어학당 10주 1,200,000~1,800,000원 | 날짜 없음, 다시 볼 것 | https://studyinkorea.go.kr/ko/plan/schoolType.do |
+| 생활비 한 달 750,000~1,000,000원 | 날짜 없음, 다시 볼 것 | https://studyinkorea.go.kr/ko/life/livingExpense.do |
+| 유학생 건강보험 2026년 한 달 79,320원 | 현재 시행. **[확인 필요: 2027년 건강보험료]** | https://sungshin.ac.kr/bbs/main_eng/4941/152421/artclView.do |
+| 90일 안에 외국인등록 | 현재 시행 (출입국관리법 제31조) | https://www.easylaw.go.kr/CSA/template/hwp/csm/2853/2-3-1-1/parsed/content.view.html , https://www.hikorea.go.kr |
+| 선불 유심은 여권, 후불은 외국인등록증, 은행은 여권이나 외국인등록증 | 은행과 통신사마다 다름 | https://studyinkorea.go.kr/ko/life/livingAndHousing.do |
+
+송금 주의, 방을 보기 전에 돈을 보내지 않기, 서류 공증은 학교와 대사관마다 달라 "먼저 물어보기"로만 썼습니다.
+
 ## 홈페이지의 숫자
 
 | 숫자 | 출처 | 확인한 때 |

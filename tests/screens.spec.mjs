@@ -172,14 +172,15 @@ test('the other pages open and fit the phone', async ({ page, site }) => {
 const sameMonth = n => new Date(+NOON + 324e5).toISOString().slice(0, 7) === new Date(+NOON + 324e5 + n * 864e5).toISOString().slice(0, 7);
 test.describe('counting visitors', () => {
   const HOST = 'https://script.google.com/macros/s/TEST/exec';
-  // one second on the page takes no time here; `ticks` tells when the page has had its three seconds
+  // One second on the page takes no time here. `ticks` counts the seconds since visit.js was ready (it runs before DOMContentLoaded), not since the page began: on a busy computer the file is late.
+  // `asked` is how many visits are still on their way. Only when both are settled may a check look at the result or open the next page.
   async function counter(page, { visits = HOST, quick = true, more = '' } = {}) {
     const sent = []; await settings(page, { visits }); await page.route('https://script.google.com/**', r => { sent.push(JSON.parse(r.request().postData())); return r.fulfill({ body: 'ok' }); });
-    if (quick) await page.addInitScript(`window.__countMe = true; window.__ticks = 0; { const every = setInterval; window.setInterval = (f, ms, ...x) => every(() => { f(); if (ms === 1000) window.__ticks++; }, ms === 1000 ? 5 : ms, ...x); setInterval(() => {}, 1000); } ${more}`);
+    if (quick) await page.addInitScript(`window.__countMe = true; window.__ticks = window.__asked = 0; { const every = setInterval, send = fetch; window.setInterval = (f, ms, ...x) => every(f, ms === 1000 ? 5 : ms, ...x); addEventListener('DOMContentLoaded', () => setInterval(() => window.__ticks++, 1000));
+      window.fetch = (u, o) => { if (!String(u).startsWith('https://script.google.com/')) return send(u, o); window.__asked++; return send(u, o).finally(() => window.__asked--); }; } ${more}`);
     return sent;
   }
-  const waited = page => expect.poll(() => page.evaluate(() => window.__ticks)).toBeGreaterThan(12);
-  const on = async (page, where) => { await page.goto(where); await waited(page); await page.evaluate(() => new Promise(ok => setTimeout(ok))); };
+  const on = async (page, where) => { await page.goto(where); await expect.poll(() => page.evaluate(() => window.__ticks > 12 && window.__asked === 0)).toBe(true); };
   test('one person is one person: once a day, and the homepage and the app are told apart', async ({ page, site, context }) => {
     const sent = await counter(page); await on(page, site + 'ko/'); await on(page, site); await on(page, site + 'app/'); await on(page, site + 'app/#trash');
     expect(sent).toEqual([{ w: 'home', l: 'ko', d: 1, n: 1, m: 1 }, { w: 'app', l: expect.any(String) }]);

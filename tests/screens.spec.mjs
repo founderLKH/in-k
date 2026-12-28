@@ -89,6 +89,18 @@ test('the first 30 days: ticks stay on the phone, and the way there and back is 
 test('everything to tap in the lists of the homepage is large enough for a thumb', async ({ page, site }) => {
   for (const l of ['', 'ko/', 'my/', 'ar/']) { await page.goto(site + l); const small = await page.locator('.sos a, .go a, .need a, .more a, .first a, .joinrow a, .joinrow button').evaluateAll(a => a.map(e => [e.textContent.trim(), Math.round(e.getBoundingClientRect().height)]).filter(x => x[1] < 44)); expect(small, l).toEqual([]); }
 });
+test('the map of Korea: a region, a town and a map app lead to the right address, in every language', async ({ page, site, server }) => {
+  test.setTimeout(60000); const first = page.locator('#hv-map .near a').first(), decoded = async l => decodeURIComponent(await l.getAttribute('href'));
+  for (const l of LANGS) {
+    await page.goto(site + (l === 'en' ? '' : l + '/')); await expect(page.locator('#kmap .kmap text')).toHaveCount(19); await fits(page, `${l} homepage map`); await page.locator('#kmap a[href$="#map-Busan"] path').click();
+    await expect(page.locator('#mregion')).toBeInViewport(); await expect(page.locator('#mreg')).toHaveValue('Busan'); await expect(page.locator('#hv-map .eats li')).toHaveCount(5); expect(await decoded(first)).toBe('https://map.naver.com/p/search/부산 주민센터'); await fits(page, `${l} map`);
+  }
+  await page.selectOption('#lang', 'en'); server.seen.length = 0; await page.locator('#mtown').selectOption('해운대구'); expect(await decoded(first)).toBe('https://map.naver.com/p/search/부산 해운대구 주민센터');
+  await page.locator('.mapapp button', { hasText: 'KakaoMap' }).click(); expect(await decoded(first)).toBe('https://map.kakao.com/link/search/부산 해운대구 주민센터'); await page.locator('.mapapp button', { hasText: 'TMAP' }).click(); expect(await decoded(first)).toBe('tmap://search?name=부산 해운대구 주민센터'); await expect(page.locator('#hv-map a', { hasText: 'Install TMAP' })).toHaveAttribute('href', /apps\.apple\.com|play\.google\.com/); expect(server.seen).toEqual([]);   // nothing about the reader is sent
+  await page.locator('.mapapp button', { hasText: 'KakaoMap' }).click(); await page.reload(); await expect(page.locator('.mapapp [aria-pressed=true]')).toHaveText('KakaoMap'); await page.locator('.kmap a[href="#map-Jeju"] path').first().click(); await expect(page.locator('#mregion')).toContainText('Jeju'); await page.goBack(); await expect(page.locator('#mregion')).toContainText('Busan');
+  await page.locator('#mreg').selectOption('Gwangju'); await expect(page.locator('#mtown option')).toHaveCount(6); await page.locator('#mreg').selectOption('Jeonnam'); await expect(page.locator('#mtown option')).toHaveCount(23); await page.locator('#mreg').selectOption(''); await expect(page).toHaveURL(/#map$/); expect(await decoded(first)).toBe('https://map.kakao.com/link/search/주민센터');
+  await page.goto(site + 'app/#eat'); expect(await decoded(page.locator('#hv-eat .eats a').first())).toMatch(/^https:\/\/map\.kakao\.com\/link\/search\//); await page.goto(site + 'app/#help'); await page.locator('#find').fill('bulguksa'); await page.locator('#fout button').first().click(); await expect(page.locator('#mregion')).toContainText('Gyeongbuk');
+});
 test('the old cheat sheet address opens the page, and a wrong translation can be reported', async ({ page, site }) => {
   await page.goto(site + 'cheatsheet.html'); await expect(page).toHaveURL(/\/cheatsheet\/$/); await expect(page.locator('#go')).toBeVisible();
   await page.goto(site + '#q3'); await page.locator('#q3 a[href="#contact"]').click(); await expect(page.locator('#contact')).toBeInViewport(); await expect(page.locator('#contact .contact')).toHaveText(/@/); await expect(page.locator('#reply')).toContainText('To be confirmed');

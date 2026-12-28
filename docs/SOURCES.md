@@ -122,6 +122,19 @@
 | 한국에서 운전하기 `#living-drive` | https://www.safedriving.or.kr |
 | 사기와 불법 알바 `#living-scam` | https://www.fss.or.kr |
 
+## 대한민국 지도 (`#map`, 2026년 12월 28일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 17개 시·도 모양 | 누구나 쓸 수 있는 자료(public domain). 간단히 줄인 그림이라 경계가 정확하지 않음. 대구에 군위가 들어가기 전의 모양 | https://www.naturalearthdata.com , https://github.com/nvkelso/natural-earth-vector |
+| 네이버지도 열기 `https://map.naver.com/p/search/검색어` | 네이버지도 웹 주소. 키가 필요 없음 | https://map.naver.com |
+| 카카오맵 열기 `https://map.kakao.com/link/search/검색어` | 카카오맵 공식 안내의 바로가기 주소 | https://apis.map.kakao.com/web/guide/ |
+| 티맵 열기 `tmap://search?name=검색어`, 앱 `com.skt.tmap.ku`, `id431589174` | 휴대폰 앱만 열림. 공식 안내 글은 찾지 못함 **[확인 필요: 실제 아이폰과 갤럭시에서 눌러 보기]** | https://apps.apple.com/kr/app/id431589174 , https://play.google.com/store/apps/details?id=com.skt.tmap.ku |
+| 티맵은 한국어와 영어 | 현재 (앱스토어 설명) | https://apps.apple.com/kr/app/id431589174 |
+| 가 볼 만한 곳의 이름 | 이름만 적음. 여는 시간과 요금은 적지 않고 지도 앱에서 보게 함 | https://korean.visitkorea.or.kr |
+
+IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 스스로 찾는 것입니다. 화면 안에 네이버·카카오 지도를 넣으려면 운영자가 직접 개발자 계정을 만들고 사이트 주소를 등록해야 합니다.
+
 ## 홈페이지의 숫자
 
 | 숫자 | 출처 | 확인한 때 |

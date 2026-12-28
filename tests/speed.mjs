@@ -6,6 +6,7 @@ export const TAPS = [
   { name: 'Open the app', from: '', tap: '.go a >> nth=0', shows: '#quick' },
   { name: 'My first 30 days', from: '', tap: '.go a >> nth=1', shows: '.pane .prep' },
   { name: 'Join', from: '', tap: '.joinrow a', shows: '#cbody' },
+  { name: 'Map of Korea', from: '', tap: '#kmap .btn', shows: '#hv-map' },
   { name: 'Subway and train', from: '', tap: 'a[href*="#rail"]', shows: '#hv-rail' },
   { name: 'Phone numbers', from: '', tap: 'a[href*="#numbers"]', shows: '#nums' },
   { name: 'cheat sheet to the app', from: 'cheatsheet/', tap: 'a[href*="#travel"]', shows: '#help' }

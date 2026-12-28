@@ -158,6 +158,17 @@ test('the lists to tick, the table before and after the card, and the official p
   for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f); for (const k of ['go30', 'wait', 'adult', 'official', 'ainote', 'sos4']) assert.match(h, new RegExp(`data-k="${k}"[^>]*>[^<]{4,}<`), `${f}: ${k}`); assert.match(h, /data-k="adult"[^>]*>[^<]*19[^<]*(?:Google|구글)[^<]*</, f); assert.match(h.slice(h.indexOf('<footer')), /href="https:\/\/www\.hikorea\.go\.kr"/, f); }
 });
 
+test('the map of Korea: 17 regions, places in three languages, and only official ways to open a map app', () => {
+  const app = read('app/app.js'), from = app.indexOf('const KMAP = {'), part = app.slice(from, app.indexOf('function koreaMap()')), city = [...app.slice(app.indexOf('const CITY = [')).split('];')[0].matchAll(/\['(\w+)','/g)].map(m => m[1]).sort(); assert.equal(city.length, 17);
+  const shapes = [...part.matchAll(/^ {2}(\w+):\[(\d),(\d+),(\d+),'(M[^']+Z)'/gm)]; assert.deepEqual(shapes.map(m => m[1]).sort(), city); for (const [, k, c, x, y] of shapes) assert.ok(c > 0 && c < 5 && x < 328 && y < 440, k);
+  const sights = [...part.slice(part.indexOf('const SIGHTS')).matchAll(/^ {2}(\w+):'([^']+)'/gm)]; assert.deepEqual(sights.map(m => m[1]).sort(), city); const kinds = part.match(/const KIND = \{(.*?)\};/s)[1], all = [];
+  for (const [, k, l] of sights) for (const x of l.split(';')) { const p = x.split('|'); assert.equal(p.length, 4, `${k}: ${x}`); assert.match(p[0], /[가-힣]/); assert.match(p[1], /^[A-Z]/); assert.match(p[2], /[\u4e00-\u9fff]/); assert.ok(kinds.includes(`${p[3]}:[`), `${k}: ${x}`); all.push(p[0]); }
+  assert.ok(all.length > 60 && new Set(all).size === all.length, `${all.length} places`); for (const w of ['독도', '울릉도']) assert.ok(all.includes(w), w);
+  const src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'); for (const u of ['https://map.naver.com/p/search/', 'https://map.kakao.com/link/search/', 'com.skt.tmap.ku', 'id431589174']) { assert.ok(part.includes(u), u); assert.ok(src.includes(u), `${u} is not in docs/SOURCES.md`); }
+  assert.ok(!app.includes('geolocation'), 'the app must not ask where people are'); assert.doesNotMatch(app, /dapi\.kakao|oapi\.map\.naver|appkey=|ncpKeyId/i);
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f), m = h.match(/<svg class="kmap"[\s\S]*?<\/svg>/)[0]; for (const k of city) assert.match(m, new RegExp(`href="[^"]*app/#map-${k}"[^>]*><path d="M`), `${f}: ${k}`); assert.match(m, /data-k="m_do">\S+</, f); }
+});
+
 test('the old address of the cheat sheet leads to the page, and every link to the PDF is a real file', () => {
   assert.match(read('cheatsheet.html'), /location\.replace\("cheatsheet\/"/); assert.match(read('cheatsheet.html'), /<a href="cheatsheet\/">/);
   const pdf = 'cheatsheet/Korea_Travel_Survival_CheatSheet_2027.pdf', size = fs.statSync(path.join(ROOT, pdf)).size; assert.ok(size > 1e5);

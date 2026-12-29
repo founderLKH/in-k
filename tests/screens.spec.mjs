@@ -247,6 +247,7 @@ test('with the login switched off, the PDF page says so and the app stays open',
 test('the other pages open and fit the phone', async ({ page, site }) => {
   for (const p of ['cheatsheet/', 'privacy.html', '404.html']) { await page.goto(site + p); await expect(page.locator('body')).toHaveText(/\S{3}/); await fits(page, p); }
   await page.goto(site + 'prep/'); await expect(page).toHaveURL(/app\/#prep/); await expect(page.locator('#help')).toBeVisible();
+  await page.goto(site + 'essentials/'); await expect(page).toHaveURL(/app\/#living-essentials/); await expect(page.locator('#row-essentials')).toHaveAttribute('aria-expanded', 'true');
 });
 
 const sameMonth = n => new Date(+NOON + 324e5).toISOString().slice(0, 7) === new Date(+NOON + 324e5 + n * 864e5).toISOString().slice(0, 7);
@@ -593,4 +594,21 @@ test('the app banner on a wide screen leaves room for the weather card, and the 
   expect(box.scene, 'banner height at 1920').toBeLessThanOrEqual(320); expect(box.wx, 'the weather card starts on the first screen').toBeLessThan(700);
   expect(box.moonTop).toBeGreaterThanOrEqual(0); expect(box.moonBottom).toBeLessThanOrEqual(box.scene);
   await page.setViewportSize({ width: 360, height: 760 }); await page.goto(site + 'app/#today'); const small = await page.evaluate(() => document.querySelector('.scene').getBoundingClientRect().height); expect(small, 'phone banner keeps its height').toBeGreaterThanOrEqual(200); expect(small).toBeLessThanOrEqual(280); await fits(page, 'phone banner');
+});
+
+test('first home essentials: the partner notice is at the top, and a partner button shows only when settings.js holds a real link', async ({ page, site }) => {
+  test.setTimeout(60000);
+  await settings(page, { notice: {}, sns: {}, partners: {}, maps: {} });   // no link is set, as in the real settings.js
+  for (const l of ['en', 'ko', 'ar']) {
+    await page.goto(site + 'app/#living-essentials'); await page.selectOption('#lang', l);
+    await expect(page.locator('#row-essentials')).toHaveAttribute('aria-expanded', 'true');
+    const first = page.locator('.pane > p').first(); await expect(first).toContainText(l === 'ko' ? '쿠팡 파트너스' : 'Coupang Partners');
+    await expect(first).toBeInViewport(); await expect(page.locator('.pane .pbtn')).toHaveCount(0); await expect(page.locator('.pane h4')).toHaveCount(10);
+    await fits(page, `${l} living-essentials`);
+  }
+  await settings(page, { notice: {}, sns: {}, partners: { ess_plug: ['https://example.com/plug', 'Plug adapters'] }, maps: {} });
+  await page.goto(site + 'ko/'); await page.goto(site + 'app/#living-essentials'); await page.selectOption('#lang', 'en');
+  const b = page.locator('.pane .pbtn'); await expect(b).toHaveCount(1); await expect(b).toContainText('Partner');
+  await expect(b).toHaveAttribute('rel', 'sponsored noopener'); await expect(b).toHaveAttribute('href', 'https://example.com/plug');
+  await expect(page.locator('.pane h4').nth(1)).toHaveText('2. Power strip'); await expect(b).toBeVisible();
 });

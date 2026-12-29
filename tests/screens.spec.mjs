@@ -1,4 +1,7 @@
+import fs from 'node:fs';
 import { test, expect, LANGS, NOON, fits, quiet, settings, login } from './kit.mjs';
+
+const VISITS = JSON.parse(fs.readFileSync(new URL('../app/visits.json', import.meta.url), 'utf8'));
 
 const VIEWS = { today: '#today', words: '#words', join: '#cbody', group: '#club', prep: '#help', rail: '#hv-rail', bus: '#hv-bus', airport: '#hv-air', eat: '#hv-eat', trash: '#hv-trash', cards: '#hv-cards', numbers: '#hv-nums' };
 const open = async (page, site, view, lang) => { if (lang) await page.addInitScript(l => { if (!localStorage.getItem('our-haru-v1')) localStorage.setItem('our-haru-v1', JSON.stringify({ lang: l })); }, lang); await page.goto(`${site}app/#${view}`); await expect(page.locator(VIEWS[view])).toBeVisible(); };
@@ -543,4 +546,51 @@ test('letters made bigger in the phone\'s settings: no name lies on its neighbou
     expect(await page.evaluate(() => { const out = []; for (const box of document.querySelectorAll('#nav button, #quick button, #sos > *, #gtabs button, .sos a, .six summary, .go .btn')) { const b = box.getBoundingClientRect(); if (!b.width) continue; const r = document.createRange(); r.selectNodeContents(box); for (const q of r.getClientRects()) if (q.width && (q.left < b.left - 3 || q.right > b.right + 3)) { out.push(box.innerText.replace(/\s+/g, ' ').slice(0, 30) + ' ' + Math.round(Math.max(b.left - q.left, q.right - b.right))); break; } } return out; }), `${l} ${at}: names that leave their button`).toEqual([]);
   }
   await c.close();
+});
+
+test('the community sits inside My page, is not a tab in the bottom bar, and its old addresses still open it', async ({ page, site }) => {
+  await page.goto(site + 'app/#today'); await page.selectOption('#lang', 'en');
+  await expect(page.locator('#nav button')).toHaveCount(4); await expect(page.locator('#nav')).not.toContainText('Community');
+  await page.locator('#nav button', { hasText: 'My page' }).click(); await expect(page.locator('#haru')).toBeVisible();
+  const row = page.locator('#sets li button').last(); await expect(row).toContainText('Community'); await expect(row).toContainText('Opening soon');
+  await row.click(); await expect(page.locator('#club')).toBeVisible(); await expect(page).toHaveURL(/#club$/); await expect(page.locator('#cchips button').first()).toBeVisible();
+  await expect(page.locator('#nav button[aria-current=page]')).toHaveText('My page');
+  await page.goBack(); await expect(page.locator('#haru')).toBeVisible();
+  await page.goto(site + 'app/#club'); await expect(page.locator('#club')).toBeVisible(); await expect(page.locator('#cbody')).not.toBeEmpty();
+  await page.goto(site + 'app/#badge'); await expect(page.locator('#club')).toBeVisible();
+  await page.goto(site + 'app/#join'); await expect(page.locator('#club')).toBeVisible(); await expect(page.locator('#cbody')).toContainText('Join IN-K');
+  for (const l of LANGS) { await page.goto(site + 'app/#haru'); await page.selectOption('#lang', l); await expect(page.locator('#sets li button')).toHaveCount(7); await expect(page.locator('#sets li button').last()).not.toBeEmpty(); await fits(page, `${l} my page`); }
+});
+test('the three things the visitor was asked to try: back three times from a guide, and haircut opens the map', async ({ page, site }) => {
+  await page.goto(site + 'app/#today'); await page.selectOption('#lang', 'en');
+  await page.getByRole('button', { name: 'All guides' }).click(); await expect(page.locator('#help')).toBeVisible(); await expect(page).toHaveURL(/#help$/);
+  await page.locator('#gtabs [data-g=live]').click(); await expect(page.locator('#hv-living')).toBeVisible(); await expect(page).toHaveURL(/#living$/);
+  const row = page.locator('#hv-living button[id^=row-]').first(); await row.click(); await expect(page.locator('.pane')).toBeVisible(); await expect(page).toHaveURL(/#living-\w+$/);
+  await page.goBack(); await expect(page.locator('.pane')).toBeHidden(); await expect(row).toHaveAttribute('aria-expanded', 'false'); await expect(page.locator('#hv-living')).toBeVisible();   // 1: the guide closes, the list stays where it was
+  await page.goBack(); await expect(page).toHaveURL(/#help$/); await expect(page.locator('#sos')).toBeVisible(); await expect(page.locator('#tools')).toBeVisible();   // 2: back to all guides, with its shortcuts
+  await page.goBack(); await expect(page).toHaveURL(/#today$/); await expect(page.locator('#today')).toBeVisible(); await expect(page.locator('#help')).toBeHidden();   // 3: back to Today
+  await page.locator('#seek').click(); await page.fill('#find', 'haircut'); const first = page.locator('#fout li > *').first();
+  await expect(page.locator('#help')).toBeVisible(); await expect(first).toContainText('Hair salon'); await expect(first).toContainText('Naver Map');
+  await expect(first).toHaveAttribute('href', 'https://map.naver.com/p/search/' + encodeURIComponent('미용실')); await expect(first).toHaveAttribute('target', '_blank');
+});
+test('the hero words stay above the mountains, and the real visitor count is shown on the homepage and in My page', async ({ page, site }) => {
+  await page.setViewportSize({ width: 1280, height: 945 });
+  for (const w of [360, 768, 1280, 1920]) {
+    await page.setViewportSize({ width: w, height: 945 }); await page.goto(site);
+    const gap = await page.evaluate(() => document.querySelector('.hero>svg').getBoundingClientRect().top - document.querySelector('.noinst').getBoundingClientRect().bottom);
+    expect(gap, `${w}: the line under the link lies on the mountains`).toBeGreaterThanOrEqual(0);
+  }
+  await page.setViewportSize({ width: 360, height: 760 });
+  for (const p of ['', 'ko/', 'my/', 'ar/']) { await page.goto(site + p); const said = await page.locator('#visits p').innerText(); expect(said, p).toContain(VISITS.date); expect(said, p).toContain(String(VISITS.people)); await expect(page.locator('#visits')).toBeVisible(); await fits(page, `${p} visitors`); }
+  for (const l of LANGS) { await page.goto(site + (l === 'en' ? '' : l + '/')); await expect(page.locator('#visits p')).toContainText(String(VISITS.people)); await fits(page, `${l} visitors`); }
+  await page.goto(site + 'app/#haru'); await page.selectOption('#lang', 'en'); const said = page.locator('#visits');
+  await expect(said).toBeVisible(); await expect(said).toContainText(VISITS.date); await expect(said).toContainText(String(VISITS.people)); await fits(page, 'my page visitors');
+  for (const l of LANGS) { await page.selectOption('#lang', l); await expect(said).toBeVisible(); await expect(said).toContainText(String(VISITS.people)); await fits(page, `${l} my page visitors`); }
+});
+test('the app banner on a wide screen leaves room for the weather card, and the sun and moon stay in view', async ({ page, site }) => {
+  await page.setViewportSize({ width: 1920, height: 945 }); await page.goto(site + 'app/#today'); await page.selectOption('#lang', 'en');
+  const box = await page.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(); const m = document.querySelector('.moon').getBoundingClientRect(); return { scene: r('.scene').height, quick: r('#quick').top, wx: r('#wx').top, moonTop: m.top, moonBottom: m.bottom }; });
+  expect(box.scene, 'banner height at 1920').toBeLessThanOrEqual(320); expect(box.wx, 'the weather card starts on the first screen').toBeLessThan(700);
+  expect(box.moonTop).toBeGreaterThanOrEqual(0); expect(box.moonBottom).toBeLessThanOrEqual(box.scene);
+  await page.setViewportSize({ width: 360, height: 760 }); await page.goto(site + 'app/#today'); const small = await page.evaluate(() => document.querySelector('.scene').getBoundingClientRect().height); expect(small, 'phone banner keeps its height').toBeGreaterThanOrEqual(200); expect(small).toBeLessThanOrEqual(280); await fits(page, 'phone banner');
 });

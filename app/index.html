@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:4
 .scene{position:relative;height:clamp(206px,29vh,270px);overflow:hidden;background:var(--s1);--s1:#a5c8cb;--s2:#f6eed8;--cl:#fbf6e6;--cs:#7fa7ad;--ov:0;--txt:#231d19}
 @media(min-width:700px){.scene{height:min(calc(30vw + 62px),460px)}}
 html:not([data-tab=today]) .scene{height:86px}html:not([data-tab=today]) .scene>svg{display:none}html:not([data-tab=today]) .scene{background:linear-gradient(var(--s1),var(--s2))}[data-t=n] .scene::before,[data-t=e] .scene::before{content:"";position:absolute;inset:0;background:#0b1730;opacity:var(--ov)}[data-tab=today] .scene::before{display:none}
-.moon{transform:translate(244px,128px)}.sun{transform:translate(476px,128px)}html:not([data-tab=today]) .moon{transform:translate(240px,139px)}html:not([data-tab=today]) .sun{transform:translate(480px,139px)}@media(min-width:700px){[data-tab=today] .moon{transform:translate(290px,150px)}[data-tab=today] .sun{transform:translate(430px,150px)}}
+.moon{transform:translate(244px,128px)}.sun{transform:translate(476px,128px)}html:not([data-tab=today]) .moon{transform:translate(240px,139px)}html:not([data-tab=today]) .sun{transform:translate(480px,139px)}@media(min-width:700px){[data-tab=today] .moon{transform:translate(290px,var(--skyY,150px))}[data-tab=today] .sun{transform:translate(430px,var(--skyY,150px))}}
 [data-t=m] .scene{--s1:#f3c69b;--s2:#fdf1d8;--cs:#d79a72}
 [data-t=e] .scene{--s1:#2f4a78;--s2:#eba071;--cl:#f3cfae;--cs:#a8654c;--ov:.16;--txt:#ffffff}
 [data-t=n] .scene{--s1:#0e1a32;--s2:#33507a;--cl:#3d5a85;--cs:#8ea6c8;--ov:.38;--txt:#ffffff}[data-t=n] .sun{opacity:.55}
@@ -230,7 +230,7 @@ textarea::placeholder{color:var(--soft);opacity:1}
 </section>
 
 <section id="haru" hidden>
-<div class="in block"><h2 data-t="haru">My page</h2><p class="note" id="setp" style="margin-top:4px"></p><ul class="sets" id="sets"></ul><p class="note" id="howin" aria-live="polite"></p></div>
+<div class="in block"><h2 data-t="haru">My page</h2><p class="note" id="setp" style="margin-top:4px"></p><ul class="sets" id="sets"></ul><p class="note" id="howin" aria-live="polite"></p><p class="note" id="visits" hidden></p></div>
 <div class="in block" id="fall" hidden></div>
 <div class="in block" id="mylines"><h3 data-t="lines">My lines</h3><p class="note" data-t="private" style="margin-top:4px">Saved only on this device. Nobody else can read them.</p><ul class="list" id="notes" style="margin-top:8px"></ul></div>
 </section>
@@ -357,7 +357,7 @@ ol{padding-inline-start:1.4em;margin:12px 0 0}ol li{padding-block:5px}
 
 <style>
 #nav::before{content:"";position:absolute;inset:auto 0 100%;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='18'%3E%3Cpath d='M0 0h34v5Q17 15 0 5z' fill='%234d555c' stroke='%23262b30' stroke-width='1'/%3E%3Cpath d='M5 5q12 5.500 24 0' fill='none' stroke='%23aab2b7' stroke-width='1.100'/%3E%3Cg fill='%23666f77' stroke='%23262b30' stroke-width='1.200'%3E%3Ccircle cx='0' cy='9' r='7.500'/%3E%3Ccircle cx='34' cy='9' r='7.500'/%3E%3C/g%3E%3Cg fill='none' stroke='%23c3cacd' stroke-width='1.200'%3E%3Ccircle cx='0' cy='9' r='4.600'/%3E%3Ccircle cx='34' cy='9' r='4.600'/%3E%3C/g%3E%3Cg fill='%23c3cacd'%3E%3Ccircle cx='0' cy='9' r='1.700'/%3E%3Ccircle cx='34' cy='9' r='1.700'/%3E%3C/g%3E%3C/svg%3E") center/34px 18px;pointer-events:none}
-nav{position:relative;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid #262b30;background:var(--bg);padding:4px max(8px,calc(50vw - 340px)) max(6px,env(safe-area-inset-bottom,0px))}
+nav{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #262b30;background:var(--bg);padding:4px max(8px,calc(50vw - 340px)) max(6px,env(safe-area-inset-bottom,0px))}
 nav button{border:0;background:none;padding:6px 2px;display:grid;justify-items:center;gap:2px;font-size:13px;color:var(--soft);line-height:1.2}
 nav button[aria-current]{color:var(--acc);font-weight:600}
 #toast{z-index:60;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:4px;padding:10px 16px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px)}
@@ -425,7 +425,8 @@ nav button[aria-current]{color:var(--acc);font-weight:600}
 </style>
 <style>
 /* Wide screens: the sun and the moon stand above the outer peaks, clear of the name and the line under it */
-@media(min-width:1350px){[data-tab=today] .moon{transform:translate(104px,162px)}[data-tab=today] .sun{transform:translate(616px,162px)}}
+@media(min-width:1350px){[data-tab=today] .moon{transform:translate(104px,var(--skyY,162px))}[data-tab=today] .sun{transform:translate(616px,var(--skyY,162px))}}
+@media(min-width:1240px){.scene{height:300px}[data-tab=today] .scene svg{transform:none}}
 /* Arabic: right to left. Maps, pictures, numbers with a sign and Korean words keep their own direction */
 :root[lang=ar] body{font-family:"Noto Sans Arabic","Geeza Pro","SF Arabic","Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.7}:root[lang=ar]{--head:"Noto Naskh Arabic","Geeza Pro","Times New Roman",serif}
 :root[lang=ar] *{letter-spacing:0!important}:root[lang=ar] :is(h2,h3){font-weight:600;line-height:1.45}:root[lang=ar] h2{font-size:clamp(23px,5vw,30px)}:root[lang=ar] :is(.rowhead b,#wcity,.pinhead b){font-weight:600}

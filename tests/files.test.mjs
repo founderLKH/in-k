@@ -278,3 +278,14 @@ test('Olive Young stores and the weekly K-Beauty picks: sources written down, 16
   assert.match(stores, /id:'jeju'[^\n]*svc:\[\][^\n]*information\/DF7B/);
   assert.ok(!stores.includes('제주 타운') && !stores.includes('광양11길 2'), 'the closed Jeju Town listing must not remain in the app stores');
 });
+
+test('the visitor count and the First week step tell the same story on the homepage and in the app, in every language', () => {
+  const v = json('app/visits.json'); assert.match(v.date, /^20\d\d-\d\d-\d\d$/); assert.ok(Number.isInteger(v.people) && v.people >= 0, 'people'); assert.equal(typeof v.screens.home, 'number'); assert.equal(typeof v.languages.en, 'number');
+  assert.match(read('app/app.js'), /visits\.json/); assert.match(read('app/index.html'), /id="visits"/);
+  const getT = h => { const i = h.indexOf('const T=') + 8; let d = 0, s = false, e = false; for (let k = i; k < h.length; k++) { const c = h[k]; if (s) { if (e) e = false; else if (c === '\\') e = true; else if (c === '"') s = false; } else if (c === '"') s = true; else if (c === '{') d++; else if (c === '}' && --d === 0) return JSON.parse(h.slice(i, k + 1)); } throw new Error('no T'); };
+  for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
+    const html = read(f), T = getT(html), f2 = html.match(/data-k="f2">([^<]*)</)[1];
+    assert.equal(f2, T[l].f2, `${f}: the First week step and T differ`); assert.match(f2, /HiKorea|하이코리아/, `${f}: First week says nothing about HiKorea`);
+    assert.ok(T[l].visits.includes('{n}') && T[l].visits.includes('{date}'), `${f}: visits template`); assert.match(html, /id="visits" hidden><div class="wrap"><p data-k="visits"><\/p>/, f); assert.ok(html.includes('visits.json'), f);
+  }
+});

@@ -289,3 +289,18 @@ test('the visitor count and the First week step tell the same story on the homep
     assert.ok(T[l].visits.includes('{n}') && T[l].visits.includes('{date}'), `${f}: visits template`); assert.match(html, /id="visits" hidden><div class="wrap"><p data-k="visits"><\/p>/, f); assert.ok(html.includes('visits.json'), f);
   }
 });
+
+test('first home essentials: the partner notice tells the truth, the ten Korean search words are there, and no link is faked', () => {
+  const app = read('app/app.js'), i = app.indexOf("{id:'essentials'"), part = app.slice(i, app.indexOf('\n];', i));
+  assert.ok(part.length > 4000, 'the guide is missing');
+  assert.ok(part.includes('이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'), 'the official Korean sentence');
+  assert.match(part, /no Coupang Partners links are connected on this page yet/, 'it must say that nothing is connected yet');
+  for (const w of ['변환 플러그', '멀티탭', '공유기', '침구세트', '정수기 필터', '종량제봉투', '세탁세제', '식기세트', '제습제', '캐리어 저울']) assert.ok(part.includes(w), w);
+  assert.doesNotMatch(part, /https?:\/\//, 'no partner link is connected yet, and none is faked');
+  const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); const slots = [...part.matchAll(/\['partner','(\w+)'\]/g)].map(m => m[1]);
+  assert.equal(slots.length, 10);
+  for (const s of slots) assert.ok(Object.hasOwn(w.INK_SET.partners, s), s);
+  for (const k of Object.keys(w.INK_SET.partners).filter(k => k.startsWith('ess_'))) assert.equal(w.INK_SET.partners[k], '', `${k} stays empty until a real link goes in`);
+  for (const f of files.filter(f => /^app\/lang\/.*\.json$/.test(f) && f !== 'app/lang/tw.json')) { const d = json(f).d, k = Object.keys(d).find(k => k.startsWith('Coupang Partners notice:')); assert.ok(k, `${f}: no partner notice`); assert.match(d[k], /Coupang Partners/, f); }
+  assert.match(read('essentials/index.html'), /location\.replace\('\.\.\/app\/#living-essentials'\)/);
+});

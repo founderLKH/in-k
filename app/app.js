@@ -1584,7 +1584,42 @@ const LIVING = [
   ['link',['Scams and illegal jobs','사기와 불법 알바 피하기','防诈骗和非法兼职'],'living-scam']]},
  {id:'pals', n:['Friends and belonging','친구 만들기','交朋友'], s:['Hikes, runs, caf\u00e9s, language swap','등산, 러닝, 카페, 언어 교환','爬山、跑步、咖啡馆、语言交换'], b:[
   ['p',['Everyone feels alone sometimes in a new country. Start small: one message, one coffee, one walk.','새 나라에서는 누구나 외로울 때가 있어요. 작게 시작해요. 글 하나, 커피 한 잔, 산책 한 번이면 돼요.','在新的国家，谁都会有孤单的时候。从小事开始：一条消息、一杯咖啡、一次散步。']],
-  ['link',['Say hi in Community','커뮤니티에서 인사하기','到“社区”打个招呼'],'club'],['link',['See the meetups','모임 보기','看看线下聚会'],'meetups'],['p',['Having a hard time? The Danuri Helpline listens in many languages, day and night: 1577-1366.','많이 힘들면 다누리콜센터 1577-1366에 전화하세요. 여러 언어로 24시간 들어 줘요.','如果觉得很难熬，请拨打多文化热线1577-1366，多种语言，24小时倾听。']]]}
+  ['link',['Say hi in Community','커뮤니티에서 인사하기','到“社区”打个招呼'],'club'],['link',['See the meetups','모임 보기','看看线下聚会'],'meetups'],['p',['Having a hard time? The Danuri Helpline listens in many languages, day and night: 1577-1366.','많이 힘들면 다누리콜센터 1577-1366에 전화하세요. 여러 언어로 24시간 들어 줘요.','如果觉得很难熬，请拨打多文化热线1577-1366，多种语言，24小时倾听。']]]},
+ {id:'essentials', n:['First home essentials: what to buy','한국 정착 첫 필수품: 사야 할 것','韩国安家第一批必需品：该买什么'], s:['Ten things for your first weeks at home, with Korean search words','집에서의 첫 주에 필요한 열 가지, 한국어 검색어와 함께','在家头几周需要的十样东西，附韩语搜索词'], b:[
+  ['p',['Coupang Partners notice: no Coupang Partners links are connected on this page yet. When they are, this sentence will show at the top of the page: “This page is part of Coupang Partners activity, and we receive a set commission on purchases made through its links.”','쿠팡 파트너스 안내: 이 페이지에는 아직 쿠팡 파트너스 제휴 링크가 연결되지 않았어요. 링크가 연결되면 페이지 맨 위인 이 자리에 다음 문구가 표시돼요. “이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”','Coupang Partners（쿠팡 파트너스）说明：本页目前还没有接入 Coupang Partners 联盟链接。接入后，页面最上方这里会显示这句话：“本页面属于 Coupang Partners（쿠팡 파트너스）推广活动，通过本页链接购买时，我们会获得一定比例的佣金。”']],
+  ['p',['For people living in Korea: students, workers and residents. To order these things you need a Korean address and a way to pay in Korea, and some shops also ask for a phone number in your own name. If you are just visiting, skip this page. The Korean words after “Search” in each item are what you type into a Korean shopping search box.','한국에 사는 유학생, 근로자, 거주자를 위한 목록이에요. 이런 물건을 주문하려면 한국 주소와 국내 결제 수단이 필요하고, 가게에 따라 본인 명의 휴대폰 번호도 물어봐요. 여행 중이라면 이 페이지를 건너뛰세요. 항목마다 ‘검색’ 뒤에 있는 한국어가 한국 쇼핑 검색창에 넣는 말이에요.','这份清单是为在韩国生活的留学生、务工人员和居民准备的。订购这些东西需要韩国地址和韩国常用的付款方式，有些商家还会要求本人名下的手机号。如果只是来旅游，请跳过这一页。每项里“搜索”后面的韩语，就是在韩国购物网站搜索框里输入的字。']],
+  ['sub',['1. 220V plug adapter and multi-adapter','1. 220V 변환 플러그·멀티 어댑터','1. 220V 转换插头·多功能转换插头']],
+  ['p',['Search: 변환 플러그, 멀티어댑터. Korean wall sockets are 220V, round two-pin (type C or F), and usually 60 Hz. Look for KC certification, whether it is grounded, and whether it fits your device. A device that only takes 110V needs a voltage converter, not just a plug adapter.','검색: 변환 플러그, 멀티어댑터. 한국 콘센트는 220V 둥근 두 구멍(C·F형)이고 대부분 60Hz예요. KC 인증, 접지 여부, 내 기기에 맞는지 확인하세요. 110V 전용 기기는 플러그만 바꾸는 어댑터가 아니라 변압기가 필요해요.','搜索：변환 플러그, 멀티어댑터. 韩国插座是 220V 圆脚两孔（C 型或 F 型），大多为 60Hz。请确认 KC 认证、是否接地，以及是否适合你的设备。只能用 110V 的设备需要变压器，光有转换插头不够。']],
+  ['partner','ess_plug'],
+  ['sub',['2. Power strip','2. 멀티탭','2. 插线板']],
+  ['p',['Search: 멀티탭. Small rooms often have few sockets. Look for a switch on each outlet, a breaker that stops too much power, KC certification, and a cord long enough for your room.','검색: 멀티탭. 원룸은 콘센트가 적어요. 개별 스위치, 과부하 차단, KC 인증, 코드 길이가 방에 맞는지 확인하세요.','搜索：멀티탭. 单间房的插座常常很少。请确认每个插孔有独立开关、有过载保护、有 KC 认证，电线长度也够用。']],
+  ['partner','ess_strip'],
+  ['sub',['3. Wi-Fi router','3. 공유기','3. Wi-Fi 路由器']],
+  ['p',['Search: 공유기, 와이파이. First compare internet prices with a contract from KT, SKT or LG U+, which often comes with a router. If you buy your own, check Wi-Fi 6 and how many rooms it covers.','검색: 공유기, 와이파이. 먼저 KT·SKT·LG U+ 약정 인터넷 요금과 비교해 보세요. 보통 공유기가 같이 와요. 직접 산다면 Wi-Fi 6인지, 방을 얼마나 넓게 덮는지 확인하세요.','搜索：공유기, 와이파이. 先和 KT、SKT、LG U+ 的签约寬帶价格比较一下，通常套餐里会带路由器。如果自己买，请确认是否支持 Wi-Fi 6，信号能覆盖多大的房间。']],
+  ['partner','ess_router'],
+  ['sub',['4. Bedding set and electric blanket','4. 침구 세트·전기장판','4. 床上用品和电热毯']],
+  ['p',['Search: 침구세트, 전기장판. Some homes come without a blanket or mattress. Check the bed size (single or double). For an electric blanket, check KC certification, the temperature control and a switch that turns it off by itself.','검색: 침구세트, 전기장판. 이불이나 매트리스 없이 들어오는 집이 많아요. 침대 크기(싱글, 더블)를 확인하세요. 전기장판은 KC 인증, 온도 조절, 자동 꺼짐 기능이 있는지 보세요.','搜索：침구세트, 전기장판. 有些房子没有被子或床垫。请确认床的尺寸（单人还是双人）。电热毯要看 KC 认证、温度调节和自动断电功能。']],
+  ['partner','ess_bedding'],
+  ['sub',['5. Water filter cartridge and bottled water','5. 정수기 필터·생수','5. 净水器濾芯和瓶装水']],
+  ['p',['Search: 정수기 필터, 생수. If you have a water purifier at home, find its model number first and buy only the filter made for that model. Bottled water: compare delivery from a local shop with the big online shops.','검색: 정수기 필터, 생수. 집에 정수기가 있으면 모델 번호를 먼저 확인하고, 그 모델에 맞는 필터만 사세요. 생수는 동네 배달 가게와 큰 인터넷 가게의 값을 비교해 보세요.','搜索：정수기 필터, 생수. 家里有净水器的话，先找到型号，只买这个型号专用的濾芯。瓶装水可以和附近送水的店以及大网店比一比。']],
+  ['partner','ess_water'],
+  ['sub',['6. Official trash bags and recycling bin','6. 종량제봉투·분리수거함','6. 计量垃圾袋和分类垃圾桶']],
+  ['p',['Search: 종량제봉투, 분리수거함. Each city, county or district uses its own official trash bags, so the bag must match the town where you live. The nearest convenience store is the surest place to get them. At home, a bin with two or three sections makes sorting easy.','검색: 종량제봉투, 분리수거함. 종량제봉투는 시·군·구마다 규격과 판매처가 달라요. 내가 사는 동네 봉투를 써야 하고, 가장 가까운 편의점이 가장 확실해요. 집에는 두세 칸짜리 분리수거함이 있으면 분리배출이 쉬워요.','搜索：종량제봉투, 분리수거함. 计量垃圾袋在每个市、郡、区规格不同，必须用你住的地区的袋子。最近的一家便利店最可靠。家里放一个两三格的分类垃圾桶，分类会方便很多。']],
+  ['partner','ess_trash'],
+  ['sub',['7. Laundry detergent','7. 세탁세제·섬유유연제','7. 洗衣液和柔顺剂']],
+  ['p',['Search: 세탁세제, 섬유유연제. Check whether it is for a front-loading machine (드럼용) or a top-loading one, and whether it is for hand washing. A big bottle is heavy, so check whether the shop delivers.','검색: 세탁세제, 섬유유연제. 드럼 세탁기용인지 일반 세탁기용인지, 손빨래용인지 확인하세요. 큰 용기는 무거우니 배송이 되는지도 보세요.','搜索：세탁세제, 섬유유연제. 确认是滾筒洗衣机用（드럼용）还是波轮洗衣机用，或者是手洗用的。大瓶很重，要看看能不能送货。']],
+  ['partner','ess_laundry'],
+  ['sub',['8. Basic tableware and electric kettle','8. 기본 식기·전기포트','8. 基本餐具和电热水壺']],
+  ['p',['Search: 식기세트, 전기포트, 전기밥솥. Check that it is made for 220V and that the bowls and plates are the size for one or two people. A 110V appliance from another country does not work in Korea without a converter.','검색: 식기세트, 전기포트, 전기밥솥. 220V 전용인지, 한두 사람이 쓸 그릇 크기인지 확인하세요. 110V용 수입 제품은 변압기가 없으면 한국에서 쓸 수 없어요.','搜索：식기세트, 전기포트, 전기밥솥. 确认是 220V 专用，并适合一两个人用的碗盘大小。从国外带来的 110V 电器没有变压器在韩国不能使用。']],
+  ['partner','ess_kitchen'],
+  ['sub',['9. Dehumidifier and humidifier','9. 제습제·가습기','9. 除湿剂和加湿器']],
+  ['p',['Search: 제습제, 가습기, 제습기. Check the size of your room, whether you must buy filters again and what they cost, and how loud it is. In summer a small room may only need a box of dehumidifier crystals.','검색: 제습제, 가습기, 제습기. 방 크기에 맞는지, 필터를 다시 사야 하는지와 값은 얼마인지, 소음은 어느 정도인지 확인하세요. 작은 방은 여름에 제습제만으로도 충분할 때가 있어요.','搜索：제습제, 가습기, 제습기. 确认是否适合房间大小、以后要不要再买濾芯以及濾芯价格、噪音大不大。小房间夏天可能只要一盒除湿剂就够了。']],
+  ['partner','ess_air'],
+  ['sub',['10. Luggage scale','10. 캐리어 저울','10. 行李秤']],
+  ['p',['Search: 캐리어 저울, 수하물 저울. Check the largest weight it can measure and whether it needs a battery. It is handy when you move, travel or send boxes home.','검색: 캐리어 저울, 수하물 저울. 최대로 잴 수 있는 무게와 배터리가 필요한지 확인하세요. 이사하거나 여행할 때, 고향으로 짐을 부칠 때 쓸모가 있어요.','搜索：캐리어 저울, 수하물 저울. 确认最大能称多少重量，以及是否需要电池。搬家、旅行或往家乡寄行李时很有用。']],
+  ['partner','ess_scale'],
+  ['note',['Prices, sellers, delivery and stock change every day. Compare the seller, the reviews and the official certification before you pay. IN-K itself sells nothing and does not see your order.','가격, 판매처, 배송, 재고는 매일 바뀌어요. 결제하기 전에 판매처, 후기, 공식 인증을 한 번 더 확인하세요. IN-K는 직접 파는 물건이 없고, 주문 내용도 보지 않아요.','价格、卖家、配送和库存每天都在变。付款前请再看一次卖家、评价和官方认证。IN-K 自己不出售任何东西，也看不到你的订单。']]
+ ]}
 ];
 const CARDS = [
  {id:'c1', n:['Eating alone','혼자 식사','一个人用餐'], e:'Hello! I am dining alone (1 person). Is a table for one okay right now? (If there is a 2-portion minimum, I am happy to order 2 portions!)', k:'안녕하세요! 저 혼자(1명) 왔는데 지금 식사 가능할까요? 혹시 2인분부터 주문해야 하면 2인분 주문하겠습니다!', z:'您好！我一个人，现在可以用餐吗？如果要两人份起点，我就点两份！'},
@@ -1821,7 +1856,8 @@ const SRC = {
   'living-kids':['2026-12-28','www.edu4mc.or.kr','www.easylaw.go.kr','nip.kdca.go.kr'], 'living-tax':['2026-12-28','www.nts.go.kr','www.nhis.or.kr'], 'living-home':['2026-12-28','www.easylaw.go.kr','www.iros.go.kr'], 'living-movein':['2026-12-28','www.juso.go.kr','ems.epost.go.kr','parcel.epost.go.kr','www.kgs.or.kr'], 'living-buttons':['2026-12-28','www.easylaw.go.kr','www.kgs.or.kr','www.mois.go.kr'], 'living-med':['2026-12-26','www.e-gen.or.kr','www.nhis.or.kr'], 'living-work':['2026-12-26','www.hikorea.go.kr','www.work24.go.kr'], 'living-drive':['2026-12-28','www.safedriving.or.kr'],
   'living-scam':['2026-12-28','www.fss.or.kr','www.easylaw.go.kr'], 'living-utility':['2026-12-28','online.kepco.co.kr','www.easylaw.go.kr'], 'living-leave':['2026-12-28','www.hikorea.go.kr','www.nps.or.kr','www.nhis.or.kr'],
   'need-safe':['2026-12-28','www.mogef.go.kr','www.easylaw.go.kr'], 'need-lost':['2026-12-28','minwon24.police.go.kr','www.hikorea.go.kr'], 'need-care':['2026-12-28','www.e-gen.or.kr'], 'need-job':['2026-12-28','labor.moel.go.kr'], 'need-house':['2026-12-28','www.easylaw.go.kr','www.myhome.go.kr'], 'need-disaster':['2026-12-28','www.safekorea.go.kr','eng.safekorea.go.kr','www.mois.go.kr'],
-  'travel-oliveyoung':['2026-12-28','www.oliveyoung.co.kr','m.oliveyoung.co.kr']
+  'travel-oliveyoung':['2026-12-28','www.oliveyoung.co.kr','m.oliveyoung.co.kr'],
+  'living-essentials':['2026-12-29','www.ftc.go.kr']
 };
 const byAI = () => /^(en|ko)$/.test(S.lang) ? '' : tri('This text was translated by Claude, not yet checked by a native speaker.', '', '译文由Claude翻译，尚未经母语者校对。');
 // 비자, 의료, 법, 돈에 관한 안내. 결정하기 전에 공식 페이지를 보라는 말이 늘 붙는다 (검사 tests/cards.mjs가 공식 주소와 전화가 있는지 본다)
@@ -1851,6 +1887,7 @@ function blocks(list) {
     if (k === 'link') { let r = p.lastChild; if (!r || !r.classList.contains('row')) p.append(r = el('div', 'row')); const q = el('button', '', tri(...a)); q.onclick = () => visit(b); r.append(q); }
     if (k === 'tel') { const r = el('div', 'row'); a.forEach(([n, w]) => { const q = el('a', 'abtn', n + ' ' + tri(...w)); q.href = 'tel:' + n.replace(/-/g, ''); r.append(q); }); p.append(r); }
     if (k === 'url') { let r = p.lastChild; if (!r || !r.classList.contains('row')) p.append(r = el('div', 'row')); const q = el('a', 'abtn', tri(...a)); q.href = b; q.target = '_blank'; q.rel = 'noopener'; r.append(q); }
+    if (k === 'partner' && Array.isArray(PARTNER[a]) && /^https:/.test(PARTNER[a][0])) { const r = el('div', 'row'); r.append(partnerBtn(a)); p.append(r); }   // only when settings.js holds a real https link for this slot
   }
   return p;
 }
@@ -1942,7 +1979,7 @@ function drawCards() {
 }
 // The same six situations as on the homepage, so that a word learned there works here too. For people who live here, home comes first
 const SITS = [[['I just arrived','막 도착했어요','我刚到韩国'],'travel-entry travel-rules travel-sim travel-card travel-cash travel-talk travel-wear'],[['Move around','이동하기','出行'],'travel-maps travel-taxi travel-train living-drive'],[['Eat and pay','먹고 결제하기','吃饭和付款'],'travel-deliv travel-wait travel-solo travel-shop travel-oliveyoung'],
-  [['Live at home','집에서 살기','居家生活'],'living-arc living-home living-movein living-buttons living-utility living-money living-pass living-tax living-leave living-kids living-pals'],[['Study or work','공부하거나 일하기','学习或工作'],'living-study living-work'],[['Health and safety','건강과 안전','健康和安全'],'living-med living-scam']];
+  [['Live at home','집에서 살기','居家生活'],'living-arc living-home living-movein living-buttons living-utility living-money living-pass living-tax living-leave living-kids living-pals living-essentials'],[['Study or work','공부하거나 일하기','学习或工作'],'living-study living-work'],[['Health and safety','건강과 안전','健康和安全'],'living-med living-scam']];
 function grouped(list, kind, name) {
   const body = x => withShare(blocks(x.b), kind + '-' + x.id, tri(...x.n)), own = (kind === 'living' ? [...SITS.slice(3), ...SITS.slice(0, 3)] : SITS).map(([n, ids]) => [n, ids.split(' ').map(i => list.find(x => kind + '-' + x.id === i)).filter(Boolean)]).filter(q => q[1].length), rest = list.filter(x => !own.some(q => q[1].includes(x)));
   return [...(rest.length ? [openList(rest, name, body)] : []), ...own.flatMap(([n, l]) => [el('h3', 'gsit', tri(...n)), openList(l, name, body)])];
@@ -2046,6 +2083,7 @@ const KEYS = {
   rail:'metro subway line station map timetable last train first train transfer way finder 노선도 시간표 막차 첫차 환승 역 길찾기 线路图 时刻表 末班车 首班车', air:'incheon airport arex bus limousine terminal flight t1 t2 공항버스 공항철도 터미널 비행기 机场 大巴 航站楼',
   trash:'garbage recycling bag bin waste sofa 분리수거 종량제 봉투 재활용 음식물 가구 스티커 垃圾 分类 垃圾袋', cards:'vegan vegetarian halal allergy spicy staff show pharmacy medicine cold fever prescription taxi trunk kiosk receipt bag heat top up boiler leak check 비건 채식 할랄 알레르기 못 먹어요 약국 감기 처방전 택시 트렁크 영수증 봉투 데워 키오스크 보일러 누수 素食 清真 过敏 药房 感冒 处方 出租车 后备箱 小票 袋子 加热 锅炉 漏水',
   buttons:'buttons kiosk keypad boiler panel trash bag food waste card cash takeout here cancel 전원 난방 온돌 실내 온수 외출 일반쓰레기 음식물쓰레기 카드결제 현금 포장 매장 취소 버튼 按钮 锅炉 地暖 垃圾袋 刷卡 打包 取消',
+  essentials:'coupang partners first home essentials plug adapter converter multi adapter power strip extension router wifi internet bedding mattress electric blanket water filter purifier cartridge bottled water delivery trash bag recycling bin detergent laundry electric kettle tableware dishes dehumidifier humidifier luggage scale 쿠팡 파트너스 정착 필수품 변환 플러그 멀티탭 공유기 침구세트 전기장판 정수기 필터 생수 종량제봉투 분리수거함 세탁세제 전기포트 식기세트 제습제 가습기 캐리어 저울 必需品 转换插头 插线板 路由器 床上用品 电热毯 净水器 矿泉水 垃圾袋 分类 洗衣液 电热水瓶 餐具 除湿 加湿器 行李秤',
   oliveyoung:'olive young oliveyoung cosmetics k-beauty kbeauty skincare serum cream mask sunscreen makeup cleansing cushion weekly picks bestseller tax refund store finder myeongdong hongdae seongsu gangnam busan daegu daejeon gwangju jeju 올리브영 화장품 코스메틱 K-뷰티 세럼 크림 마스크팩 선크림 메이크업 클렌징 쿠션 주간 추천 베스트셀러 세금 환급 면세 매장 찾기 명동 홍대 성수 강남 化妆品 护肤 精华 面霜 面膜 防晒 彩妆 洁面 气垫 推荐 排行 退税 门店 明洞 弘大 圣水 江南', tr:'translate papago 번역 통역 翻译',
   wx:'weather temperature rain snow cold hot forecast 날씨 기온 비 눈 추위 더위 일기예보 天气 温度 下雨 下雪', join:'sign up login google register account join member 가입 로그인 회원가입 구글 계정 登录 注册 加入 会员', badge:'badge role 뱃지 배지 역할 호패 徽章', guidelines:'guidelines rules about 규칙 이용 규칙 소개 守则 规定'
 };

@@ -300,11 +300,12 @@ test('first home essentials: the operational Coupang Partners links sit in the s
   assert.ok(part.includes(EN), 'the English disclosure');
   assert.match(part, /b:\[\n\s*\['disc',\[/, 'the disclosure is the first block, right under the title');
   assert.doesNotMatch(part, /no Coupang Partners links are connected/i, 'the old placeholder must be gone');
-  for (const w of ['변환 플러그', '멀티탭', '공유기', '침구세트', '정수기 필터', '종량제봉투', '세탁세제', '식기세트', '제습제', '캐리어 저울']) assert.ok(part.includes(w), w);
+  for (const w of ['변환 플러그', '멀티탭', '공유기', '침구세트', '정수기 필터', '종량제봉투', '세탁세제', '식기세트', '제습제', '캐리어 저울', '이사가방', '온풍기', '벽 콘센트에 직접 꽂고', '외출하거나 잘 때는 반드시 끄세요']) assert.ok(part.includes(w), w);
+  assert.ok(part.includes('plug it straight into a wall outlet, not a power strip, and turn it off when you go out or sleep'), 'the heater safety line on English screens');
   assert.doesNotMatch(part, /₩|US\$|\d[\d,]*\s*(?:원|won)\b/i, 'no price is written in the guide');
   assert.doesNotMatch(part, /https?:\/\//, 'no link is put in the text: the real links live in settings.js');
   const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); const P = w.INK_SET.partners, slots = [...part.matchAll(/\['partner','(\w+)'\]/g)].map(m => m[1]);
-  assert.equal(slots.length, 10);
+  assert.equal(slots.length, 12);
   for (const s of slots) assert.ok(Object.hasOwn(P, s), s);
   const pairs = k => { const v = P[k]; return v === '' ? [] : Array.isArray(v[0]) ? v : [v]; };
   // each link is in the slot whose product it is (product names checked 2026-12-29); invented links are nowhere
@@ -314,14 +315,17 @@ test('first home essentials: the operational Coupang Partners links sit in the s
     ess_router: [['https://link.coupang.com/a/jSlPnIqzym', 'Wi-Fi router on Coupang']],
     ess_water: [['https://link.coupang.com/a/jSlZ8QwgH6', 'Bottled water on Coupang'], ['https://link.coupang.com/a/jSl1drUOIK', 'Faucet filter on Coupang']],
     ess_laundry: [['https://link.coupang.com/a/jSl2VGwTdI', 'Laundry capsules on Coupang'], ['https://link.coupang.com/a/jSl3Ld8Zz2', 'Liquid detergent on Coupang'], ['https://link.coupang.com/a/jSl56tJXWe', 'Fabric softener on Coupang']],
+    ess_moving: [['https://link.coupang.com/a/jSmelyH6yW', 'Moving bag on Coupang']],
+    ess_heater: [['https://link.coupang.com/a/jSlWSlm11g', 'Heater on Coupang']],
   };
   const sent = [];
   for (const k of Object.keys(P).filter(k => k.startsWith('ess_'))) {
     const list = pairs(k); for (const [u, label] of list) { assert.match(u, /^https:\/\/link\.coupang\.com\/a\/[A-Za-z0-9]+$/, k); assert.ok(label.includes('Coupang') && label.length <= 32, `${k}: ${label}`); sent.push(u); }
     if (expect[k]) assert.deepEqual(JSON.parse(JSON.stringify(list)), expect[k], k); else assert.deepEqual(list, [], `${k} has no matching product among the links sent, so it stays empty`);
   }
-  assert.equal(new Set(sent).size, sent.length, 'no link is used twice'); assert.equal(sent.length, 8);
-  for (const u of ['jSlWSlm11g', 'jSl7EttXDE', 'jSmelyH6yW']) assert.ok(!read('settings.js').includes(u), `left over with no matching slot: ${u}`);
+  assert.equal(new Set(sent).size, sent.length, 'no link is used twice'); assert.equal(sent.length, 10);
+  assert.ok(!read('settings.js').includes('jSl7EttXDE'), 'the ramen set was left out: it does not fit the first home essentials guide');
+  for (const w of ['ess_moving', 'ess_heater']) assert.ok(read('settings.js').includes(w), w);
   assert.match(app, /a\.rel = 'sponsored noopener'/, 'every partner button is marked as sponsored');
   assert.match(app, /ko\.textContent = a\[1\]/, 'other language screens show the official Korean sentence too');
   assert.match(app, /Array\.isArray\(p\[0\]\) \? p : \[p\]/, 'a slot may hold several links');

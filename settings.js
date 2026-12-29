@@ -28,7 +28,7 @@ window.INK_SET = {
     // 4-2. 한국 정착 첫 필수품(app/#living-essentials) 카테고리별 제휴 링크 자리예요. 2026-12-29에 사용자가 보낸 쿠팡 파트너스 링크를 실제 상품과 맞는 칸에 넣었어요.
     //   넣는 법: ["https로 시작하는 쿠팡 파트너스 단축 주소", "버튼에 보일 짧은 영어 글자"] 예: ["https://link.coupang.com/a/…", "Plug adapter on Coupang"]
     //   한 칸에 상품이 여러 개면 [[주소, 글자], [주소, 글자]]처럼 두 겹으로 넣으세요(버튼이 여러 개 나와요). 비워 두면 앱에 버튼이 보이지 않고, 넣으면 그 항목 아래에 "제휴" 표시가 붙은 버튼이 나와요.
-    //   아직 맞는 상품이 없어 비어 있는 칸: ess_bedding(4)·ess_trash(6)·ess_kitchen(8)·ess_air(9)·ess_scale(10).
+    //   아직 맞는 상품이 없어 비어 있는 칸: ess_bedding(4)·ess_trash(6)·ess_kitchen(8)·ess_air(9)·ess_scale(10). 링크가 있어서 채운 칸: ess_plug(1)·ess_strip(2)·ess_router(3)·ess_water(5)·ess_laundry(7)·ess_moving(11)·ess_heater(12).
     ess_plug:    ["https://link.coupang.com/a/jSlvmSnsaG", "Plug adapter on Coupang"],   // 1. 220V 변환 플러그·멀티 어댑터 — 에너자이저 GaN 5포트 멀티 어댑터
     ess_strip:   ["https://link.coupang.com/a/jSlNj8GZ7k", "Power strip on Coupang"],   // 2. 멀티탭 — 현대일렉트릭 개별 과부하차단 콘센트 멀티탭 6구
     ess_router:  ["https://link.coupang.com/a/jSlPnIqzym", "Wi-Fi router on Coupang"],   // 3. 공유기 — 티피링크 Archer AX12 Wi-Fi 6 공유기
@@ -38,7 +38,9 @@ window.INK_SET = {
     ess_laundry: [["https://link.coupang.com/a/jSl2VGwTdI", "Laundry capsules on Coupang"], ["https://link.coupang.com/a/jSl3Ld8Zz2", "Liquid detergent on Coupang"], ["https://link.coupang.com/a/jSl56tJXWe", "Fabric softener on Coupang"]],   // 7. 세탁세제·섬유유연제 — 허글리 캡슐세탁세제, 터치 액체세제, 다우니 섬유유연제
     ess_kitchen: "",   // 8. 기본 식기·전기포트 — 받은 링크 중 맞는 상품 없음
     ess_air:     "",   // 9. 제습제·가습기 — 받은 링크 중 맞는 상품 없음
-    ess_scale:   ""    // 10. 캐리어 저울 — 받은 링크 중 맞는 상품 없음
+    ess_scale:   "",   // 10. 캐리어 저울 — 받은 링크 중 맞는 상품 없음
+    ess_moving:  ["https://link.coupang.com/a/jSmelyH6yW", "Moving bag on Coupang"],   // 11. 이사가방·이사박스 — PAPEPIE 90L 방수 폴딩 이사박스 이사가방
+    ess_heater:  ["https://link.coupang.com/a/jSlWSlm11g", "Heater on Coupang"]    // 12. 전기히터·온풍기 — 3000W PTC 전기히터/온풍기 (벽 콘센트에 직접, 외출·수면 시 끄기 안내)
   },
 
   // 4-1. 화면 안에 보이는 진짜 지도. 키를 넣은 회사의 지도 버튼만 홈페이지와 앱에 나옵니다. 비워 두면 안 보입니다.

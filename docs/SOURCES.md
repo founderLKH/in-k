@@ -94,11 +94,13 @@
 
 휴대폰을 마지막에 해지하기, 계좌를 닫기 전에 확인하기, 카드를 두 장 챙기기는 규정이 아니라 생활 조언입니다. 재입국 규정은 사람마다 달라 1345에 묻도록 썼습니다.
 
-## 처음 30일, 등록증 앞뒤, 집 구하기 (`#living-start`, `#living-arc`, `#living-home`, 2026년 12월 28일 확인)
+## 처음 30일, 등록증 앞뒤, 집 구하기 (`#living-start`, `#living-arc`, `#living-home`, 2026년 12월 29일 확인)
 
 | 내용 | 상태 | 출처 |
 | --- | --- | --- |
 | 90일 안에 외국인등록, 이사하면 15일 안에 신고(출입국이나 주민센터), 등록증 35,000원 | 현재 시행 (출입국관리법 제31조, 제36조) | https://www.hikorea.go.kr , https://www.ydp.go.kr/www/contents.do?key=2684 |
+| 하이코리아 방문예약: 2026-12-15부터 회원가입 후 이용, 2026-12-24부터 외국인등록·국내거소신고를 하지 않은 외국인은 온라인 방문예약 일시 중단(재개 시 공지). 예약 없이 관할 출입국관서 방문 가능, 국민인 가족·고용주 명의 예약 가능(가족관계·재직 증명 지참), 기존 예약은 유효. 체류만료일 조회 등 일부 조회는 2026-12-31까지 중단 | 현재 시행 (하이코리아 공지 2026-12-21, 2026-12-24) | https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2048&BBS_SEQ=1&BBS_GB_CD=BS10 , https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2045&BBS_SEQ=1&BBS_GB_CD=BS10 |
+| 하이코리아 개인정보 유출 안내: 2026-12-14·12-19 무단 접근으로 여권번호·국적·생년월일·체류자격·체류기간 만료일이 조회됨. 통보받은 사람은 확인 신청서를 seoulimmigration@korea.kr로 제출. 법무부는 회신 메일에서 링크 클릭·첨부파일 실행·비밀번호·금융정보를 요구하지 않음 | 현재 시행 (하이코리아 공지 2026-12-23, 2026-12-28) | https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2047&BBS_SEQ=1&BBS_GB_CD=BS10 , https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2050&BBS_SEQ=1&BBS_GB_CD=BS10 |
 | 외국인의 등록과 주소 신고는 주민등록, 전입신고와 같은 효력. 확정일자와 함께 보증금을 지켜 줌 | 현재 시행 (출입국관리법 제88조의2, 대법원 2015다254507) | https://www.lawtimes.co.kr/Content/Article?serial=152267 |
 | 선불 유심은 여권, 은행은 여권이나 등록증, 지점마다 다름 | 은행과 통신사마다 다름 | https://studyinkorea.go.kr/ko/life/livingAndHousing.do |
 | 본인인증(PASS)이 등록증 전에는 대부분 안 됨 | 앱의 `본인인증이 안 될 때`와 같은 내용. 공식 문장은 찾지 못함 **[확인 필요]** | 통신사 114 |

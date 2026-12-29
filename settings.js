@@ -25,20 +25,20 @@ window.INK_SET = {
     card:      "",   // 와우패스·나마네 공항 수령
     tour:      "",   // DMZ, 경주, 전주 같은 하루 여행
 
-    // 4-2. 한국 정착 첫 필수품(app/#living-essentials) 카테고리별 제휴 링크 자리예요. 2026-12-29에 사용자가 보낸 쿠팡 파트너스 링크를 실제 상품과 맞는 칸에 넣었어요.
-    //   넣는 법: ["https로 시작하는 쿠팡 파트너스 단축 주소", "버튼에 보일 짧은 영어 글자"] 예: ["https://link.coupang.com/a/…", "Plug adapter on Coupang"]
+    // 4-2. 한국 정착 첫 필수품(app/#living-essentials) 카테고리별 제휴 링크 자리예요. 2026-12-29에 사용자가 보낸 쿠팡 파트너스 링크 10개와 네이버 쇼핑커넥트 링크 6개를 실제 상품과 맞는 칸에 넣었어요. 이제 12개 칸이 모두 차 있어요.
+    //   넣는 법: ["https로 시작하는 제휴 주소", "버튼에 보일 짧은 영어 글자"] 예: ["https://link.coupang.com/a/…", "Plug adapter on Coupang"] · ["https://brandconnect.naver.com/affiliates/…", "Humidifier on Naver"]
     //   한 칸에 상품이 여러 개면 [[주소, 글자], [주소, 글자]]처럼 두 겹으로 넣으세요(버튼이 여러 개 나와요). 비워 두면 앱에 버튼이 보이지 않고, 넣으면 그 항목 아래에 "제휴" 표시가 붙은 버튼이 나와요.
-    //   아직 맞는 상품이 없어 비어 있는 칸: ess_bedding(4)·ess_trash(6)·ess_kitchen(8)·ess_air(9)·ess_scale(10). 링크가 있어서 채운 칸: ess_plug(1)·ess_strip(2)·ess_router(3)·ess_water(5)·ess_laundry(7)·ess_moving(11)·ess_heater(12).
+    //   채운 칸: ess_plug(1)·ess_strip(2)·ess_router(3)·ess_bedding(4, 2개)·ess_water(5, 2개)·ess_trash(6)·ess_laundry(7, 3개)·ess_kitchen(8)·ess_air(9)·ess_scale(10)·ess_moving(11)·ess_heater(12). 12칸 모두 채워져 버튼은 16개(쿠팡 파트너스 10개 + 네이버 쇼핑커넥트 6개)예요.
     ess_plug:    ["https://link.coupang.com/a/jSlvmSnsaG", "Plug adapter on Coupang"],   // 1. 220V 변환 플러그·멀티 어댑터 — 에너자이저 GaN 5포트 멀티 어댑터
     ess_strip:   ["https://link.coupang.com/a/jSlNj8GZ7k", "Power strip on Coupang"],   // 2. 멀티탭 — 현대일렉트릭 개별 과부하차단 콘센트 멀티탭 6구
     ess_router:  ["https://link.coupang.com/a/jSlPnIqzym", "Wi-Fi router on Coupang"],   // 3. 공유기 — 티피링크 Archer AX12 Wi-Fi 6 공유기
-    ess_bedding: "",   // 4. 침구 세트·전기장판 — 받은 링크 중 맞는 상품 없음
+    ess_bedding: [["https://brandconnect.naver.com/affiliates/1033191838153408?channelProductNo=5503089642&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAAFIAnvqCGuG6MRbppY", "Comforter set on Naver"], ["https://brandconnect.naver.com/affiliates/1033191949830880?channelProductNo=12554272168&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAALsSv2ocO0_o4r62S0", "Heated mat on Naver"]],   // 4. 침구 세트·전기장판 — 헬로우슬립 사계절 항균 옥수수솜 차렵이불 SS, 한일의료기 탄소매트 전기매트 1인용 전기요 싱글 (네이버 쇼핑커넥트)
     ess_water:   [["https://link.coupang.com/a/jSlZ8QwgH6", "Bottled water on Coupang"], ["https://link.coupang.com/a/jSl1drUOIK", "Faucet filter on Coupang"]],   // 5. 정수기 필터·생수 — 보헤나 해양심층수 500ml 20개, 디위닉 수도꼭지 필터 세면대 필터수전
-    ess_trash:   "",   // 6. 종량제봉투·분리수거함 — 받은 링크 중 맞는 상품 없음
+    ess_trash:   ["https://brandconnect.naver.com/affiliates/1033191994718496?channelProductNo=13156117638&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAAMQKmyG5CmdUTPTCHk", "Recycling bin on Naver"],   // 6. 종량제봉투·분리수거함 — 종량제 봉투거치대 분리수거함 트롤리 철제 분리수거통 (네이버 쇼핑커넥트)
     ess_laundry: [["https://link.coupang.com/a/jSl2VGwTdI", "Laundry capsules on Coupang"], ["https://link.coupang.com/a/jSl3Ld8Zz2", "Liquid detergent on Coupang"], ["https://link.coupang.com/a/jSl56tJXWe", "Fabric softener on Coupang"]],   // 7. 세탁세제·섬유유연제 — 허글리 캡슐세탁세제, 터치 액체세제, 다우니 섬유유연제
-    ess_kitchen: "",   // 8. 기본 식기·전기포트 — 받은 링크 중 맞는 상품 없음
-    ess_air:     "",   // 9. 제습제·가습기 — 받은 링크 중 맞는 상품 없음
-    ess_scale:   "",   // 10. 캐리어 저울 — 받은 링크 중 맞는 상품 없음
+    ess_kitchen: ["https://brandconnect.naver.com/affiliates/1033192041798464?channelProductNo=12275648171&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAALbr4arI11Ep_YaDiM", "Electric kettle on Naver"],   // 8. 기본 식기·전기포트 — 테팔 써모 프로텍트 1.5L 전기포트 무선주전자 (네이버 쇼핑커넥트)
+    ess_air:     ["https://brandconnect.naver.com/affiliates/1033192083409888?channelProductNo=10843229255&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAAKGToxHfxm1qtlQIk4", "Humidifier on Naver"],   // 9. 제습제·가습기 — 에어메이드 가열 살균 가습기 아쿠아마린 9002 (네이버 쇼핑커넥트)
+    ess_scale:   ["https://brandconnect.naver.com/affiliates/1033192116210656?channelProductNo=8789327743&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAAIL4n9_GroXyHV_9uQ", "Luggage scale on Naver"],   // 10. 캐리어 저울 — 여행용 캐리어저울 휴대용 기내용 캐리어무게측정기 (네이버 쇼핑커넥트)
     ess_moving:  ["https://link.coupang.com/a/jSmelyH6yW", "Moving bag on Coupang"],   // 11. 이사가방·이사박스 — PAPEPIE 90L 방수 폴딩 이사박스 이사가방
     ess_heater:  ["https://link.coupang.com/a/jSlWSlm11g", "Heater on Coupang"]    // 12. 전기히터·온풍기 — 3000W PTC 전기히터/온풍기 (벽 콘센트에 직접, 외출·수면 시 끄기 안내)
   },

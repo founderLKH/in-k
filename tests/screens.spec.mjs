@@ -596,19 +596,36 @@ test('the app banner on a wide screen leaves room for the weather card, and the 
   await page.setViewportSize({ width: 360, height: 760 }); await page.goto(site + 'app/#today'); const small = await page.evaluate(() => document.querySelector('.scene').getBoundingClientRect().height); expect(small, 'phone banner keeps its height').toBeGreaterThanOrEqual(200); expect(small).toBeLessThanOrEqual(280); await fits(page, 'phone banner');
 });
 
-test('first home essentials: the partner notice is at the top, and a partner button shows only when settings.js holds a real link', async ({ page, site }) => {
-  test.setTimeout(60000);
-  await settings(page, { notice: {}, sns: {}, partners: {}, maps: {} });   // no link is set, as in the real settings.js
-  for (const l of ['en', 'ko', 'ar']) {
+test('first home essentials: the official Coupang Partners disclosure sits right under the title in every language, and the real links are marked partner buttons', async ({ page, site }) => {
+  test.setTimeout(180000);
+  const KO = '* 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+  const EN = 'Disclosure: This page contains Coupang Partners affiliate links. If you buy through these links, we may earn a small commission at no extra cost to you.';
+  const LINKS = { jSlvmSnsaG: 'Plug adapter on Coupang', jSlNj8GZ7k: 'Power strip on Coupang', jSlPnIqzym: 'Wi-Fi router on Coupang', jSlZ8QwgH6: 'Bottled water on Coupang', jSl1drUOIK: 'Faucet filter on Coupang', jSl2VGwTdI: 'Laundry capsules on Coupang', jSl3Ld8Zz2: 'Liquid detergent on Coupang', jSl56tJXWe: 'Fabric softener on Coupang' };
+  for (const l of ['ko', 'en', 'zh', 'ja', 'ar', 'my']) {
     await page.goto(site + 'app/#living-essentials'); await page.selectOption('#lang', l);
     await expect(page.locator('#row-essentials')).toHaveAttribute('aria-expanded', 'true');
-    const first = page.locator('.pane > p').first(); await expect(first).toContainText(l === 'ko' ? '쿠팡 파트너스' : 'Coupang Partners');
-    await expect(first).toBeInViewport(); await expect(page.locator('.pane .pbtn')).toHaveCount(0); await expect(page.locator('.pane h4')).toHaveCount(10);
+    const first = page.locator('.pane > p').first(); await expect(first).toHaveClass(/\bdisc\b/);
+    await expect(first).toBeInViewport(); await expect(first).toContainText(KO);
+    if (l === 'ko') { await expect(first).not.toContainText('Disclosure'); await expect(first.locator('.disc-ko')).toHaveCount(0); }
+    else await expect(first.locator('.disc-ko')).toHaveText(KO);
+    if (l === 'en') await expect(first).toContainText(EN);
+    await expect(page.locator('.pane h4')).toHaveCount(10);
+    await expect(page.locator('.pane .pbtn')).toHaveCount(8);
+    for (const [id, label] of Object.entries(LINKS)) {
+      const a = page.locator(`.pane .pbtn[href="https://link.coupang.com/a/${id}"]`); await expect(a).toHaveCount(1); await expect(a).toContainText(label);
+      await expect(a).toHaveAttribute('rel', 'sponsored noopener'); await expect(a).toHaveAttribute('target', '_blank');
+      await expect(a.locator('small')).toHaveText(l === 'ko' ? '제휴' : l === 'zh' ? '合作' : l === 'en' ? 'Partner' : /\S{2,}/);
+      await expect(a).toBeVisible();
+    }
     await fits(page, `${l} living-essentials`);
   }
-  await settings(page, { notice: {}, sns: {}, partners: { ess_plug: ['https://example.com/plug', 'Plug adapters'] }, maps: {} });
+  // a partner button appears only for a slot settings.js fills; the disclosure text still tells the truth about the page
+  await settings(page, { notice: {}, sns: {}, partners: {}, maps: {} });
   await page.goto(site + 'ko/'); await page.goto(site + 'app/#living-essentials'); await page.selectOption('#lang', 'en');
-  const b = page.locator('.pane .pbtn'); await expect(b).toHaveCount(1); await expect(b).toContainText('Partner');
-  await expect(b).toHaveAttribute('rel', 'sponsored noopener'); await expect(b).toHaveAttribute('href', 'https://example.com/plug');
-  await expect(page.locator('.pane h4').nth(1)).toHaveText('2. Power strip'); await expect(b).toBeVisible();
+  await expect(page.locator('.pane .pbtn')).toHaveCount(0); await expect(page.locator('.pane > p').first()).toContainText('Disclosure: This page contains Coupang Partners affiliate links.');
+  await settings(page, { notice: {}, sns: {}, partners: { ess_strip: [['https://example.com/s1', 'Strip A'], ['https://example.com/s2', 'Strip B']] }, maps: {} });
+  await page.goto(site + 'ko/'); await page.goto(site + 'app/#living-essentials'); await page.selectOption('#lang', 'en');
+  const b2 = page.locator('.pane .pbtn'); await expect(b2).toHaveCount(2); await expect(b2.nth(0)).toContainText('Partner'); await expect(b2.nth(0)).toContainText('Strip A'); await expect(b2.nth(1)).toContainText('Strip B');
+  await expect(b2.nth(0)).toHaveAttribute('rel', 'sponsored noopener'); await expect(b2.nth(0)).toHaveAttribute('href', 'https://example.com/s1');
+  await expect(page.locator('.pane h4').nth(1)).toHaveText('2. Power strip'); await expect(b2.nth(0)).toBeVisible();
 });

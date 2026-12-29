@@ -291,14 +291,16 @@ test('the visitor count and the First week step tell the same story on the homep
   }
 });
 
-test('first home essentials: the operational Coupang Partners links sit in the slots that match their products, the live disclosure is at the top in every language, and the ten Korean search words are there', () => {
-  const EN = 'Disclosure: This page contains Coupang Partners affiliate links. If you buy through these links, we may earn a small commission at no extra cost to you.';
+test('first home essentials: all twelve slots are filled (Coupang Partners 10, Naver Shopping Connect 6), both official Korean disclosures sit at the top in every language, and the twelve Korean search words are there', () => {
+  const EN = 'Disclosure: This page contains Coupang Partners and Naver Shopping Connect affiliate links. If you buy through these links, we may earn a small commission at no extra cost to you.';
   const KO = '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+  const KO2 = '이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.';
   const app = read('app/app.js'), i = app.indexOf("{id:'essentials'"), part = app.slice(i, app.indexOf('\n];', i));
   assert.ok(part.length > 4000, 'the guide is missing');
-  assert.ok(part.includes('* ' + KO), 'the official Korean sentence with the star the operator asked for');
+  assert.ok(part.includes('* ' + KO), 'the official Coupang Korean sentence with the star the operator asked for');
+  assert.ok(part.includes('* ' + KO2), 'the official Naver Shopping Connect Korean sentence with the star the operator asked for');
   assert.ok(part.includes(EN), 'the English disclosure');
-  assert.match(part, /b:\[\n\s*\['disc',\[/, 'the disclosure is the first block, right under the title');
+  assert.match(part, /b:\[\n\s*\['disc',\['Disclosure: This page contains Coupang Partners and Naver Shopping Connect affiliate links/, 'both disclosures are the first block, right under the title');
   assert.doesNotMatch(part, /no Coupang Partners links are connected/i, 'the old placeholder must be gone');
   for (const w of ['변환 플러그', '멀티탭', '공유기', '침구세트', '정수기 필터', '종량제봉투', '세탁세제', '식기세트', '제습제', '캐리어 저울', '이사가방', '온풍기', '벽 콘센트에 직접 꽂고', '외출하거나 잘 때는 반드시 끄세요']) assert.ok(part.includes(w), w);
   assert.ok(part.includes('plug it straight into a wall outlet, not a power strip, and turn it off when you go out or sleep'), 'the heater safety line on English screens');
@@ -313,29 +315,44 @@ test('first home essentials: the operational Coupang Partners links sit in the s
     ess_plug: [['https://link.coupang.com/a/jSlvmSnsaG', 'Plug adapter on Coupang']],
     ess_strip: [['https://link.coupang.com/a/jSlNj8GZ7k', 'Power strip on Coupang']],
     ess_router: [['https://link.coupang.com/a/jSlPnIqzym', 'Wi-Fi router on Coupang']],
+    ess_bedding: [['https://brandconnect.naver.com/affiliates/1033191838153408?channelProductNo=5503089642&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAAFIAnvqCGuG6MRbppY', 'Comforter set on Naver'], ['https://brandconnect.naver.com/affiliates/1033191949830880?channelProductNo=12554272168&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAALsSv2ocO0_o4r62S0', 'Heated mat on Naver']],
     ess_water: [['https://link.coupang.com/a/jSlZ8QwgH6', 'Bottled water on Coupang'], ['https://link.coupang.com/a/jSl1drUOIK', 'Faucet filter on Coupang']],
+    ess_trash: [['https://brandconnect.naver.com/affiliates/1033191994718496?channelProductNo=13156117638&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAAMQKmyG5CmdUTPTCHk', 'Recycling bin on Naver']],
     ess_laundry: [['https://link.coupang.com/a/jSl2VGwTdI', 'Laundry capsules on Coupang'], ['https://link.coupang.com/a/jSl3Ld8Zz2', 'Liquid detergent on Coupang'], ['https://link.coupang.com/a/jSl56tJXWe', 'Fabric softener on Coupang']],
+    ess_kitchen: [['https://brandconnect.naver.com/affiliates/1033192041798464?channelProductNo=12275648171&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAALbr4arI11Ep_YaDiM', 'Electric kettle on Naver']],
+    ess_air: [['https://brandconnect.naver.com/affiliates/1033192083409888?channelProductNo=10843229255&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAAKGToxHfxm1qtlQIk4', 'Humidifier on Naver']],
+    ess_scale: [['https://brandconnect.naver.com/affiliates/1033192116210656?channelProductNo=8789327743&ac=crtshp&cid=1033190270664416&t=AWsznogAA6uuWxF-4AAAAAIL4n9_GroXyHV_9uQ', 'Luggage scale on Naver']],
     ess_moving: [['https://link.coupang.com/a/jSmelyH6yW', 'Moving bag on Coupang']],
     ess_heater: [['https://link.coupang.com/a/jSlWSlm11g', 'Heater on Coupang']],
   };
-  const sent = [];
+  const sent = []; let naver = 0;
   for (const k of Object.keys(P).filter(k => k.startsWith('ess_'))) {
-    const list = pairs(k); for (const [u, label] of list) { assert.match(u, /^https:\/\/link\.coupang\.com\/a\/[A-Za-z0-9]+$/, k); assert.ok(label.includes('Coupang') && label.length <= 32, `${k}: ${label}`); sent.push(u); }
-    if (expect[k]) assert.deepEqual(JSON.parse(JSON.stringify(list)), expect[k], k); else assert.deepEqual(list, [], `${k} has no matching product among the links sent, so it stays empty`);
+    const list = pairs(k); assert.ok(list.length > 0, `${k}: all twelve slots are filled`);
+    for (const [u, label] of list) {
+      if (/^https:\/\/link\.coupang\.com\/a\/[A-Za-z0-9]+$/.test(u)) assert.ok(label.includes('Coupang') && label.length <= 32, `${k}: ${label}`);
+      else { assert.match(u, /^https:\/\/brandconnect\.naver\.com\/affiliates\/\d+\?channelProductNo=\d+&ac=crtshp&cid=1033190270664416&t=[A-Za-z0-9_-]+$/, k); assert.ok(label.includes('Naver') && label.length <= 32, `${k}: ${label}`); naver++; }
+      sent.push(u);
+    }
+    assert.deepEqual(JSON.parse(JSON.stringify(list)), expect[k], k);
   }
-  assert.equal(new Set(sent).size, sent.length, 'no link is used twice'); assert.equal(sent.length, 10);
+  assert.equal(Object.keys(P).filter(k => k.startsWith('ess_')).length, 12);
+  assert.equal(new Set(sent).size, sent.length, 'no link is used twice'); assert.equal(sent.length, 16); assert.equal(naver, 6, 'six Naver Shopping Connect links, ten Coupang Partners links');
   assert.ok(!read('settings.js').includes('jSl7EttXDE'), 'the ramen set was left out: it does not fit the first home essentials guide');
   for (const w of ['ess_moving', 'ess_heater']) assert.ok(read('settings.js').includes(w), w);
   assert.match(app, /a\.rel = 'sponsored noopener'/, 'every partner button is marked as sponsored');
-  assert.match(app, /ko\.textContent = a\[1\]/, 'other language screens show the official Korean sentence too');
+  assert.match(app, /\[a\[1\], a\[3\]\]\.forEach/, 'other language screens show both official Korean sentences too');
   assert.match(app, /Array\.isArray\(p\[0\]\) \? p : \[p\]/, 'a slot may hold several links');
   for (const f of files.filter(f => /^app\/lang\/.*\.json$/.test(f) && f !== 'app/lang/tw.json')) {
-    const d = json(f).d, k = Object.keys(d).find(k => k === EN); assert.ok(k, `${f}: no disclosure translation`); assert.match(d[k], /Coupang Partners/, f); assert.notEqual(d[k], EN, `${f}: must be translated`);
-    assert.ok(!Object.keys(d).some(k => k.startsWith('Disclosure: This page includes')), `${f}: the old translation stays`);
+    const d = json(f).d, k = Object.keys(d).find(k => k === EN); assert.ok(k, `${f}: no disclosure translation`); assert.match(d[k], /Coupang Partners/, f); assert.match(d[k], /Naver Shopping Connect/, f); assert.notEqual(d[k], EN, `${f}: must be translated`);
+    assert.ok(!Object.keys(d).some(k => k.startsWith('Disclosure: This page contains Coupang Partners affiliate')), `${f}: the old Coupang-only translation stays`);
   }
-  const pv = read('privacy.html'); assert.ok(pv.includes('2026년 12월 29일부터 일부 항목에 쿠팡 파트너스 제휴 링크가 연결되어 있어요') && pv.includes('Since 29 December 2026, some items have Coupang Partners affiliate links connected')); assert.doesNotMatch(pv, /no partner link is connected yet|지금은 연결된 제휴 링크가 없어요|មិនទាន់មានតំណភ្ជាប់ដៃគូណាមួយត្រូវបានភ្ជាប់នៅឡើយទេ|မိတ်ဖက်လင့်ခ်တစ်ခုမျှ မချိတ်ဆက်ရသေးပါ/);
-  for (const f of ['privacy.html', 'km/index.html', 'my/index.html']) { const h = read(f); assert.doesNotMatch(h, /no partner link is connected yet|지금은 연결된 제휴 링크가 없어요|មិនទាន់មានតំណភ្ជាប់ដៃគូណាមួយត្រូវបានភ្ជាប់នៅឡើយទេ|မိတ်ဖက်လင့်ခ်တစ်ခုမျှ မချိတ်ဆက်ရသေးပါ/, f); assert.ok(h.includes('2026년 12월 29일부터 일부 항목에 쿠팡 파트너스 제휴 링크가 연결되어 있어요') && h.includes('Since 29 December 2026, some items have Coupang Partners affiliate links connected'), f); }
-  assert.ok(read('privacy.html').includes('ចាប់ពីថ្ងៃទី 29 ខែធ្នូ ឆ្នាំ 2026 មក ធាតុមួយចំនួនមានតំណភ្ជាប់ដៃគូ Coupang Partners ភ្ជាប់រួចហើយ') && read('km/index.html').includes('ចាប់ពីថ្ងៃទី 29 ខែធ្នូ ឆ្នាំ 2026 មក ធាតុមួយចំនួនមានតំណភ្ជាប់ដៃគូ Coupang Partners ភ្ជាប់រួចហើយ'), 'km disclosure');
-  assert.ok(read('privacy.html').includes('2026 ခုနှစ် ဒီဇင်ဘာ 29 ရက်မှစ၍ အချို့အချက်များတွင် Coupang Partners မိတ်ဖက်လင့်ခ်များ ချိတ်ဆက်ထားပါသည်။') && read('my/index.html').includes('2026 ခုနှစ် ဒီဇင်ဘာ 29 ရက်မှစ၍ အချို့အချက်များတွင် Coupang Partners မိတ်ဖက်လင့်ခ်များ ချိတ်ဆက်ထားပါသည်။'), 'my disclosure');
+  const KO_PV = '2026년 12월 29일부터 일부 항목에 쿠팡 파트너스와 네이버 쇼핑 커넥트(Naver Shopping Connect) 제휴 링크가 연결되어 있어요';
+  const EN_PV = 'Since 29 December 2026, some items have Coupang Partners and Naver Shopping Connect affiliate links connected';
+  const KM_PV = 'ចាប់ពីថ្ងៃទី 29 ខែធ្នូ ឆ្នាំ 2026 មក ធាតុមួយចំនួនមានតំណភ្ជាប់ដៃគូ Coupang Partners និង Naver Shopping Connect ភ្ជាប់រួចហើយ។';
+  const MY_PV = '2026 ခုနှစ် ဒီဇင်ဘာ 29 ရက်မှစ၍ အချို့အချက်များတွင် Coupang Partners နှင့် Naver Shopping Connect မိတ်ဖက်လင့်ခ်များ ချိတ်ဆက်ထားပါသည်။';
+  const pv = read('privacy.html'); assert.ok(pv.includes(KO_PV) && pv.includes(EN_PV)); assert.doesNotMatch(pv, /no partner link is connected yet|지금은 연결된 제휴 링크가 없어요|មិនទាន់មានតំណភ្ជាប់ដៃគូណាមួយត្រូវបានភ្ជាប់នៅឡើយទេ|မိတ်ဖက်လင့်ခ်တစ်ခုမျှ မချိတ်ဆက်ရသေးပါ/);
+  for (const f of ['privacy.html', 'km/index.html', 'my/index.html']) { const h = read(f); assert.ok(h.includes(KO_PV) && h.includes(EN_PV), f); }
+  assert.ok(read('privacy.html').includes(KM_PV) && read('km/index.html').includes(KM_PV), 'km disclosure');
+  assert.ok(read('privacy.html').includes(MY_PV) && read('my/index.html').includes(MY_PV), 'my disclosure');
   assert.match(read('essentials/index.html'), /location\.replace\('\.\.\/app\/#living-essentials'\)/);
 });

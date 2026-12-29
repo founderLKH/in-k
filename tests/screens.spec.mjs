@@ -600,7 +600,7 @@ test('first home essentials: the official Coupang Partners disclosure sits right
   test.setTimeout(180000);
   const KO = '* 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
   const EN = 'Disclosure: This page contains Coupang Partners affiliate links. If you buy through these links, we may earn a small commission at no extra cost to you.';
-  const LINKS = { jSlvmSnsaG: 'Plug adapter on Coupang', jSlNj8GZ7k: 'Power strip on Coupang', jSlPnIqzym: 'Wi-Fi router on Coupang', jSlZ8QwgH6: 'Bottled water on Coupang', jSl1drUOIK: 'Faucet filter on Coupang', jSl2VGwTdI: 'Laundry capsules on Coupang', jSl3Ld8Zz2: 'Liquid detergent on Coupang', jSl56tJXWe: 'Fabric softener on Coupang' };
+  const LINKS = { jSlvmSnsaG: 'Plug adapter on Coupang', jSlNj8GZ7k: 'Power strip on Coupang', jSlPnIqzym: 'Wi-Fi router on Coupang', jSlZ8QwgH6: 'Bottled water on Coupang', jSl1drUOIK: 'Faucet filter on Coupang', jSl2VGwTdI: 'Laundry capsules on Coupang', jSl3Ld8Zz2: 'Liquid detergent on Coupang', jSl56tJXWe: 'Fabric softener on Coupang', jSmelyH6yW: 'Moving bag on Coupang', jSlWSlm11g: 'Heater on Coupang' };
   for (const l of ['ko', 'en', 'zh', 'ja', 'ar', 'my']) {
     await page.goto(site + 'app/#living-essentials'); await page.selectOption('#lang', l);
     await expect(page.locator('#row-essentials')).toHaveAttribute('aria-expanded', 'true');
@@ -609,8 +609,9 @@ test('first home essentials: the official Coupang Partners disclosure sits right
     if (l === 'ko') { await expect(first).not.toContainText('Disclosure'); await expect(first.locator('.disc-ko')).toHaveCount(0); }
     else await expect(first.locator('.disc-ko')).toHaveText(KO);
     if (l === 'en') await expect(first).toContainText(EN);
-    await expect(page.locator('.pane h4')).toHaveCount(10);
-    await expect(page.locator('.pane .pbtn')).toHaveCount(8);
+    await expect(page.locator('.pane h4')).toHaveCount(12);
+    await expect(page.locator('.pane .pbtn')).toHaveCount(10);
+    await expect(page.locator('.pane')).toContainText(l === 'ko' ? '벽 콘센트에 직접 꽂고' : l === 'zh' ? '请直接插在墙上插座' : l === 'ja' ? '壁のコンセントに直接差し込み' : l === 'ar' ? 'مقبس الحائط' : l === 'my' ? 'နံရံပလပ်ပေါက်' : 'wall outlet, not a power strip');
     for (const [id, label] of Object.entries(LINKS)) {
       const a = page.locator(`.pane .pbtn[href="https://link.coupang.com/a/${id}"]`); await expect(a).toHaveCount(1); await expect(a).toContainText(label);
       await expect(a).toHaveAttribute('rel', 'sponsored noopener'); await expect(a).toHaveAttribute('target', '_blank');

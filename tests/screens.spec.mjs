@@ -552,7 +552,7 @@ test('the community sits inside My page, is not a tab in the bottom bar, and its
   await page.goto(site + 'app/#today'); await page.selectOption('#lang', 'en');
   await expect(page.locator('#nav button')).toHaveCount(4); await expect(page.locator('#nav')).not.toContainText('Community');
   await page.locator('#nav button', { hasText: 'My page' }).click(); await expect(page.locator('#haru')).toBeVisible();
-  const row = page.locator('#sets li button').last(); await expect(row).toContainText('Community'); await expect(row).toContainText('Opening soon');
+  const row = page.locator('#sets li button').last(); await expect(row).toContainText('Community'); await expect(row).toContainText('Coming soon');
   await row.click(); await expect(page.locator('#club')).toBeVisible(); await expect(page).toHaveURL(/#club$/); await expect(page.locator('#cchips button').first()).toBeVisible();
   await expect(page.locator('#nav button[aria-current=page]')).toHaveText('My page');
   await page.goBack(); await expect(page.locator('#haru')).toBeVisible();

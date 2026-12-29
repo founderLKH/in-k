@@ -25,20 +25,20 @@ window.INK_SET = {
     card:      "",   // 와우패스·나마네 공항 수령
     tour:      "",   // DMZ, 경주, 전주 같은 하루 여행
 
-    // 4-2. 한국 정착 첫 필수품(app/#living-essentials) 카테고리별 제휴 링크 자리예요. 지금은 모두 비어 있어요.
-    //   쿠팡 파트너스 가입·승인 뒤 link.coupang.com 단축 주소와 버튼 글자를 넣으세요. 예: ["https://link.coupang.com/a/…", "Plug adapters"]
-    //   비워 두면 앱에 버튼이 보이지 않고, 넣으면 그 항목 아래에 "제휴" 표시가 붙은 버튼이 나와요.
-    //   비어 있는 동안에는 안내 첫 줄이 "아직 제휴 링크가 연결되지 않았어요"라고만 적어요.
-    ess_plug:    "",   // 1. 220V 변환 플러그·멀티 어댑터
-    ess_strip:   "",   // 2. 멀티탭
-    ess_router:  "",   // 3. 공유기
-    ess_bedding: "",   // 4. 침구 세트·전기장판
-    ess_water:   "",   // 5. 정수기 필터·생수
-    ess_trash:   "",   // 6. 종량제봉투·분리수거함
-    ess_laundry: "",   // 7. 세탁세제·섬유유연제
-    ess_kitchen: "",   // 8. 기본 식기·전기포트
-    ess_air:     "",   // 9. 제습제·가습기
-    ess_scale:   ""    // 10. 캐리어 저울
+    // 4-2. 한국 정착 첫 필수품(app/#living-essentials) 카테고리별 제휴 링크 자리예요. 2026-12-29에 사용자가 보낸 쿠팡 파트너스 링크를 실제 상품과 맞는 칸에 넣었어요.
+    //   넣는 법: ["https로 시작하는 쿠팡 파트너스 단축 주소", "버튼에 보일 짧은 영어 글자"] 예: ["https://link.coupang.com/a/…", "Plug adapter on Coupang"]
+    //   한 칸에 상품이 여러 개면 [[주소, 글자], [주소, 글자]]처럼 두 겹으로 넣으세요(버튼이 여러 개 나와요). 비워 두면 앱에 버튼이 보이지 않고, 넣으면 그 항목 아래에 "제휴" 표시가 붙은 버튼이 나와요.
+    //   아직 맞는 상품이 없어 비어 있는 칸: ess_bedding(4)·ess_trash(6)·ess_kitchen(8)·ess_air(9)·ess_scale(10).
+    ess_plug:    ["https://link.coupang.com/a/jSlvmSnsaG", "Plug adapter on Coupang"],   // 1. 220V 변환 플러그·멀티 어댑터 — 에너자이저 GaN 5포트 멀티 어댑터
+    ess_strip:   ["https://link.coupang.com/a/jSlNj8GZ7k", "Power strip on Coupang"],   // 2. 멀티탭 — 현대일렉트릭 개별 과부하차단 콘센트 멀티탭 6구
+    ess_router:  ["https://link.coupang.com/a/jSlPnIqzym", "Wi-Fi router on Coupang"],   // 3. 공유기 — 티피링크 Archer AX12 Wi-Fi 6 공유기
+    ess_bedding: "",   // 4. 침구 세트·전기장판 — 받은 링크 중 맞는 상품 없음
+    ess_water:   [["https://link.coupang.com/a/jSlZ8QwgH6", "Bottled water on Coupang"], ["https://link.coupang.com/a/jSl1drUOIK", "Faucet filter on Coupang"]],   // 5. 정수기 필터·생수 — 보헤나 해양심층수 500ml 20개, 디위닉 수도꼭지 필터 세면대 필터수전
+    ess_trash:   "",   // 6. 종량제봉투·분리수거함 — 받은 링크 중 맞는 상품 없음
+    ess_laundry: [["https://link.coupang.com/a/jSl2VGwTdI", "Laundry capsules on Coupang"], ["https://link.coupang.com/a/jSl3Ld8Zz2", "Liquid detergent on Coupang"], ["https://link.coupang.com/a/jSl56tJXWe", "Fabric softener on Coupang"]],   // 7. 세탁세제·섬유유연제 — 허글리 캡슐세탁세제, 터치 액체세제, 다우니 섬유유연제
+    ess_kitchen: "",   // 8. 기본 식기·전기포트 — 받은 링크 중 맞는 상품 없음
+    ess_air:     "",   // 9. 제습제·가습기 — 받은 링크 중 맞는 상품 없음
+    ess_scale:   ""    // 10. 캐리어 저울 — 받은 링크 중 맞는 상품 없음
   },
 
   // 4-1. 화면 안에 보이는 진짜 지도. 키를 넣은 회사의 지도 버튼만 홈페이지와 앱에 나옵니다. 비워 두면 안 보입니다.

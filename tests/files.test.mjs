@@ -21,7 +21,8 @@ test('settings.js: the operator can edit it safely', () => {
   const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); const s = w.INK_SET; assert.ok(s, 'INK_SET is missing');
   const web = (v, what) => assert.ok(v === '' || /^https:\/\/\S+$/.test(v), `${what} must start with https:// or be empty, but is "${v}"`);
   web(s.notice.link, 'notice link'); web(s.group, 'group'); web(s.mail, 'mail'); web(s.visits || '', 'visits'); for (const k in s.sns) web(s.sns[k], k); assert.deepEqual(Object.keys(s.maps), ['naver', 'kakao', 'tmap']); for (const k in s.maps) assert.ok(s.maps[k] === '' || /^[\w-]{6,80}$/.test(s.maps[k]), `the ${k} map key is only letters and numbers`);
-  for (const k in s.partners) if (s.partners[k] !== '') { assert.ok(Array.isArray(s.partners[k]) && s.partners[k].length === 2 && s.partners[k][1], `partner ${k} needs [address, words]`); web(s.partners[k][0], `partner ${k}`); }
+  const pair = p => Array.isArray(p) && p.length === 2 && typeof p[0] === 'string' && typeof p[1] === 'string' && p[1].trim().length > 0 && /^https:\/\/\S+$/.test(p[0]);
+  for (const k in s.partners) { const v = s.partners[k]; if (v === '') continue; const list = Array.isArray(v) && Array.isArray(v[0]) ? v : [v]; assert.ok(list.length && list.every(pair), `partner ${k} needs [address, words] or a list of those`); }
 });
 
 test('weather.json: complete and believable', () => {
@@ -290,17 +291,47 @@ test('the visitor count and the First week step tell the same story on the homep
   }
 });
 
-test('first home essentials: the partner notice tells the truth, the ten Korean search words are there, and no link is faked', () => {
+test('first home essentials: the operational Coupang Partners links sit in the slots that match their products, the live disclosure is at the top in every language, and the ten Korean search words are there', () => {
+  const EN = 'Disclosure: This page contains Coupang Partners affiliate links. If you buy through these links, we may earn a small commission at no extra cost to you.';
+  const KO = '이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
   const app = read('app/app.js'), i = app.indexOf("{id:'essentials'"), part = app.slice(i, app.indexOf('\n];', i));
   assert.ok(part.length > 4000, 'the guide is missing');
-  assert.ok(part.includes('이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.'), 'the official Korean sentence');
-  assert.match(part, /no Coupang Partners links are connected on this page yet/, 'it must say that nothing is connected yet');
+  assert.ok(part.includes('* ' + KO), 'the official Korean sentence with the star the operator asked for');
+  assert.ok(part.includes(EN), 'the English disclosure');
+  assert.match(part, /b:\[\n\s*\['disc',\[/, 'the disclosure is the first block, right under the title');
+  assert.doesNotMatch(part, /no Coupang Partners links are connected/i, 'the old placeholder must be gone');
   for (const w of ['변환 플러그', '멀티탭', '공유기', '침구세트', '정수기 필터', '종량제봉투', '세탁세제', '식기세트', '제습제', '캐리어 저울']) assert.ok(part.includes(w), w);
-  assert.doesNotMatch(part, /https?:\/\//, 'no partner link is connected yet, and none is faked');
-  const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); const slots = [...part.matchAll(/\['partner','(\w+)'\]/g)].map(m => m[1]);
+  assert.doesNotMatch(part, /₩|US\$|\d[\d,]*\s*(?:원|won)\b/i, 'no price is written in the guide');
+  assert.doesNotMatch(part, /https?:\/\//, 'no link is put in the text: the real links live in settings.js');
+  const w = {}; vm.runInNewContext(read('settings.js'), { window: w }); const P = w.INK_SET.partners, slots = [...part.matchAll(/\['partner','(\w+)'\]/g)].map(m => m[1]);
   assert.equal(slots.length, 10);
-  for (const s of slots) assert.ok(Object.hasOwn(w.INK_SET.partners, s), s);
-  for (const k of Object.keys(w.INK_SET.partners).filter(k => k.startsWith('ess_'))) assert.equal(w.INK_SET.partners[k], '', `${k} stays empty until a real link goes in`);
-  for (const f of files.filter(f => /^app\/lang\/.*\.json$/.test(f) && f !== 'app/lang/tw.json')) { const d = json(f).d, k = Object.keys(d).find(k => k.startsWith('Coupang Partners notice:')); assert.ok(k, `${f}: no partner notice`); assert.match(d[k], /Coupang Partners/, f); }
+  for (const s of slots) assert.ok(Object.hasOwn(P, s), s);
+  const pairs = k => { const v = P[k]; return v === '' ? [] : Array.isArray(v[0]) ? v : [v]; };
+  // each link is in the slot whose product it is (product names checked 2026-12-29); invented links are nowhere
+  const expect = {
+    ess_plug: [['https://link.coupang.com/a/jSlvmSnsaG', 'Plug adapter on Coupang']],
+    ess_strip: [['https://link.coupang.com/a/jSlNj8GZ7k', 'Power strip on Coupang']],
+    ess_router: [['https://link.coupang.com/a/jSlPnIqzym', 'Wi-Fi router on Coupang']],
+    ess_water: [['https://link.coupang.com/a/jSlZ8QwgH6', 'Bottled water on Coupang'], ['https://link.coupang.com/a/jSl1drUOIK', 'Faucet filter on Coupang']],
+    ess_laundry: [['https://link.coupang.com/a/jSl2VGwTdI', 'Laundry capsules on Coupang'], ['https://link.coupang.com/a/jSl3Ld8Zz2', 'Liquid detergent on Coupang'], ['https://link.coupang.com/a/jSl56tJXWe', 'Fabric softener on Coupang']],
+  };
+  const sent = [];
+  for (const k of Object.keys(P).filter(k => k.startsWith('ess_'))) {
+    const list = pairs(k); for (const [u, label] of list) { assert.match(u, /^https:\/\/link\.coupang\.com\/a\/[A-Za-z0-9]+$/, k); assert.ok(label.includes('Coupang') && label.length <= 32, `${k}: ${label}`); sent.push(u); }
+    if (expect[k]) assert.deepEqual(JSON.parse(JSON.stringify(list)), expect[k], k); else assert.deepEqual(list, [], `${k} has no matching product among the links sent, so it stays empty`);
+  }
+  assert.equal(new Set(sent).size, sent.length, 'no link is used twice'); assert.equal(sent.length, 8);
+  for (const u of ['jSlWSlm11g', 'jSl7EttXDE', 'jSmelyH6yW']) assert.ok(!read('settings.js').includes(u), `left over with no matching slot: ${u}`);
+  assert.match(app, /a\.rel = 'sponsored noopener'/, 'every partner button is marked as sponsored');
+  assert.match(app, /ko\.textContent = a\[1\]/, 'other language screens show the official Korean sentence too');
+  assert.match(app, /Array\.isArray\(p\[0\]\) \? p : \[p\]/, 'a slot may hold several links');
+  for (const f of files.filter(f => /^app\/lang\/.*\.json$/.test(f) && f !== 'app/lang/tw.json')) {
+    const d = json(f).d, k = Object.keys(d).find(k => k === EN); assert.ok(k, `${f}: no disclosure translation`); assert.match(d[k], /Coupang Partners/, f); assert.notEqual(d[k], EN, `${f}: must be translated`);
+    assert.ok(!Object.keys(d).some(k => k.startsWith('Disclosure: This page includes')), `${f}: the old translation stays`);
+  }
+  const pv = read('privacy.html'); assert.ok(pv.includes('2026년 12월 29일부터 일부 항목에 쿠팡 파트너스 제휴 링크가 연결되어 있어요') && pv.includes('Since 29 December 2026, some items have Coupang Partners affiliate links connected')); assert.doesNotMatch(pv, /no partner link is connected yet|지금은 연결된 제휴 링크가 없어요|មិនទាន់មានតំណភ្ជាប់ដៃគូណាមួយត្រូវបានភ្ជាប់នៅឡើយទេ|မိတ်ဖက်လင့်ခ်တစ်ခုမျှ မချိတ်ဆက်ရသေးပါ/);
+  for (const f of ['privacy.html', 'km/index.html', 'my/index.html']) { const h = read(f); assert.doesNotMatch(h, /no partner link is connected yet|지금은 연결된 제휴 링크가 없어요|មិនទាន់មានតំណភ្ជាប់ដៃគូណាមួយត្រូវបានភ្ជាប់នៅឡើយទេ|မိတ်ဖက်လင့်ခ်တစ်ခုမျှ မချိတ်ဆက်ရသေးပါ/, f); assert.ok(h.includes('2026년 12월 29일부터 일부 항목에 쿠팡 파트너스 제휴 링크가 연결되어 있어요') && h.includes('Since 29 December 2026, some items have Coupang Partners affiliate links connected'), f); }
+  assert.ok(read('privacy.html').includes('ចាប់ពីថ្ងៃទី 29 ខែធ្នូ ឆ្នាំ 2026 មក ធាតុមួយចំនួនមានតំណភ្ជាប់ដៃគូ Coupang Partners ភ្ជាប់រួចហើយ') && read('km/index.html').includes('ចាប់ពីថ្ងៃទី 29 ខែធ្នូ ឆ្នាំ 2026 មក ធាតុមួយចំនួនមានតំណភ្ជាប់ដៃគូ Coupang Partners ភ្ជាប់រួចហើយ'), 'km disclosure');
+  assert.ok(read('privacy.html').includes('2026 ခုနှစ် ဒီဇင်ဘာ 29 ရက်မှစ၍ အချို့အချက်များတွင် Coupang Partners မိတ်ဖက်လင့်ခ်များ ချိတ်ဆက်ထားပါသည်။') && read('my/index.html').includes('2026 ခုနှစ် ဒီဇင်ဘာ 29 ရက်မှစ၍ အချို့အချက်များတွင် Coupang Partners မိတ်ဖက်လင့်ခ်များ ချိတ်ဆက်ထားပါသည်။'), 'my disclosure');
   assert.match(read('essentials/index.html'), /location\.replace\('\.\.\/app\/#living-essentials'\)/);
 });

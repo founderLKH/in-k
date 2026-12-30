@@ -6,7 +6,7 @@ import path from 'node:path';
 import { start, ROOT } from './server.mjs';
 
 export { expect };
-export const LANGS = ['en', 'ko', 'zh', 'tw', 'ja', 'vi', 'fil', 'th', 'id', 'ru', 'uz', 'ne', 'km', 'my', 'mn', 'ar'];
+export const LANGS = ['en', 'ko', 'zh', 'tw', 'ja', 'vi', 'fil', 'th', 'id', 'ru', 'uz', 'ne', 'km', 'my', 'mn', 'bn', 'si', 'ur', 'es', 'ar'];
 const issued = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/weather.json'), 'utf8')).at;
 export const NOON = new Date(`${issued.slice(0, 10)}T12:00:00+09:00`);
 

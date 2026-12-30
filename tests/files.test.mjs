@@ -9,7 +9,7 @@ import { ROOT, LIVE } from './server.mjs';
 const SKIP = new Set(['.git', '.github', '.claude', 'node_modules', 'tests', 'docs']);
 const all = (d = ROOT) => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => SKIP.has(e.name) ? [] : e.isDirectory() ? all(path.join(d, e.name)) : [path.relative(ROOT, path.join(d, e.name)).split(path.sep).join('/')]);
 const files = all(), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), json = f => JSON.parse(read(f));
-const pages = files.filter(f => f.endsWith('.html')), LANGS = ['ar', 'fil', 'id', 'ja', 'km', 'ko', 'mn', 'my', 'ne', 'ru', 'th', 'tw', 'uz', 'vi', 'zh'];
+const pages = files.filter(f => f.endsWith('.html')), LANGS = ['ar', 'bn', 'es', 'fil', 'id', 'ja', 'km', 'ko', 'mn', 'my', 'ne', 'ru', 'si', 'th', 'tw', 'ur', 'uz', 'vi', 'zh'];
 const inline = f => [...read(f).matchAll(/<script(?![^>]*\ssrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 
 test('every script can be read by a browser', () => {
@@ -102,7 +102,7 @@ test('every homepage shows the way to the guides, keeps its four promises and sa
 test('every homepage answers the common questions and marks its own language', () => {
   for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
     const h = read(f); for (let i = 1; i <= 8; i++) { const d = h.match(new RegExp(`<details id="q${i}">(.*?)</details>`, 's')); assert.ok(d, `${f}: question ${i}`); assert.match(d[1], /data-k="q\d"[^>]*>[^<]{4,}</); assert.match(d[1], /data-k="a\d"[^>]*>[^<]{15,}</, `${f}: answer ${i}`); }
-    assert.match(h, /href="#q5"/, `${f}: the numbers do not say where they come from`); assert.equal((h.match(/ aria-current="?page/g) || []).length, 1, f); assert.equal((h.match(/<div class="tongues">.*?<\/div>/s)[0].match(/<a /g) || []).length, 16, f);
+    assert.match(h, /href="#q5"/, `${f}: the numbers do not say where they come from`); assert.equal((h.match(/ aria-current="?page/g) || []).length, 1, f); assert.equal((h.match(/<div class="tongues">.*?<\/div>/s)[0].match(/<a /g) || []).length, 20, f);
   }
 });
 
@@ -113,7 +113,7 @@ test('every homepage has help at the top, says why it was made, and knows today 
     const s = h.match(/data-k="story">([^<]{40,})</); assert.ok(s, `${f}: no story`); assert.ok(s[1].includes('IN-K')); why.add(s[1]);
     const d = json(`today/${l}.json`); assert.deepEqual(Object.keys(d.w).sort(), ['c', 'h', 'm', 'o', 'p', 'r', 's']); assert.deepEqual(d.c.map(x => x[0]), ['서울', '부산', '제주']); assert.ok(d.k.length > 15, l); for (const k of d.k) { assert.equal(k.length, 3); assert.match(k[0], /[가-힣]/); assert.ok(app.includes(`'${k[0]}'`), `${l}: ${k[0]} is not in the app`); }
   }
-  assert.equal(why.size, 16);
+  assert.equal(why.size, 20);
 });
 
 test('the Traditional Chinese pages have no Simplified characters left', () => {
@@ -212,7 +212,7 @@ test('the site map lists pages that exist, with the date each page last changed,
 
 test('search engines get one title, one description, the language links and a WebSite name on every homepage', () => {
   const alts = [...read('index.html').matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => m.join(' ')).join('|');
-  assert.equal(alts.split('|').length, 17); assert.ok(alts.includes('x-default ' + LIVE));
+  assert.equal(alts.split('|').length, 21); assert.ok(alts.includes('x-default ' + LIVE));
   for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
     const h = read(f), lang = h.match(/<html[^>]*\slang="([^"]+)"/)[1], one = re => (h.match(re) || []).length;
     assert.equal(one(/<title>[^<]+<\/title>/g), 1, `${f}: one title`); assert.equal(one(/<meta name="description" content="[^"]+">/g), 1, `${f}: one description`); assert.equal(one(/<link rel="canonical" /g), 1, `${f}: one canonical`);
@@ -239,9 +239,9 @@ test('nothing private is in the files', () => {
 
 test('agreeing to e-mails is never decided for the reader', () => { for (const f of pages.concat('app/app.js').filter(f => files.includes(f))) assert.doesNotMatch(read(f), /<input[^>]*id="(mail|j-mail|ok|age)"[^>]*\schecked/, f); });
 
-test('the open map has all its names in 16 languages, and its drawing library comes with its licence', () => {
+test('the open map has all its names in 20 languages, and its drawing library comes with its licence', () => {
   const w = {}; vm.runInNewContext(read('map/names.js'), { window: w }); const n = w.INK_NAMES; assert.deepEqual(Object.keys(n).sort(), ['en', ...LANGS].sort()); const keys = Object.keys(n.en); assert.equal(keys.length, 19); assert.deepEqual({ ...n.en }, Object.fromEntries(keys.map(k => [k, k])));
-  const letters = { ko: /[가-힣]/, ja: /[ぁ-んァ-ヶ一-龥]/, zh: /[一-龥]/, tw: /[一-龥]/, th: /[ก-๙]/, ru: /[а-яё]/i, mn: /[а-яёөү]/i, ne: /[\u0900-\u097f]/, km: /[\u1780-\u17ff]/, my: /[\u1000-\u109f]/, ar: /[\u0600-\u06ff]/ };
+  const letters = { ko: /[가-힣]/, ja: /[ぁ-んァ-ヶ一-龥]/, zh: /[一-龥]/, tw: /[一-龥]/, th: /[ก-๙]/, ru: /[а-яё]/i, mn: /[а-яёөү]/i, ne: /[\u0900-\u097f]/, km: /[\u1780-\u17ff]/, my: /[\u1000-\u109f]/, ar: /[\u0600-\u06ff]/, bn: /[\u0980-\u09ff]/, si: /[\u0d80-\u0dff]/, ur: /[\u0600-\u06ff]/, es: /[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]/ };
   for (const l in n) { assert.deepEqual(Object.keys(n[l]), keys, l); for (const k of keys) assert.match(n[l][k], letters[l] || /^[A-Z][a-z]+$/, `${l}: ${k}`); }
   assert.match(read('map/lib/LICENSE.txt'), /MapLibre/); for (const f of ['maplibre-gl.mjs', 'maplibre-gl-worker.mjs', 'maplibre-gl.css']) assert.ok(files.includes('map/lib/' + f), f); assert.match(read('privacy.html'), /OpenFreeMap/);
 });
@@ -280,7 +280,7 @@ test('no two functions of the app share a name', () => {
   const names = [...read('app/app.js').matchAll(/^(?:async )?function (\w+)\(/gm)].map(m => m[1]); assert.ok(names.length > 60, `${names.length} functions`); assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
 });
 
-test('Olive Young stores and the weekly K-Beauty picks: sources written down, 16 languages, no prices in the data', () => {
+test('Olive Young stores and the weekly K-Beauty picks: sources written down, 20 languages, no prices in the data', () => {
   const app = read('app/app.js'), src = fs.readFileSync(new URL('../docs/SOURCES.md', import.meta.url), 'utf8'), kb = json('app/kbeauty.json');
   const part = app.slice(app.indexOf("{id:'oliveyoung'"), app.indexOf("{id:'talk'"));
   assert.ok(part.length > 500, 'the guide is missing');

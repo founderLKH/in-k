@@ -201,9 +201,28 @@ test('the privacy text says the same in Korean, English, Khmer and Burmese', () 
   }
 });
 
-test('the site map lists pages that exist', () => {
+test('the site map lists pages that exist, with the date each page last changed, and robots.txt points to it', () => {
   const at = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]); assert.ok(at.length >= 15);
   for (const u of at) { assert.ok(u.startsWith(LIVE), u); const p = u.slice(LIVE.length); assert.ok(fs.existsSync(path.join(ROOT, p === '' || p.endsWith('/') ? p + 'index.html' : p)), u); }
+  const dates = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)]; assert.equal(dates.length, at.length, 'every page in the site map says when it last changed');
+  for (const [, u, d] of dates) assert.match(d, /^202\d-\d\d-\d\d$/, `${u}: ${d}`);
+  assert.match(read('robots.txt'), /^Sitemap: https:\/\/founderlkh\.github\.io\/in-k\/sitemap\.xml$/m);
+  assert.doesNotMatch(read('robots.txt'), /^Disallow:\s*\/in-k\/\s*$/m, 'robots.txt must not close the site');
+});
+
+test('search engines get one title, one description, the language links and a WebSite name on every homepage', () => {
+  const alts = [...read('index.html').matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => m.join(' ')).join('|');
+  assert.equal(alts.split('|').length, 17); assert.ok(alts.includes('x-default ' + LIVE));
+  for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
+    const h = read(f), lang = h.match(/<html[^>]*\slang="([^"]+)"/)[1], one = re => (h.match(re) || []).length;
+    assert.equal(one(/<title>[^<]+<\/title>/g), 1, `${f}: one title`); assert.equal(one(/<meta name="description" content="[^"]+">/g), 1, `${f}: one description`); assert.equal(one(/<link rel="canonical" /g), 1, `${f}: one canonical`);
+    const canon = h.match(/<link rel="canonical" href="([^"]+)">/)[1]; assert.ok(canon.startsWith(LIVE), `${f}: canonical ${canon}`);
+    assert.equal([...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => m.join(' ')).join('|'), alts, `${f}: the language links differ from the other homepages`);
+    for (const p of ['og:title', 'og:description', 'og:url', 'og:image']) assert.ok(h.includes(`<meta property="${p}" content="`), `${f}: ${p}`);
+    const ld = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); assert.ok(ld, `${f}: no structured data`); const site = JSON.parse(ld[1])[0];
+    assert.equal(site['@type'], 'WebSite', f); assert.equal(site.name, 'IN-K', f); assert.equal(site.url, canon, f); assert.equal(site.inLanguage, lang, f);
+  }
+  for (const f of ['app/index.html', 'cheatsheet/index.html', 'privacy.html']) { const h = read(f); assert.match(h, /<title>[^<]{7,}<\/title>/, f); assert.match(h, /<meta name="description" content="[^"]{20,}">/, f); assert.match(h, /<link rel="canonical" href="https:\/\/founderlkh\.github\.io\/in-k\//, f); }
 });
 
 test('counting visitors: every page people open can count, and the privacy page says so', () => {

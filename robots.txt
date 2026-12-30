@@ -1,0 +1,7 @@
+# IN-K is a GitHub project page at https://founderlkh.github.io/in-k/.
+# Search engines read robots.txt only at the host root (founderlkh.github.io),
+# which is a different repository, so nothing here blocks them. This file says
+# that everything under /in-k/ is open to crawlers and where the sitemap is.
+User-agent: *
+Allow: /in-k/
+Sitemap: https://founderlkh.github.io/in-k/sitemap.xml

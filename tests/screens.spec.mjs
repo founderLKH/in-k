@@ -385,7 +385,7 @@ test('from any tab, a call to 119 is at most two taps away', async ({ page, site
 });
 test('under a guide: when it was checked, a warning for visa, health, law and money, and a way to report a problem', async ({ page, site }) => {
   const end = id => page.goto(`${site}app/#${id}`);
-  await end('living-arc'); await expect(page.locator('.pane')).toContainText('Check the official source before you decide.'); await expect(page.locator('.pane .src')).toContainText('2026-12-29'); await expect(page.locator('.pane .badge')).toHaveCount(0); await expect(page.getByRole('link', { name: 'Report a problem' })).toHaveAttribute('href', /in-k\/#contact$/); await expect(page.locator('.pane a[href^="mailto:"]')).toHaveCount(0);   // our mail address is written in one place only, the homepage
+  await end('living-arc'); await expect(page.locator('.pane')).toContainText('Check the official source before you decide.'); await expect(page.locator('.pane .src')).toContainText('2026-12-30'); await expect(page.locator('.pane .badge')).toHaveCount(0); await expect(page.getByRole('link', { name: 'Report a problem' })).toHaveAttribute('href', /in-k\/#contact$/); await expect(page.locator('.pane a[href^="mailto:"]')).toHaveCount(0);   // our mail address is written in one place only, the homepage
   await end('travel-taxi'); await page.reload(); await expect(page.locator('.pane .badge')).toHaveText('Official source not checked yet'); await expect(page.locator('.pane')).not.toContainText('Check the official source');
   await page.clock.setFixedTime(new Date('2027-06-01T00:00:00Z')); await end('living-arc'); await page.reload(); await expect(page.locator('.pane .badge')).toHaveText('Needs a new check');
 });

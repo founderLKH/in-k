@@ -405,7 +405,8 @@ const ICON = {
 };
 const svg = k => '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>';
 const $ = i => document.getElementById(i);
-const bidi = x => typeof x === 'string' && S.lang === 'ar' && !x.includes('\u2066') ? x.replace(/(?<!\d)\d{2,4}-\d{3,4}(?:-\d{4})?(?!\d)|[\u2212-]\d+\u00b0|[A-Za-z0-9][A-Za-z0-9.&\u2019 -]*\+(?!\w)/g, '\u2066$&\u2069') : x;
+const RTL = ['ar', 'ur'];
+const bidi = x => typeof x === 'string' && RTL.includes(S.lang) && !x.includes('\u2066') ? x.replace(/(?<!\d)\d{2,4}-\d{3,4}(?:-\d{4})?(?!\d)|[\u2212-]\d+\u00b0|[A-Za-z0-9][A-Za-z0-9.&\u2019 -]*\+(?!\w)/g, '\u2066$&\u2069') : x;
 // A phone number in the text is a call button, also in guides that are added later
 const TEL=/(?<![\w.,:\/#~\u2212-])(?:109|119|112|114|118|120|123|129|132|182|1330|1332|1339|1345|1350|1355|1366|1394|1[568]\d\d-\d{4}|0\d{1,2}-\d{3,4}(?:-\d{4})?)(?![\w~:\/]|-\d|[.,]\d)/g;
 function dial(root,rx=TEL){const w=document.createTreeWalker(root,4),all=[];while(w.nextNode()){const n=w.currentNode;if(n.data.search(rx)>=0&&!n.parentElement.closest('a,button,summary,select,textarea,script,style,svg'))all.push(n)}
@@ -418,7 +419,7 @@ let canStore = true, old = {};
 try { old = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { canStore = false; }
 Object.assign(ZH, {'Thank you':'谢谢','Polite, and right for anyone.':'礼貌的说法，对谁都可以用。'});
 // ===== Languages. English, Korean and Simplified Chinese are written in this page. The others come from lang/<code>.json: English sentence -> translation =====
-const LANGS = [['en','English','en-GB','en'],['ko','한국어','ko-KR','ko'],['zh','简体中文','zh-CN','zh-Hans'],['tw','繁體中文','zh-TW','zh-Hant'],['ja','日本語','ja-JP','ja'],['vi','Tiếng Việt','vi-VN','vi'],['fil','Filipino','fil-PH','fil'],['th','ไทย','th-TH','th'],['id','Indonesia','id-ID','id'],['ru','Русский','ru-RU','ru'],['uz','Oʻzbekcha','uz-UZ','uz'],['ne','नेपाली','ne-NP','ne'],['km','ខ្មែរ','km-KH-u-nu-latn','km'],['my','မြန်မာ','my-MM-u-nu-latn','my'],['mn','Монгол','mn-MN','mn'],['ar','العربية','ar-AE-u-nu-latn','ar']].filter(l => ["ar", "en", "fil", "id", "ja", "km", "ko", "mn", "my", "ne", "ru", "th", "tw", "uz", "vi", "zh"].includes(l[0]));
+const LANGS = [['en','English','en-GB','en'],['ko','한국어','ko-KR','ko'],['zh','简体中文','zh-CN','zh-Hans'],['tw','繁體中文','zh-TW','zh-Hant'],['ja','日本語','ja-JP','ja'],['vi','Tiếng Việt','vi-VN','vi'],['fil','Filipino','fil-PH','fil'],['th','ไทย','th-TH','th'],['id','Indonesia','id-ID','id'],['ru','Русский','ru-RU','ru'],['uz','Oʻzbekcha','uz-UZ','uz'],['ne','नेपाली','ne-NP','ne'],['km','ខ្មែរ','km-KH-u-nu-latn','km'],['my','မြန်မာ','my-MM-u-nu-latn','my'],['mn','Монгол','mn-MN','mn'],['ar','العربية','ar-AE-u-nu-latn','ar'],['bn','বাংলা','bn-BD','bn'],['si','සිංහල','si-LK','si'],['ur','اردو','ur-PK','ur'],['es','Español','es-ES','es']].filter(l => ["ar", "bn", "en", "es", "fil", "id", "ja", "km", "ko", "mn", "my", "ne", "ru", "si", "th", "tw", "ur", "uz", "vi", "zh"].includes(l[0]));
 // Languages for the translator only. Chosen on 28 December 2026 from the people who live, study and travel in Korea (Ministry of Justice, July 2026).
 const MORE = [['km','ភាសាខ្មែរ','km-KH','Khmer',1],['my','မြန်မာဘာသာ','my-MM','Burmese',1],['kk','Қазақша','kk-KZ','Kazakh in Cyrillic letters',1],['si','සිංහල','si-LK','Sinhala',1],['bn','বাংলা','bn-BD','Bengali as used in Bangladesh',1],['lo','ລາວ','lo-LA','Lao',1],['ur','اردو','ur-PK','Urdu',1],['hi','हिन्दी','hi-IN','Hindi',1],['ky','Кыргызча','ky-KG','Kyrgyz in Cyrillic letters',1],['fr','Français','fr-FR','French'],['de','Deutsch','de-DE','German'],['es','Español','es-ES','Spanish'],['pt','Português','pt-BR','Portuguese'],['ms','Bahasa Melayu','ms-MY','Malay']];
 const langOf = x => LANGS.find(l => l[0] === x), HOME = /^(en|ko|zh)$/;
@@ -432,7 +433,7 @@ function setTr(j, more) {
 }
 // Simplified to Traditional (Taiwan): phrases first, then single characters
 function hz(s) { if (!TR.h || typeof s !== 'string') return s; for (const [a, b] of TR.h.p) if (s.includes(a)) s = s.split(a).join('\u0001' + TR.h.p.findIndex(x => x[0] === a) + '\u0002'); s = [...s].map(c => TR.h.c[c] || c).join(''); return s.replace(/\u0001(\d+)\u0002/g, (m, i) => TR.h.p[i][1]); }
-const iso = x => S.lang === 'ar' ? '\u2068' + x + '\u2069' : x;
+const iso = x => RTL.includes(S.lang) ? '\u2068' + x + '\u2069' : x;
 function tx(s) {
   if (typeof s !== 'string' || HOME.test(S.lang) || S.lang === 'tw' || !/[A-Za-z]/.test(s)) return s;
   if (Object.hasOwn(TR.d, s)) return TR.d[s]; if (TR.m.has(s)) return TR.m.get(s);
@@ -442,7 +443,7 @@ function tx(s) {
   if (out == null && (m = new RegExp('^(.+?) ([' + HAN + '][' + HAN + '·]*)$').exec(s))) out = tx(m[1]) + ' ' + m[2];
   if (out == null && (m = /^([\d-]+) (.+)$/.exec(s)) && Object.hasOwn(TR.d, m[2])) out = m[1] + ' ' + TR.d[m[2]];
   if (out == null && (m = new RegExp('^([' + HAN + '][' + HAN + '0-9 ,.?!]*) \u00b7 (.+)$').exec(s))) out = m[1] + ' \u00b7 ' + tx(m[2]);
-  if (out == null && s.includes(', ')) { const q = s.split(', '); if (q.every(x => Object.hasOwn(TR.d, x))) out = q.map(x => TR.d[x]).join(S.lang === 'ja' ? '、' : S.lang === 'ar' ? '، ' : ', '); }
+  if (out == null && s.includes(', ')) { const q = s.split(', '); if (q.every(x => Object.hasOwn(TR.d, x))) out = q.map(x => TR.d[x]).join(S.lang === 'ja' ? '、' : RTL.includes(S.lang) ? '، ' : ', '); }
   if (out == null) { if (/[A-Za-z]{2}/.test(s)) TR.miss.add(s); out = s; }
   TR.m.set(s, out); return out;
 }
@@ -518,7 +519,7 @@ function drawWords() {
   $('wlist').replaceChildren(...(rows.length ? rows.map(w => { const li = el('li'); li.id = 'word-' + WORDS.indexOf(w); li.append(wordCard(w)); return li; }) : [el('li', '', t('nostar'))]));
 }
 // ----- Translator. Claude translates on the viewer's own account; where that is not possible the note points to Papago.
-const TRTO = [['ko', '한국어', 'ko-KR', 'Korean in the polite 해요 style, safe to say to a stranger, a neighbor, a coworker or shop staff'], ['zh', '中文', 'zh-CN', 'natural everyday Simplified Chinese'], ['en', 'English', 'en-US', 'plain, natural English'], ['tw', '繁體中文', 'zh-TW', 'natural everyday Traditional Chinese as used in Taiwan'], ...[['ja','Japanese in the polite です・ます style'],['vi','Vietnamese'],['fil','Filipino (Tagalog)'],['th','Thai, polite'],['id','Indonesian'],['ru','Russian'],['uz','Uzbek in Latin letters'],['ne','Nepali'],['km','Khmer'],['my','Burmese'],['mn','Mongolian in Cyrillic letters'],['ar','Modern Standard Arabic, with the digits 0 to 9']].filter(([c]) => langOf(c)).map(([c, w]) => [c, langOf(c)[1], langOf(c)[2].split('-u-')[0], 'natural, everyday ' + w]), ...MORE.filter(l => !langOf(l[0])).map(l => [l[0], l[1], l[2], 'natural, everyday ' + l[3]])];
+const TRTO = [['ko', '한국어', 'ko-KR', 'Korean in the polite 해요 style, safe to say to a stranger, a neighbor, a coworker or shop staff'], ['zh', '中文', 'zh-CN', 'natural everyday Simplified Chinese'], ['en', 'English', 'en-US', 'plain, natural English'], ['tw', '繁體中文', 'zh-TW', 'natural everyday Traditional Chinese as used in Taiwan'], ...[['ja','Japanese in the polite です・ます style'],['vi','Vietnamese'],['fil','Filipino (Tagalog)'],['th','Thai, polite'],['id','Indonesian'],['ru','Russian'],['uz','Uzbek in Latin letters'],['ne','Nepali'],['km','Khmer'],['my','Burmese'],['mn','Mongolian in Cyrillic letters'],['ar','Modern Standard Arabic, with the digits 0 to 9'],['bn','Bengali (Bangla)'],['si','Sinhala'],['ur','Urdu'],['es','Spanish']].filter(([c]) => langOf(c)).map(([c, w]) => [c, langOf(c)[1], langOf(c)[2].split('-u-')[0], 'natural, everyday ' + w]), ...MORE.filter(l => !langOf(l[0])).map(l => [l[0], l[1], l[2], 'natural, everyday ' + l[3]])];
 const TRSAY = {ko:'the pronunciation of your Korean text in Latin letters (Revised Romanization, lower case)', zh:'the pinyin of your Chinese text, with tone marks', tw:'the pinyin of your Chinese text, with tone marks', ja:'the reading of your Japanese text in Latin letters', th:'the pronunciation of your Thai text in Latin letters', en:'', ...Object.fromEntries(MORE.filter(l => l[4]).map(l => [l[0], 'the pronunciation of your ' + l[3].split(' ')[0] + ' text in Latin letters']))};
 const asker = (async () => { try { return await window.claude.use('sample'); } catch (e) { return null; } })();
 let trBusy = null, trOff = false, trGot = null;
@@ -825,7 +826,7 @@ function rides(net, a, b, day, line = -1) {
 }
 const choose = w => { if (!w.length) return []; const c = x => x.arr + 4 * x.n - (x.dep) * .2, s = [...w].sort((a, b) => c(a) - c(b)), f = s.find(x => x !== s[0] && (x.n < s[0].n && x.arr <= s[0].arr + 20 || x.arr < s[0].arr)); return f ? [s[0], f] : [s[0]]; };
 function wayCard(net, w) {
-  const c = el('div', 'rt'), ol = el('ol', 'way'); c.append(el('div', 'big', hm(w.dep) + (S.lang === 'ar' ? ' ← ' : ' → ') + hm(w.arr)), el('div', 'sub', dur(w.arr - w.dep) + ' · ' + (w.n ? tri(w.n === 1 ? '1 change' : w.n + ' changes', w.n + '번 갈아타요', '换乘' + w.n + '次') : tri('No change', '갈아타지 않아요', '不用换乘'))));
+  const c = el('div', 'rt'), ol = el('ol', 'way'); c.append(el('div', 'big', hm(w.dep) + (RTL.includes(S.lang) ? ' ← ' : ' → ') + hm(w.arr)), el('div', 'sub', dur(w.arr - w.dep) + ' · ' + (w.n ? tri(w.n === 1 ? '1 change' : w.n + ' changes', w.n + '번 갈아타요', '换乘' + w.n + '次') : tri('No change', '갈아타지 않아요', '不用换乘'))));
   w.legs.forEach((g, i) => {
     const li = el('li'), l = net.lines[g.l], b = el('b', '', hm(g.dep) + '  ' + full(net.st[g.s[0]])); li.style.setProperty('--c', l.c); li.append(b); const d = el('div'); d.append(badge(l, net.train ? lname(l) + ' ' + g.no : ''), ' ', g.x ? tri('Express · ', '급행 · ', '急行 · ') : '', ring(net, g.l) ? '' : tri('toward ', '', '往'), ring(net, g.l) ? '' : sn(net.st[g.end]) + tri('', ' 방면', ''), net.train ? '' : (ring(net, g.l) ? '' : ' · ') + tri('next stop ', '다음 역 ', '下一站') + sn(net.st[step1(net, g.l, g.s[0], g.s[1])])); li.append(d);
     const n = g.s.length - 1; li.append(el('small', '', tri('Ride ' + n + (n === 1 ? ' stop, ' : ' stops, ') + dur(g.arr - g.dep), (net.train ? n === 1 ? '다음에 서는 역에서 내려요, ' : n + '번째 서는 역에서 내려요, ' : n + '정거장, ') + dur(g.arr - g.dep), '坐' + n + '站，' + dur(g.arr - g.dep)))); ol.append(li);
@@ -844,7 +845,7 @@ function drawWays(net) {
     if (all.length) {
       const c = el('div', 'rt'); c.append(el('p', 'sub', tri(all.length + ' direct trains this day. First ' + hm(all[0].dep) + ', last ' + hm(all[all.length - 1].dep) + '.', '이날 갈아타지 않는 열차 ' + all.length + '편. 첫차 ' + hm(all[0].dep) + ', 막차 ' + hm(all[all.length - 1].dep), '当天直达列车' + all.length + '班。首班' + hm(all[0].dep) + '，末班' + hm(all[all.length - 1].dep))));
       if (!merged.length) c.append(el('p', '', tri('No more trains after this time.', '이 시간 뒤에는 열차가 없어요.', '这个时间之后没有车了。')));
-      merged.slice(0, rail.more).forEach(x => { const r = el('div', 'tr'), l = el('div'), q = el('div', 'r'); l.append(el('b', '', hm(x.dep) + (S.lang === 'ar' ? ' ← ' : ' → ') + hm(x.arr))); q.append(badge(net.lines[x.l])); r.append(l, q, el('small', '', dur(x.arr - x.dep) + (x.m === 127 ? '' : ' · ' + dayMask(x.m))), el('small', 'r', tri('No. ', '', '') + x.no)); c.append(r); });
+      merged.slice(0, rail.more).forEach(x => { const r = el('div', 'tr'), l = el('div'), q = el('div', 'r'); l.append(el('b', '', hm(x.dep) + (RTL.includes(S.lang) ? ' ← ' : ' → ') + hm(x.arr))); q.append(badge(net.lines[x.l])); r.append(l, q, el('small', '', dur(x.arr - x.dep) + (x.m === 127 ? '' : ' · ' + dayMask(x.m))), el('small', 'r', tri('No. ', '', '') + x.no)); c.append(r); });
       if (merged.length > rail.more) { const m = el('button', '', tri('Show all ' + merged.length, merged.length + '편 모두 보기', '显示全部' + merged.length + '班')); m.onclick = () => { rail.more = 999; drawWays(net); }; c.append(m); }
       out.append(c);
     }
@@ -2119,7 +2120,7 @@ function index() {
   for (const x of TRASH) { const b = BINS.find(y => y[0] === x[2]); add(['Trash','쓰레기','垃圾'], [x[0], x[1], zh(x[0])], [b[1] + ' (' + b[2] + ')', b[2], zh(b[1])], [x[0], x[1], zh(x[0]), TKEYS[x[0]] || ''], [x[3], x[4], zh(x[3])], () => { bin = 'all'; $('tsearch').value = pick(x[0], x[1]).replace(/\s*[(（].*$/, ''); drawTrash(); follow('trash'); go('help', 'trash', 'twhere'); }); }
   WORDS.forEach((w, i) => add(['Korean','한국어','韩语'], [w[0] + ' · ' + w[2], w[0], w[0] + ' · ' + zh(w[2])], [w[1], w[1], w[1]], [w[0], w[1], w[2], zh(w[2])], [w[4], w[5], zh(w[4])], () => { cat = w[3]; drawWords(); go('words', 'words', 'word-' + i); }));
   if (!HOME.test(S.lang) && S.lang !== 'tw') { const deep = v => Array.isArray(v) ? v.map(deep).join(' ') : typeof v === 'string' && TR.d[v] ? TR.d[v] : ''; for (const x of out) { x.a += ' ' + tx(x.n[0]).toLowerCase(); if (x.s) x.b += ' ' + tx(x.s[0]).toLowerCase(); } } else if (S.lang === 'tw') for (const x of out) { x.a += ' ' + hz(x.a); x.b += ' ' + hz(x.b); }
-  if (S.lang === 'ar') for (const x of out) { x.a = arab(x.a); x.b = arab(x.b); }
+  if (RTL.includes(S.lang)) for (const x of out) { x.a = arab(x.a); x.b = arab(x.b); }
   return INDEX = out;
 }
 const SKIP = new Set('how to the a an in of for is are am do i i’m i\'m my can what where when with and please feel korea korean 어떻게 방법 한국 한국에서 하는 하는법 법 怎么 如何 在 的 韩国'.split(' '));
@@ -2127,7 +2128,7 @@ const SKIP = new Set('how to the a an in of for is are am do i i’m i\'m my can
 function words(q, ws) { if (!/^(ja|th|zh|tw)$/.test(S.lang) || !/[\u0e00-\u0e7f\u3040-\u30ff\u4e00-\u9fff]/.test(q) || !Intl.Segmenter) return ws; const out = [...new Intl.Segmenter(S.lang, {granularity:'word'}).segment(q.toLowerCase())].filter(x => x.isWordLike && !/^([\u3040-\u309f]{1,2}|[了吗嗎呢的啊吧])$/.test(x.segment)).map(x => x.segment); return out.length ? out : ws; }
 const arab = x => x.replace(/[\u064b-\u0652\u0640\u200e\u2066-\u2069]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 const URGENT = new Set(['119','112','109','1366']);   // asked for by name or by what is happening, these come first
-function lookup(q) { if (S.lang === 'ar') q = arab(q);
+function lookup(q) { if (RTL.includes(S.lang)) q = arab(q);
   const all = q.toLowerCase().split(/[\s,.?!·、，。？！]+/).filter(Boolean), ws = all.filter(w => !SKIP.has(w)), use = words(q, ws.length ? ws : all), whole = plain(q);
   const forms = w => { const f = [w]; if (/^[a-z]{4,}s$/.test(w)) f.push(w.replace(/(es|s)$/, '')); const m = /^([가-힣]{2,})(은|는|이|가|을|를|에|에서|으로|로|의|도|요)$/.exec(w); if (m) f.push(m[1]); if (/^ال[\u0600-\u06ff]{3,}/.test(w)) f.push(w.slice(2)); return f; };
   const at = (text, w) => { if (/^[a-z0-9]/.test(w)) return text.includes(' ' + w) || text.includes('(' + w) || text.includes('-' + w) ? 2 : 0; const i = text.indexOf(w); return i < 0 ? 0 : text.includes(' ' + w) ? 2 : 1; };
@@ -2145,7 +2146,7 @@ function drawFind() {
   $('fout').replaceChildren(rows.length ? ul : none);
 }
 function drawHome() {
-  const b = $('find'); b.placeholder = t('findp'); b.setAttribute('aria-label', t('findn')); $('seek').setAttribute('aria-label', t('findn')); $('hback').textContent = (S.lang === 'ar' ? '\u2192 ' : '\u2190 ') + t('back');
+  const b = $('find'); b.placeholder = t('findp'); b.setAttribute('aria-label', t('findn')); $('seek').setAttribute('aria-label', t('findn')); $('hback').textContent = (RTL.includes(S.lang) ? '\u2192 ' : '\u2190 ') + t('back');
   const call = (n, w) => { const a = el('a'); a.href = 'tel:' + n; a.append(el('b', '', n), el('span', '', w)); return a; }, more = el('button', '', tri('All help numbers', '도움 전화 모두 보기', '全部求助电话')); more.onclick = () => visit('numbers');
   $('sos').replaceChildren(call('119', tri('Fire, ambulance', '불, 구급차', '火警、急救')), call('112', tri('Police', '경찰', '报警')), call('1330', tri(...['Travel help','관광 통역','旅游咨询'])), call('1345', tri(...['Visas and daily life','비자와 생활','签证和生活'])), more); tiles($('tools'), ['rail','bus','air','eat','trash','cards']); $('quick').setAttribute('aria-label', t('quick')); tiles($('quick').firstElementChild, ['rail','eat','trash','tr'], true); $('allg').textContent = tri('All guides','모든 안내 보기','全部指南'); $('allg').onclick = () => { found = whoTab = gOpen = ''; visit('help'); };
   const G = [['need','gneed','gtneed'],['travel','gtravel','gttravel'],['live','glive','gtlive'],['map','gmap','gtmap']];
@@ -2295,7 +2296,7 @@ function drawBus(failed) {
   const f = el('div', 'busod'), dest = k => Object.keys(CITYBUS.r[k]).sort(by); f.append(pick2('bfrom', tri('From', '출발', '出发'), Object.keys(CITYBUS.r), S.bus.f, v => { S.bus = {f:v, t:CITYBUS.r[v][S.bus.t] ? S.bus.t : dest(v)[0]}; }), pick2('bto', tri('To', '도착', '到达'), dest(S.bus.f), S.bus.t, v => { S.bus = {...S.bus, t:v}; }));
   if (CITYBUS.r[S.bus.t] && CITYBUS.r[S.bus.t][S.bus.f]) { const w = el('button', '', tri('Swap', '바꾸기', '互换')); w.onclick = () => { S.bus = {f:S.bus.t, t:S.bus.f}; keep(); drawBus(); }; f.append(w); }
   const [a, b, m, w] = CITYBUS.r[S.bus.f][S.bus.t], all = CITYBUS.t[S.bus.f + '>' + S.bus.t], c = el('div', 'rt'), d = el('dl', 'facts'), fact = (n, v) => { const x = el('div'); x.append(el('dt', '', n), el('dd', '', v)); d.append(x); }, H = m / 60 | 0, M = m % 60;
-  c.append(el('div', 'big', busName(S.bus.f)), el('div', 'big', (S.lang === 'ar' ? '\u2190 ' : '\u2192 ') + busName(S.bus.t))); fact(tri('First', '첫차', '首班'), hhmm(a)); fact(tri('Last', '막차', '末班'), hhmm(b)); fact(tri('Time', '걸리는 시간', '车程'), tri((H ? H + ' h ' : '') + (M ? M + ' min' : ''), (H ? H + '시간 ' : '') + (M ? M + '분' : ''), (H ? H + '小时' : '') + (M ? M + '分' : '')).trim()); fact(tri('Fare from', '요금', '票价'), tri(won2(w), won2(w) + '부터', won2(w) + '起')); c.append(d);
+  c.append(el('div', 'big', busName(S.bus.f)), el('div', 'big', (RTL.includes(S.lang) ? '\u2190 ' : '\u2192 ') + busName(S.bus.t))); fact(tri('First', '첫차', '首班'), hhmm(a)); fact(tri('Last', '막차', '末班'), hhmm(b)); fact(tri('Time', '걸리는 시간', '车程'), tri((H ? H + ' h ' : '') + (M ? M + ' min' : ''), (H ? H + '시간 ' : '') + (M ? M + '분' : ''), (H ? H + '小时' : '') + (M ? M + '分' : '')).trim()); fact(tri('Fare from', '요금', '票价'), tri(won2(w), won2(w) + '부터', won2(w) + '起')); c.append(d);
   if (all) {
     const n = now(), cur = n.getHours() * 60 + n.getMinutes(), next = all.filter(x => x >= cur).slice(0, 4), list = busAll ? all : next, g = el('div', 'btimes'); if (!busAll) c.append(el('p', 'bnext', next.length ? tri('Next buses (weekday timetable)', '다음 버스 (평일 시간표)', '接下来的班次（平日时刻表）') : tri('No more buses today', '오늘 버스는 끝났어요', '今天的车已经结束')));
     list.forEach(x => { const s = el('span', x === next[0] ? 'on' : '', hhmm(x)); g.append(s); }); c.append(g); const z = el('button', '', busAll ? tri('Show fewer', '접기', '收起') : tri('All ' + all.length + ' buses of the day', '하루 ' + all.length + '대 모두 보기', '查看全天' + all.length + '班')); z.setAttribute('aria-expanded', busAll); z.onclick = () => { busAll = !busAll; drawBus(); $('hv-bus').querySelector('.rt button').focus({preventScroll:true}); }; const r = el('div', 'row'); r.append(z); c.append(r);
@@ -2476,7 +2477,7 @@ EVENTS.push({id:'soon', n:'Coming to Korea Soon', s:['One thread a month for peo
 BOARDS.find(x => x.id === 'ask').q.push(['\u2705 Solved\nMy question was:\nWhat worked:\nDate:\nOfficial link:','\u2705 해결했어요\n질문:\n해결한 방법:\n날짜:\n공식 링크:','\u2705 已解决\n我的问题：\n解决办法：\n日期：\n官方链接：']);
 function draw() {
   offline();
-  document.documentElement.lang = langOf(S.lang)[3]; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr'; const wf = {tw:'Noto+Serif+TC', ja:'Noto+Serif+JP', th:'Noto+Serif+Thai', ne:'Noto+Serif+Devanagari',km:'Noto+Serif+Khmer',my:'Noto+Serif+Myanmar', vi:'Noto+Serif', ru:'Noto+Serif', mn:'Noto+Serif', uz:'Noto+Serif', ar:'Noto+Naskh+Arabic'}[S.lang]; if (wf && !$('font-' + S.lang)) { const f = el('link'); f.id = 'font-' + S.lang; f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=' + wf + ':wght@600&display=swap'; document.head.append(f); }
+  document.documentElement.lang = langOf(S.lang)[3]; document.documentElement.dir = RTL.includes(S.lang) ? 'rtl' : 'ltr'; const wf = {tw:'Noto+Serif+TC', ja:'Noto+Serif+JP', th:'Noto+Serif+Thai', ne:'Noto+Serif+Devanagari',km:'Noto+Serif+Khmer',my:'Noto+Serif+Myanmar', vi:'Noto+Serif', ru:'Noto+Serif', mn:'Noto+Serif', uz:'Noto+Serif', ar:'Noto+Naskh+Arabic', bn:'Noto+Serif+Bengali', si:'Noto+Serif+Sinhala', ur:'Noto+Naskh+Arabic', es:'Noto+Serif'}[S.lang]; if (wf && !$('font-' + S.lang)) { const f = el('link'); f.id = 'font-' + S.lang; f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=' + wf + ':wght@600&display=swap'; document.head.append(f); }
   if (S.lang === 'zh' && !$('zhfont')) { const f = el('link'); f.id = 'zhfont'; f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&display=swap'; document.head.append(f); }
   const h = now().getHours(), p = h < 5 || h >= 21 ? 'n' : h < 11 ? 'm' : h < 17 ? 'd' : 'e';
   document.documentElement.dataset.t = p; $('hello').textContent = t(p); $('lang').value = S.lang;

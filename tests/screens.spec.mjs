@@ -10,7 +10,7 @@ test.describe('homepage', () => {
   for (const l of LANGS) test(`${l}: opens, reads in its own language, fits the phone`, async ({ page, site }) => {
     await page.goto(site + (l === 'en' ? '' : l + '/')); await expect(page.locator('h1')).toHaveText(/\S{2}/); await expect(page.locator('#lang')).toHaveValue(l);
     await expect(page.locator('.go .btn').first()).toBeInViewport({ ratio: 1 }); await expect(page.locator('.kf')).toHaveText(/\S{2}/); await expect(page.locator('.creed')).toHaveText(/\S{2}/);   // the way in is on the first screen; Korean friends are called too
-    await expect(page.locator('html')).toHaveAttribute('dir', l === 'ar' ? 'rtl' : 'ltr'); for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${l} at ${w}`); }
+    await expect(page.locator('html')).toHaveAttribute('dir', ['ar', 'ur'].includes(l) ? 'rtl' : 'ltr'); for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${l} at ${w}`); }
   });
   test('choosing a language opens that page, and the app follows', async ({ page, site }) => {
     await page.goto(site); await page.selectOption('#lang', 'ja'); await expect(page).toHaveURL(site + 'ja/'); await page.locator('.go a').first().click(); await expect(page.locator('#today')).toBeVisible(); await expect(page.locator('#lang')).toHaveValue('ja');

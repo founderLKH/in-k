@@ -32,7 +32,7 @@ if (kind !== 'open' && one && /^[\w-]{6,80}$/.test(key)) document.write('<script
 </script>
 <script>
 const box = document.getElementById('m');
-// The open map. Its data has names in ten of our languages (HAVE). The 17 regions, Ulleungdo and Dokdo are our own words in all 16 (names.js), so nobody sees a map without their language
+// The open map. Its data has names in ten of our languages (HAVE). The 17 regions, Ulleungdo and Dokdo are our own words in all 20 (names.js), so nobody sees a map without their language
 const HAVE = {ko:['ko'], ja:['ja'], zh:['zh-Hans','zh'], tw:['zh-Hant','zh'], vi:['vi'], th:['th'], id:['id'], ru:['ru'], ar:['ar']};
 async function open() {
   const style = await (await fetch('https://tiles.openfreemap.org/styles/bright')).json(), {Map, NavigationControl} = await import('./lib/maplibre-gl.mjs'), css = document.createElement('link');
@@ -45,7 +45,7 @@ async function open() {
     if (l['source-layer'] === 'water_name') return {...l, filter: ['all', ...(l.filter ? [l.filter] : []), ['==', get('class'), 'lake']], layout: {...l.layout, 'text-field': name}};
     return {...l, ...(l['source-layer'] === 'place' ? {filter: keep(l)} : {}), layout: {...l.layout, 'text-field': name}};
   });
-  delete style.glyphs;   // every letter is drawn with the phone's own fonts: all 16 scripts, and nothing more to download
+  delete style.glyphs;   // every letter is drawn with the phone's own fonts: all 20 scripts, and nothing more to download
   const point = (n, c, small) => ({type:'Feature', properties:{n, small}, geometry:{type:'Point', coordinates:c}});
   style.sources.ink = {type:'geojson', data:{type:'FeatureCollection', features:[...Object.entries(AT).map(([k, [a, b]]) => point(mine[k], [b, a], 0)), point(mine.Ulleungdo, [130.87, 37.5], 1), point(mine.Dokdo, [131.8665, 37.2418], 1), point(lang === 'ko' ? '동해' : 'East Sea', [130.6, 38.3], 2)]}};
   style.layers.push({id:'ink', type:'symbol', source:'ink', maxzoom:12, filter:['<', get('small'), 2], layout:{'text-field':get('n'), 'text-size':['interpolate', ['linear'], ['zoom'], 5, 13, 10, 20], 'text-font':['Noto Sans Bold'], 'text-variable-anchor':['center','bottom','top','left','right'], 'text-radial-offset':.3, 'text-padding':1}, paint:{'text-color':'#17304f', 'text-halo-color':'#fff', 'text-halo-width':1.6}},

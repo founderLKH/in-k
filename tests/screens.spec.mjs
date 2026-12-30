@@ -23,7 +23,7 @@ test.describe('homepage', () => {
     const line = page.locator('.kf'), soon = page.locator('.yet'), read = async () => ((await expect(line).toHaveText(/\S{2}/)), line.innerText());
     for (const p of ['', 'ko/', 'ar/']) { await settings(page, { group: '' }); await page.goto(site + p); await expect(soon).toBeVisible(); const closed = await read(); await settings(page, { group: 'https://example.com/g' }); await page.goto(site + p); await expect(soon).toBeHidden(); await expect(line).not.toHaveText(closed); }
   });
-  test('the most likely next pages are fetched ahead', async ({ page, site, server }) => { server.seen.length = 0; await page.goto(site); await expect.poll(() => ['/in-k/app/', '/in-k/app/app.js', '/in-k/cheatsheet/'].filter(u => !server.seen.includes(u))).toEqual([]); });
+  test('the most likely next pages are fetched ahead', async ({ page, site, server }) => { server.seen.length = 0; await page.goto(site); await expect.poll(() => ['/app/', '/app/app.js', '/cheatsheet/'].filter(u => !server.seen.includes(u))).toEqual([]); });
 });
 
 test.describe('settings.js', () => {
@@ -47,7 +47,7 @@ test('help is on the first screen, and today shows the weather of the day and th
 test('IN-K and every guide can be sent to a friend, without the language of the sender', async ({ page, context, site }) => {
   await page.addInitScript(() => { window.sent = []; Object.defineProperty(navigator, 'share', { configurable: true, value: async x => { window.sent.push(x.url); } }); });
   await page.goto(site + 'ko/'); await page.locator('#share').click(); await expect.poll(() => page.evaluate(() => window.sent)).toEqual([site]);
-  await page.goto(site + 'app/#living-arc'); await page.locator('.pane .share').click(); await expect.poll(() => page.evaluate(() => window.sent)).toEqual(['https://founderlkh.github.io/in-k/app/#living-arc']);
+  await page.goto(site + 'app/#living-arc'); await page.locator('.pane .share').click(); await expect.poll(() => page.evaluate(() => window.sent)).toEqual(['https://in-k.guide/app/#living-arc']);
   await context.grantPermissions(['clipboard-read', 'clipboard-write']); await page.addInitScript(() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined })); await page.goto(site); await page.locator('#share').click(); await expect(page.locator('#share')).toHaveText('주소를 복사했어요'); expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(site); await expect(page.locator('#share')).toHaveText('친구에게 보내기');
 });
 test('the plain address opens in English, and their own language is one tap away', async ({ browser, site }) => {
@@ -200,7 +200,7 @@ test('IN-K can be put on the home screen: the phone\'s own window when there is 
 test.describe('offline', () => {
   test.use({ serviceWorkers: 'allow' });
   test('works without internet after the first visit', async ({ page, context, site }) => {
-    await open(page, site, 'today'); await page.evaluate(() => navigator.serviceWorker.ready); await expect.poll(() => page.evaluate(async () => { const c = await caches.open((await caches.keys())[0] || 'none'), k = (await c.keys()).map(r => new URL(r.url).pathname.split('/in-k/')[1]); return ['app/', 'app/app.js', 'app/weather.json', 'config.js'].filter(x => !k.includes(x)); })).toEqual([]);
+    await open(page, site, 'today'); await page.evaluate(() => navigator.serviceWorker.ready); await expect.poll(() => page.evaluate(async () => { const c = await caches.open((await caches.keys())[0] || 'none'), k = (await c.keys()).map(r => new URL(r.url).pathname.slice(1)); return ['app/', 'app/app.js', 'app/weather.json', 'config.js'].filter(x => !k.includes(x)); })).toEqual([]);
     await context.setOffline(true); await page.reload(); await expect(page.locator('#quick')).toBeVisible(); await expect(page.locator('#wx')).toContainText(/°/); await context.setOffline(false);
   });
 });
@@ -385,7 +385,7 @@ test('from any tab, a call to 119 is at most two taps away', async ({ page, site
 });
 test('under a guide: when it was checked, a warning for visa, health, law and money, and a way to report a problem', async ({ page, site }) => {
   const end = id => page.goto(`${site}app/#${id}`);
-  await end('living-arc'); await expect(page.locator('.pane')).toContainText('Check the official source before you decide.'); await expect(page.locator('.pane .src')).toContainText('2026-12-30'); await expect(page.locator('.pane .badge')).toHaveCount(0); await expect(page.getByRole('link', { name: 'Report a problem' })).toHaveAttribute('href', /in-k\/#contact$/); await expect(page.locator('.pane a[href^="mailto:"]')).toHaveCount(0);   // our mail address is written in one place only, the homepage
+  await end('living-arc'); await expect(page.locator('.pane')).toContainText('Check the official source before you decide.'); await expect(page.locator('.pane .src')).toContainText('2026-12-30'); await expect(page.locator('.pane .badge')).toHaveCount(0); await expect(page.getByRole('link', { name: 'Report a problem' })).toHaveAttribute('href', /\/#contact$/); await expect(page.locator('.pane a[href^="mailto:"]')).toHaveCount(0);   // our mail address is written in one place only, the homepage
   await end('travel-taxi'); await page.reload(); await expect(page.locator('.pane .badge')).toHaveText('Official source not checked yet'); await expect(page.locator('.pane')).not.toContainText('Check the official source');
   await page.clock.setFixedTime(new Date('2027-06-01T00:00:00Z')); await end('living-arc'); await page.reload(); await expect(page.locator('.pane .badge')).toHaveText('Needs a new check');
 });

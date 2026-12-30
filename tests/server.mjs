@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(process.env.SITE_DIR || fileURLToPath(new URL('..', import.meta.url)));
-export const BASE = '/in-k/', LIVE = 'https://founderlkh.github.io/in-k/';
+export const BASE = '/', LIVE = 'https://in-k.guide/';
 const TYPE = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json', xml: 'application/xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', pdf: 'application/pdf' };
 
 export async function start({ port = 0 } = {}) {

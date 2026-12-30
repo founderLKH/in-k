@@ -64,7 +64,7 @@ test('translated patterns have a place for every number and name, and nothing od
 test('no link on our pages leads to a missing file', () => {
   const lost = [];
   for (const f of pages) for (const [, u] of read(f).replace(/<script(?![^>]*\ssrc=)[\s\S]*?<\/script>/g, '').matchAll(/(?:src|href)="([^"]+)"/g)) {
-    let p = u.startsWith(LIVE) ? u.slice(LIVE.length) : u.startsWith('/in-k/') ? u.slice(6) : /^([a-z]+:|#|\/\/)/i.test(u) ? null : path.posix.join(path.posix.dirname(f), u); if (p === null) continue;
+    let p = u.startsWith(LIVE) ? u.slice(LIVE.length) : /^\/(?!\/)/.test(u) ? u.slice(1) : /^([a-z]+:|#|\/\/)/i.test(u) ? null : path.posix.join(path.posix.dirname(f), u); if (p === null) continue;
     p = decodeURIComponent(p.replace(/[#?].*$/, '')); if (p === '' || p === '.' || p === './' || p.endsWith('/')) p = path.posix.join(p, 'index.html'); if (!fs.existsSync(path.join(ROOT, p))) lost.push(`${f} -> ${u}`);
   }
   assert.deepEqual(lost, []);
@@ -218,8 +218,8 @@ test('the site map lists pages that exist, with the date each page last changed,
   for (const u of at) { assert.ok(u.startsWith(LIVE), u); const p = u.slice(LIVE.length); assert.ok(fs.existsSync(path.join(ROOT, p === '' || p.endsWith('/') ? p + 'index.html' : p)), u); }
   const dates = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)]; assert.equal(dates.length, at.length, 'every page in the site map says when it last changed');
   for (const [, u, d] of dates) assert.match(d, /^202\d-\d\d-\d\d$/, `${u}: ${d}`);
-  assert.match(read('robots.txt'), /^Sitemap: https:\/\/founderlkh\.github\.io\/in-k\/sitemap\.xml$/m);
-  assert.doesNotMatch(read('robots.txt'), /^Disallow:\s*\/in-k\/\s*$/m, 'robots.txt must not close the site');
+  assert.match(read('robots.txt'), /^Sitemap: https:\/\/in-k\.guide\/sitemap\.xml$/m);
+  assert.doesNotMatch(read('robots.txt'), /^Disallow:\s*\/\s*$/m, 'robots.txt must not close the site');
 });
 
 test('search engines get one title, one description, the language links and a WebSite name on every homepage', () => {
@@ -234,7 +234,7 @@ test('search engines get one title, one description, the language links and a We
     const ld = h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/); assert.ok(ld, `${f}: no structured data`); const site = JSON.parse(ld[1])[0];
     assert.equal(site['@type'], 'WebSite', f); assert.equal(site.name, 'IN-K', f); assert.equal(site.url, canon, f); assert.equal(site.inLanguage, lang, f);
   }
-  for (const f of ['app/index.html', 'cheatsheet/index.html', 'privacy.html']) { const h = read(f); assert.match(h, /<title>[^<]{7,}<\/title>/, f); assert.match(h, /<meta name="description" content="[^"]{20,}">/, f); assert.match(h, /<link rel="canonical" href="https:\/\/founderlkh\.github\.io\/in-k\//, f); }
+  for (const f of ['app/index.html', 'cheatsheet/index.html', 'privacy.html']) { const h = read(f); assert.match(h, /<title>[^<]{7,}<\/title>/, f); assert.match(h, /<meta name="description" content="[^"]{20,}">/, f); assert.match(h, /<link rel="canonical" href="https:\/\/in-k\.guide\//, f); }
 });
 
 test('counting visitors: every page people open can count, and the privacy page says so', () => {

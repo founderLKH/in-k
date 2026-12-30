@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <title>The Ultimate Korea Survival Cheat Sheet (2027 Edition), free PDF by IN-K</title>
 <meta name="description" content="Airport steps, map and taxi apps, taxi and pharmacy cards, food allergy cards, tax refunds and emergency numbers. A free 12-page PDF for your phone that works offline, for members of IN-K.">
-<link rel="canonical" href="https://founderlkh.github.io/in-k/cheatsheet/">
+<link rel="canonical" href="https://in-k.guide/cheatsheet/">
 <link rel="icon" href="../favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="IN-K">
 <meta property="og:title" content="The Ultimate Korea Survival Cheat Sheet (2027 Edition)">
 <meta property="og:description" content="Airport steps, map and taxi apps, taxi and pharmacy cards, food allergy cards, tax refunds and emergency numbers. A free 12-page PDF for your phone that works offline, for members of IN-K.">
-<meta property="og:url" content="https://founderlkh.github.io/in-k/cheatsheet/">
-<meta property="og:image" content="https://founderlkh.github.io/in-k/cheatsheet/share.jpg">
+<meta property="og:url" content="https://in-k.guide/cheatsheet/">
+<meta property="og:image" content="https://in-k.guide/cheatsheet/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -65,7 +65,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.t
 const GROUP=(window.INK_SET||{}).group;if((GROUP||'').startsWith('https://')){const a=el('a','','Come and say hi in the group.');a.href=GROUP;$('grp').replaceChildren(el('b','','IN-K is new, and the group is open. '),a)}
 if(I&&I.mails)$('mailrow').hidden=false;
 function done(fresh){const d=el('a','big','Download the PDF');d.href=PDF;d.setAttribute('download','');const a=el('a','big line','Open the app and make your badge');a.href='../app/#join';box.replaceChildren(el('h2','','You are in.'),d,a,el('small','','12 pages, about 1 MB. On an iPhone, tap Share and then Save to Files.'));if(fresh){d.focus();d.click()}return box}
-function caged(){const h=el('h2','','Open this page in your browser'),p=el('p','','Google sign-in does not work inside this app. Tap the menu (⋯) and choose “Open in browser”, or copy the link.'),c=el('button','','Copy the link');c.onclick=async()=>{try{await navigator.clipboard.writeText('https://founderlkh.github.io/in-k/cheatsheet/');c.textContent='Copied. Paste it in Chrome or Safari'}catch(e){c.textContent='founderlkh.github.io/in-k/cheatsheet/'}};box.replaceChildren(h,p);if(/Android/i.test(navigator.userAgent)){const o=el('a','big','Open in Chrome');o.href='intent://founderlkh.github.io/in-k/cheatsheet/#Intent;scheme=https;package=com.android.chrome;end';c.className='line';box.append(o)}box.append(c)}
+function caged(){const h=el('h2','','Open this page in your browser'),p=el('p','','Google sign-in does not work inside this app. Tap the menu (⋯) and choose “Open in browser”, or copy the link.'),c=el('button','','Copy the link');c.onclick=async()=>{try{await navigator.clipboard.writeText('https://in-k.guide/cheatsheet/');c.textContent='Copied. Paste it in Chrome or Safari'}catch(e){c.textContent='in-k.guide/cheatsheet/'}};box.replaceChildren(h,p);if(/Android/i.test(navigator.userAgent)){const o=el('a','big','Open in Chrome');o.href='intent://in-k.guide/cheatsheet/#Intent;scheme=https;package=com.android.chrome;end';c.className='line';box.append(o)}box.append(c)}
 if(read().join)done();
 else if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|TikTok|Bytedance|Barcelona|Threads|KAKAOTALK|Line\/|Snapchat|Pinterest/i.test(navigator.userAgent))caged();
 else if(I){addEventListener('load',()=>I.load().catch(()=>{}));

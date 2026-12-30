@@ -387,3 +387,28 @@ test('first home essentials: all twelve slots are filled (Coupang Partners 10, N
   assert.ok(read('privacy.html').includes(MY_PV) && read('my/index.html').includes(MY_PV), 'my disclosure');
   assert.match(read('essentials/index.html'), /location\.replace\('\.\.\/app\/#living-essentials'\)/);
 });
+
+test('the Korean fonts load only on the Korean page: other languages load a small Song Myung subset that covers every word of the day, and numbers use the page\'s own heading font', () => {
+  const full = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Song+Myung&display=swap">';
+  assert.ok(read('ko/index.html').includes(full), 'the Korean page keeps the full Korean fonts');
+  const chars = new Set([...LANGS, 'en'].flatMap(l => json(`today/${l}.json`).k.map(k => k[0])).join('') + '약');   // every word of the day, and the 약 seal of the four promises
+  for (const f of ['index.html', ...LANGS.filter(l => l !== 'ko').map(l => `${l}/index.html`)]) {
+    const h = read(f);
+    assert.ok(!h.includes('IBM+Plex+Sans+KR'), `${f}: still loads the Korean body font`);
+    const links = [...h.matchAll(/<link rel="stylesheet" href="(https:\/\/fonts\.googleapis\.com[^"]+)">/g)].map(m => m[1]);
+    assert.equal(links.length, 1, `${f}: one font stylesheet in the head`);
+    const m = links[0].match(/^https:\/\/fonts\.googleapis\.com\/css2\?family=Song\+Myung&text=([^&]+)&display=swap$/);
+    assert.ok(m, `${f}: the head loads only a Song Myung text subset, not the whole Korean family`);
+    const text = decodeURIComponent(m[1]);
+    for (const c of chars) assert.ok(text.includes(c), `${f}: "${c}" of the word of the day has no Song Myung glyph in the subset`);
+    assert.match(h, /en:'Noto\+Serif',fil:'Noto\+Serif',id:'Noto\+Serif'/, `${f}: English, Filipino and Indonesian headings use Noto Serif`);
+  }
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) {
+    const h = read(f);
+    assert.match(h, /\.sos b\{font:600 22px\/1\.1 var\(--head\);font-variant-numeric:tabular-nums;color:var\(--red\)\}/, `${f}: emergency numbers use the heading font with tabular figures`);
+    assert.match(h, /\.sky b\{display:block;font:600 27px\/1\.2 var\(--head\);font-variant-numeric:tabular-nums;color:var\(--red\)\}/, `${f}: weather figures use the heading font with tabular figures`);
+    assert.match(h, /:root\[lang=ko\] \.sos b\{font:400 22px\/1\.1 "Song Myung","Nanum Myeongjo",serif\}/, `${f}: Korean emergency numbers stay in Song Myung`);
+    assert.match(h, /:root\[lang=ko\] \.sky b\{font:400 27px\/1\.2 "Song Myung","Nanum Myeongjo",serif\}/, `${f}: Korean weather figures stay in Song Myung`);
+    assert.doesNotMatch(h, /"Song Myung","Nanum Myeongjo",serif;color:var\(--red\)/, `${f}: no number keeps a hard-coded Song Myung`);
+  }
+});

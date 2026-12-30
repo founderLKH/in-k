@@ -191,6 +191,18 @@ test('beside the contact address: how and when we reply, and where to send a wro
   for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) { const h = read(f); assert.match(h, /id="reply">[^<\[]*24[^<\[]*</, f); assert.match(h, /<details id="q3">.*?<a (?=[^>]*#contact)(?=[^>]*data-k="wrong")[^>]*>[^<]{4,}<\/a>.*?<\/details>/s, f); assert.match(h, /<div id="contact">.*?class="contact">.*?data-k="wrongc"/s, f); }
 });
 
+test('the footer says who made IN-K and asks readers to check the official links, in every language', () => {
+  const getT = h => { const i = h.indexOf('const T=') + 8; let d = 0, s = false, e = false; for (let k = i; k < h.length; k++) { const c = h[k]; if (s) { if (e) e = false; else if (c === '\\') e = true; else if (c === '"') s = false; } else if (c === '"') s = true; else if (c === '{') d++; else if (c === '}' && --d === 0) return JSON.parse(h.slice(i, k + 1)); } throw new Error('no T'); };
+  const said = new Set();
+  for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
+    const h = read(f), T = getT(h), m = h.match(/<p data-k="trust" class="small trust">([^<]+)<\/p>/);
+    assert.ok(m, `${f}: the trust line is missing`); assert.ok(m[1].length >= 15, `${f}: the trust line is too short`); assert.equal(m[1], T[l].trust, `${f}: the trust line and T differ`);
+    for (const k of Object.keys(T)) assert.ok(typeof T[k].trust === 'string' && T[k].trust.trim().length >= 15, `${f}: no trust line in ${k}`);
+    assert.match(h.slice(h.indexOf('<footer')), /data-k="notgov"[^>]*>[^<]+<\/p><p data-k="trust"/, `${f}: the trust line should sit right after the not-a-government line`); said.add(m[1]);
+  }
+  assert.equal(said.size, 20, 'every language says it in its own words');
+});
+
 test('the privacy text says the same in Korean, English, Khmer and Burmese', () => {
   const parts = html => Object.fromEntries([...html.matchAll(/<article lang="(\w+)"[^>]*>(.*?)<\/article>/gs)].map(m => [m[1], [...m[2].matchAll(/<dt>(.*?)<\/dt><dd>(.*?)<\/dd>/gs)].map(x => x[2].replace(/<[^>]+>/g, ' ').replace(/\S+@\S+/g, '').trim())]));   // the address is written in by script on privacy.html
   const all = parts(read('privacy.html')); assert.deepEqual(Object.keys(all), ['ko', 'en', 'km', 'my']);

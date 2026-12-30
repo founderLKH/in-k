@@ -101,6 +101,7 @@
 | 90일 안에 외국인등록, 이사하면 15일 안에 신고(출입국이나 주민센터), 등록증 35,000원 | 현재 시행 (출입국관리법 제31조, 제36조) | https://www.hikorea.go.kr , https://www.ydp.go.kr/www/contents.do?key=2684 |
 | 하이코리아 방문예약: 2026-12-15부터 회원가입 후 이용, 2026-12-24부터 외국인등록·국내거소신고를 하지 않은 외국인은 온라인 방문예약 일시 중단(재개 시 공지). 예약 없이 관할 출입국관서 방문 가능, 국민인 가족·고용주 명의 예약 가능(가족관계·재직 증명 지참), 기존 예약은 유효. 체류만료일 조회 등 일부 조회는 2026-12-31까지 중단 | 현재 시행 (하이코리아 공지 2026-12-21, 2026-12-24) | https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2048&BBS_SEQ=1&BBS_GB_CD=BS10 , https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2045&BBS_SEQ=1&BBS_GB_CD=BS10 |
 | 하이코리아 개인정보 유출 안내: 2026-12-14·12-19 무단 접근으로 여권번호·국적·생년월일·체류자격·체류기간 만료일이 조회됨. 통보받은 사람은 확인 신청서를 seoulimmigration@korea.kr로 제출. 법무부는 회신 메일에서 링크 클릭·첨부파일 실행·비밀번호·금융정보를 요구하지 않음 | 현재 시행 (하이코리아 공지 2026-12-23, 2026-12-28) | https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2047&BBS_SEQ=1&BBS_GB_CD=BS10 , https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2050&BBS_SEQ=1&BBS_GB_CD=BS10 |
+| 유출 범위 확대(2026-12-29 법무부 알림): K-ETA(12-13)·비자포털·하이코리아(12-14)·하이코리아(12-19) 외부 공격. 잠정치 K-ETA 신청 약 12,000건·비자포털 사증 신청 약 352,000건·하이코리아 체류 약 34,000건 = 약 398,000건, 정확한 규모는 개인정보보호위원회 조사로 확정 예정. 성명·생년월일·국적·여권번호·연락처, 체류자격·체류만료일(개인마다 다름). 대상자 개별 통지 및 홈페이지 공지 | 시행 중 (잠정치) | https://www.korea.kr/briefing/actuallyView.do?newsId=148978964 , https://moj.go.kr/bbs/moj/183/613696/artclView.do , https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2050&BBS_SEQ=1&BBS_GB_CD=BS10 |
 | 외국인의 등록과 주소 신고는 주민등록, 전입신고와 같은 효력. 확정일자와 함께 보증금을 지켜 줌 | 현재 시행 (출입국관리법 제88조의2, 대법원 2015다254507) | https://www.lawtimes.co.kr/Content/Article?serial=152267 |
 | 선불 유심은 여권, 은행은 여권이나 등록증, 지점마다 다름 | 은행과 통신사마다 다름 | https://studyinkorea.go.kr/ko/life/livingAndHousing.do |
 | 본인인증(PASS)이 등록증 전에는 대부분 안 됨 | 앱의 `본인인증이 안 될 때`와 같은 내용. 공식 문장은 찾지 못함 **[확인 필요]** | 통신사 114 |
@@ -161,6 +162,15 @@
 
 보일러 버튼의 뜻과 주소 예시(서울특별시 종로구 세종대로 209, 1403호), 영문 예시(101-dong 202-ho, 123 Teheran-ro, Gangnam-gu, Seoul, Republic of Korea)는 설명용 예시이며 실제 배송 주소가 아닙니다.
 
+## 고용보험과 외국인 기초안전보건교육 (`#living-work`, 2026년 12월 30일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 2027-01-01부터 고용보험 가입 기준이 '월 60시간 이상 근로'에서 '한 사업장 월 보수 800,000원 이상'으로 변경. 여러 사업장 보수를 합쳐 800,000원 이상이면 본인 신청으로 가입. 같은 사업장 3개월 이상 계속 근로 또는 일용근로자는 800,000원 미만이어도 적용. 실업급여 보험료율 1.8%→2.0%(근로자 1.0%, 사업주 1.0%) | 시행 예정 (2026-12-29 국무회의 의결, 시행일 2027-01-01) | 고용노동부 보도자료 https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490 , https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795800 , 고용보험법 제10조(법률 제21473호) https://www.law.go.kr/LSW/lsInfoR.do?chrClsCd=010202&efYd=20270101&lsiSeq=284449 |
+| 2027-01-08부터 외국인근로자를 새로 채용하는 사업주는 기초안전보건교육(온라인 무료 3시간, kosha.step.or.kr)을 이수하도록 해야 함. 대상: 임금을 목적으로 일하는 외국인근로자(E-9·H-2·E-10 등 외국인고용법 제2조 + C-4·E-7·E-8·F-2·F-4·F-5·F-6·H-1 8개 체류자격), E-1~E-6 제외. 외국인고용법 취업교육·건설업 기초안전보건교육·승무 전 안전교육·이전에 이 교육을 이수한 경우 면제, 시행령 별표1에 따라 채용 시 교육이 적용되지 않는 사업장(50인 미만 농·어업 등) 적용 제외. 위반 사업주 과태료 500만원 이하 | 시행 예정 (법 시행일 2027-01-08) | 산업안전보건법 제31조의2(법률 제21853호) https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20270108&joNo=003102&lsClsCd=L&lsNm=%EC%82%B0%EC%97%85%EC%95%88%EC%A0%84%EB%B3%B4%EA%B1%B4%EB%B2%95&mode=11 , 고용노동부 보도자료 https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=20490 , 고용노동부 안내자료(2026-12-28) https://www.moel.go.kr/policy/policydata/view.do?bbs_seq=20261201378 |
+
+시행령·시행규칙이 아직 공포 전이어서 교육 대상·면제 범위의 최종 문구는 공포 뒤 다시 확인한다. 고용보험법 시행령·산업안전보건법 시행령 개정안은 2026-12-29 국무회의에서 의결됐다.
+
 ## 옛 안내의 공식 페이지 (2026년 12월 26일 확인. 입국, 유학, 운전은 28일)
 
 앱의 안내 아래에 보이는 공식 페이지입니다. 문장마다의 출처는 아직 적지 않았으니, 안내를 고칠 때 이 페이지에서 다시 확인하고 위와 같은 표를 만듭니다.
@@ -176,6 +186,7 @@
 | 일자리와 비자 `#living-work` | https://www.hikorea.go.kr , https://www.work24.go.kr |
 | 한국에서 운전하기 `#living-drive` | https://www.safedriving.or.kr |
 | 사기와 불법 알바 `#living-scam` | https://www.fss.or.kr |
+| 일자리와 비자 `#living-work` (30일 확인) | https://www.hikorea.go.kr , https://www.work24.go.kr , https://www.moel.go.kr , https://www.law.go.kr |
 
 ## 대한민국 지도 (`#map`, 2026년 12월 28일 확인)
 

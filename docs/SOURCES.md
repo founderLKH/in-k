@@ -76,7 +76,7 @@
 
 송금 주의, 방을 보기 전에 돈을 보내지 않기, 서류 공증은 학교와 대사관마다 달라 "먼저 물어보기"로만 썼습니다.
 
-## 사기 예방, 공과금, 한국을 떠날 때 (`#living-scam`, `#living-utility`, `#living-leave`, 2026년 12월 28일 확인)
+## 사기 예방, 공과금, 한국을 떠날 때 (`#living-scam`, `#living-utility`, `#living-leave`, 2026년 12월 28일 확인, `#living-leave` 하이코리아 공지는 12월 31일 확인)
 
 | 내용 | 상태 | 출처 |
 | --- | --- | --- |
@@ -89,6 +89,8 @@
 | 전기 상담 123은 24시간, 고지서 내는 법 | 현재 시행 | https://junggu.seoul.kr/english/content.do?cmsid=14834 , https://www.incheon.go.kr/en/EN050206 |
 | 서울 수도 상담 120 | 현재 시행 | https://arisu.seoul.go.kr |
 | 출국할 때 외국인등록증 반납과 예외, 출국만기보험(1개월 전~7일 전, 02-2261-8400) | 현재 시행 (출입국관리법 제37조) | https://www.easylaw.go.kr/CSA/template/hwp/csm/2042/4-2-1-2/parsed/content.view.html , https://www.hikorea.go.kr , 1345 |
+| 하이코리아 자진출국 사전 온라인 신고(신고·조회) 잠정 중단(2026-12-20~, 재개 시 공지). 새 신고는 출국일 기준 15일 전(공휴일 포함)부터 3일 전(공휴일 제외)까지 체류지 관할 출입국·외국인청(사무소·출장소) 직접 방문(자진출국신고서·여권·출국 항공권(예약 확인서)·범칙금액 지참, 심사). 이미 온라인으로 신고한 사람은 그대로 유효 — 신고한 출국 예정일에 공항(항만) 출입국·외국인청 민원실에서 출국 | 시행 중 (2026-12-20~) | https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2041&BBS_SEQ=1&BBS_GB_CD=BS10 |
+| 하이코리아 외국인 등록증/거소증 유효확인 서비스 잠정 중단(2026-12-20~, 재개 시 공지). 유효 확인이 필요하면 가까운 출입국·외국인청(사무소·출장소) 문의 | 시행 중 (2026-12-20~) | https://www.hikorea.go.kr/board/BoardDetailR.pt?NTCCTT_SEQ=2043&BBS_SEQ=1&BBS_GB_CD=BS10 |
 | 국민연금 반환일시금: 나라나 비자(E-9, H-2)에 따라, 출국 전 1개월 안에 신청, 1355 | 2026년 5월 기준 | https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0084M0.do |
 | 1개월 넘게 외국에 있으면 출국한 다음 날 건강보험(지역가입자) 자격이 끝남 | 현재 시행 (보건복지부고시 제2025-69호 제4조) | https://www.nhis.or.kr/lm/lmxsrv/law/lawFullContent.do?SEQ=41 |
 

@@ -24,7 +24,7 @@ window.INK_SET = {
             si: "නව: නොමිලේ 2027 කොරියානු චීට් ෂීට්. පිටු 12, නොබැඳි ලෙස ක්‍රියා කරයි.",
             ur: "نیا: مفت 2027 کوریا چیٹ شیٹ۔ 12 صفحات، آف لائن کام کرتا ہے۔",
             es: "Nuevo: la hoja de referencia gratuita de Corea 2027. 12 páginas, funciona sin conexión.",
-            link: "https://founderlkh.github.io/in-k/cheatsheet/" },
+            link: "https://in-k.guide/cheatsheet/" },
 
   // 2. 페이스북 그룹 주소. 넣으면 앱의 글쓰기 양식, 환영 글, 그룹 열기 버튼이 켜집니다.
   group: "",
@@ -62,8 +62,8 @@ window.INK_SET = {
   },
 
   // 4-1. 화면 안에 보이는 진짜 지도. 키를 넣은 회사의 지도 버튼만 홈페이지와 앱에 나옵니다. 비워 두면 안 보입니다.
-  //   naver: 네이버 클라우드 Maps의 Client ID (Client Secret은 절대 넣지 않기). 등록할 주소 https://founderlkh.github.io
-  //   kakao: 카카오 디벨로퍼스의 JavaScript 키 (REST API 키와 어드민 키는 절대 넣지 않기). 등록할 주소 https://founderlkh.github.io
+  //   naver: 네이버 클라우드 Maps의 Client ID (Client Secret은 절대 넣지 않기). 등록할 주소 https://in-k.guide (예전 https://founderlkh.github.io 도 함께 등록)
+  //   kakao: 카카오 디벨로퍼스의 JavaScript 키 (REST API 키와 어드민 키는 절대 넣지 않기). 등록할 주소 https://in-k.guide (예전 https://founderlkh.github.io 도 함께 등록)
   //   tmap:  SK open API의 appKey. 등록한 주소에서만 쓰게 막는 기능을 확인하지 못했으니 꼭 무료 상품으로만 만들기
   maps: { naver: "", kakao: "", tmap: "" },
 

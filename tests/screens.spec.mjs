@@ -646,7 +646,7 @@ test('first home essentials: both official affiliate disclosures sit right under
 });
 
 test('the guide pages for search read on a phone, fit 320, 360 and 1280, and lead into the app', async ({ page, site }) => {
-  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai', 'apps-without-arc']) {
+  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai', 'apps-without-arc', 'embassies-korea']) {
     await page.goto(`${site}guides/${g}/`); await expect(page.locator('h1')).toHaveText(/\S{4}/); await expect(page.locator('#faq details').first()).toBeVisible(); await expect(page.locator('a[href*="app/#"]').first()).toBeVisible();
     await expect(page.locator('#sources')).toContainText(/checked \d+ \w+ 202\d/i); for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${g} at ${w}`); }
   }
@@ -741,4 +741,26 @@ test('the free KML station map page: three import steps, a working download link
   const r = await page.request.get(site + 'free/in-k-korea-spots.kml'); expect(r.status()).toBe(200);
   const kml = await r.text(); expect(kml).toContain('<kml xmlns="http://www.opengis.net/kml/2.2">'); expect((kml.match(/<Placemark>/g) || []).length).toBe(1152);
   await expect(page.locator('.more a[href="../tools/"]')).toBeVisible(); await page.locator('.more a[href="../tools/"]').click(); await expect(page).toHaveURL(/tools\/$/);
+});
+
+// 2027-01-02: the foreign embassies and consulates directory — 127 rows, one search box for English and Korean names, and no sideways scroll at 320, 360 and 1280.
+test('the foreign embassies directory: 127 missions, a live search by English or Korean name, and tables that fit 320, 360 and 1280', async ({ page, site }) => {
+  await page.goto(site + 'guides/embassies-korea/'); await expect(page.locator('h1')).toContainText('Embassies');
+  await expect(page.locator('table.dir tbody tr')).toHaveCount(127); await expect(page.locator('#emb tbody tr')).toHaveCount(116); await expect(page.locator('#con tbody tr')).toHaveCount(11);
+  await expect(page.locator('#count')).toHaveText('Showing 127 of 127 missions');
+  for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `embassies at ${w}`); }
+  await page.setViewportSize({ width: 360, height: 760 });
+  for (const t of ['119', '112', '02-3210-0404', '1345']) await expect(page.locator(`#help a[href^="tel:${t.replaceAll('-', '')}"]`).first()).toBeVisible();
+  await expect(page.locator('#faq details')).toHaveCount(6);
+  await page.fill('#q', 'viet'); await expect(page.locator('#count')).toHaveText('Showing 2 of 127 missions'); await expect(page.locator('#emb tbody tr:visible')).toHaveCount(1); await expect(page.locator('#emb tbody tr:visible')).toContainText('Vietnam'); await expect(page.locator('#con tbody tr:visible')).toHaveCount(1); await expect(page.locator('#con tbody tr:visible')).toContainText('Vietnam'); await expect(page.locator('#none')).toBeHidden();
+  await page.fill('#q', '베트남'); await expect(page.locator('#count')).toHaveText('Showing 2 of 127 missions'); await expect(page.locator('#emb tbody tr:visible')).toContainText('Vietnam');
+  await page.fill('#q', 'usa'); await expect(page.locator('#count')).toHaveText('Showing 2 of 127 missions'); await expect(page.locator('#emb tbody tr:visible')).toContainText('United States'); await expect(page.locator('#con tbody tr:visible')).toContainText('United States');
+  await page.fill('#q', 'turkiye'); await expect(page.locator('#count')).toHaveText('Showing 1 of 127 missions'); await expect(page.locator('#emb tbody tr:visible')).toContainText('Türkiye'); await expect(page.locator('#consulates')).toBeHidden();
+  await page.fill('#q', 'cote'); await expect(page.locator('#count')).toHaveText('Showing 1 of 127 missions'); await expect(page.locator('#emb tbody tr:visible')).toContainText("Côte d'Ivoire");
+  await page.fill('#q', 'embassy of'); await expect(page.locator('#count')).toHaveText('Showing 0 of 127 missions'); await expect(page.locator('#none')).toBeVisible(); await expect(page.locator('#emb')).toBeHidden(); await expect(page.locator('#consulates')).toBeHidden();
+  await page.fill('#q', 'busan'); await expect(page.locator('#count')).toHaveText('Showing 8 of 127 missions'); await expect(page.locator('#emb')).toBeHidden(); await expect(page.locator('#q')).toBeVisible(); await expect(page.locator('#consulates')).toBeVisible(); await expect(page.locator('#con tbody tr:visible')).toHaveCount(8);
+  await page.fill('#q', '제주'); await expect(page.locator('#count')).toHaveText('Showing 2 of 127 missions'); await expect(page.locator('#con tbody tr:visible')).toHaveCount(2); await expect(page.locator('#con tbody tr:visible').first()).toContainText('Jeju');
+  await page.fill('#q', ''); await expect(page.locator('#count')).toHaveText('Showing 127 of 127 missions'); await expect(page.locator('#consulates')).toBeVisible(); await expect(page.locator('#list')).toBeVisible(); await expect(page.locator('#emb tbody tr:visible')).toHaveCount(116);
+  await fits(page, 'embassies after searching');
+  await page.locator('.more a[href="../"]').click(); await expect(page).toHaveURL(/guides\/$/); await expect(page.locator('a[href="embassies-korea/"]')).toBeVisible();
 });

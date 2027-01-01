@@ -259,6 +259,23 @@ IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 �
 - 지하철·기차 자료에 함께 들어 있는 58개 역(서울역·부산역·대구역 등, 같은 이름 1 km 안)은 핀 하나로 합치고 노선과 열차를 모두 적었습니다.
 - Google My Maps 도움말(https://support.google.com/mymaps/answer/3024836)에 KML 폴더와 HTML로 꾸민 말풍선이 다 들어오지 않을 수 있다고 적혀 있어, 페이지에는 My Maps가 폴더를 레이어로 유지하거나 한 레이어로 합칠 수 있고 Google Earth는 폴더를 그대로 둔다고 적었습니다. My Maps 한 레이어 2,000행 제한보다 1,152곳이 적습니다.
 
+## 외교부 주한 외국 공관 디렉토리 (`/guides/embassies-korea/`, 2027년 1월 2일 확인)
+
+외교부 「주한공관주소록」(<https://www.mofa.go.kr/www/pgm/m_4073/uss/cnsrshp/inKoEmblgbdAdres.do>)을 2027년 1월 2일 읽었습니다. 그 페이지에 있던 158개 항목 가운데 주한 대사관 116곳과 서울 밖 영사관 11곳(부산·광주·제주) 모두 127곳을 정적 디렉토리(`/guides/embassies-korea/`)로 옮겼습니다. 나머지 31개 항목은 UN 기구·국제기구(WHO, 유엔난민기구, 유엔기념공원 등)와 유럽연합 대표부, 한-아세안 센터, 한중일3국협력사무소라서 대사관·영사관 표에는 넣지 않았고 페이지에도 그렇게 적었습니다. 주소·우편번호·전화번호·외교부 수정일은 외교부 페이지에 적힌 그대로이고, 전화번호는 지역번호(서울 02, 부산 051, 광주 062, 제주 064)만 붙여 표시하며 숫자는 바꾸지 않았습니다(예: 794-6482~3 → 02-794-6482, 02-794-6483처럼 원문의 범위 표기를 풀어 표시). 부산 필리핀 총영사관은 외교부 항목에 전화번호가 점(.)으로만 적혀 있어 페이지에 `Not listed on MOFA`라고 적었습니다. 공식 홈페이지는 외교부 페이지가 직접 링크한 14곳과 2027년 1월 2일 IN-K가 직접 열어 공관 이름을 확인한 39곳, 모두 53곳만 싣고, 확인하지 못한 74곳은 공식 사이트라고 적지 않고 검색 링크만 둡니다. 자료는 `guides/embassies-korea/data.json`에 있고 `node guides/embassies-korea/build.mjs`로 페이지를 다시 만듭니다. 외교부 목록을 다시 읽을 때는 data.json과 이 표, 페이지의 확인일을 함께 고칩니다.
+
+| 내용 | 출처 | 확인한 날 |
+| --- | --- | --- |
+| 주한 대사관 116곳·영사관 11곳의 주소·우편번호·전화번호·외교부 수정일 | 외교부 주한공관주소록 https://www.mofa.go.kr/www/pgm/m_4073/uss/cnsrshp/inKoEmblgbdAdres.do (32쪽 158항목) | 2027-01-02 |
+| 공식 홈페이지 14곳(외교부 페이지에 링크된 주소): Algeria algerianemb.or.kr, Angola angolaembassy.or.kr, Argentina ecore.cancilleria.gob.ar, Australia southkorea.embassy.gov.au, Austria bmeia.gv.at, Estonia seoul.mfa.ee, Italy ambseoul.esteri.it, Japan kr.emb-japan.go.jp, Lebanon lebanoninkorea.com, Sierra Leone sierra-leone.or.kr, Consulate General of China in Busan busan.china-consulate.gov.cn, Consulate General of Vietnam in Busan vnconsulate-busan.org, Consulate General of China in Gwangju gwangju.china-consulate.gov.cn, Consulate General of Japan in Jeju jeju.kr.emb-japan.go.jp | 같은 외교부 주한공관주소록 | 2027-01-02 |
+| 공식 홈페이지 39곳(IN-K가 열어 페이지 제목에서 해당 공관을 확인): Azerbaijan seoul.mfa.gov.az, Belarus korea.mfa.gov.by, Bolivia embolcorea.com, Brazil gov.br, Chile chile.gob.cl, China kr.china-embassy.gov.cn, Czechia mzv.gov.cz, Denmark um.dk, Finland finlandabroad.fi, France kr.diplomatie.gouv.fr, Georgia korea.mfa.gov.ge, Germany seoul.diplo.de, Honduras hondurasembassykr.com, Hungary seoul.mfa.gov.hu, India indembassyseoul.gov.in, Indonesia kemlu.go.id, Israel embassies.gov.il, Kazakhstan gov.kz, Kenya kenya-embassy.or.kr, Luxembourg seoul.mae.lu, Malaysia kln.gov.my, Myanmar myanmar-embassy-seoul.com, Nepal kr.nepalembassy.gov.np, Netherlands netherlandsandyou.nl, New Zealand mfat.govt.nz, Nigeria nigerianembassy.or.kr, Norway norway.no, Peru gob.pe, Philippines philembassy-seoul.com, Serbia seoul.mfa.gov.rs, Singapore seoul.mfa.gov.sg, Spain exteriores.gob.es, Thailand seoul.thaiembassy.org, Turkmenistan korea.tmembassy.gov.tm, Ukraine korea.mfa.gov.ua, United Arab Emirates mofa.gov.ae, United Kingdom gov.uk, United States kr.usembassy.gov, Vietnam vnembassy-seoul.mofa.gov.vn | 각 공관 공식 홈페이지. 정부24 외국인서비스의 주한대사관 안내(https://www.gov.kr/portal/foreigner/ko/m010402)도 함께 봄 | 2027-01-02 |
+| 긴급연락처: 119(구급·소방), 112(경찰), 02-3210-0404(외교부 영사안전콜센터, 24시간), 1345(출입국·외국인 고객센터), 1330(관광안내) | 외교부 주한공관주소록 페이지 아래 안내(02-3210-0404, 영사안전콜센터 24시간), https://www.hikorea.go.kr , https://english.visitkorea.or.kr | 2027-01-02 |
+| 지도 검색 링크: Google 지도 `https://www.google.com/maps/search/?api=1&query=검색어`, 네이버 지도 `https://map.naver.com/p/search/검색어` | Google Maps URLs 안내(https://developers.google.com/maps/documentation/urls/get-started), https://map.naver.com | 2027-01-02 |
+
+- 외교부 페이지는 공관별로 홈페이지가 있는 곳만 제목에 링크를 걸고, 나머지는 국가명만 bold로 둡니다. 링크가 깨졌거나(예: 주부산필리핀총영사관 `http://.`) 응답하지 않는 주소는 표에서 뺐습니다(몽골·아프가니스탄·주부산러시아·키르기스스탄·콩고·쿠바·크로아티아 등).
+- 일본(www.kr.emb-japan.go.jp, www.jeju.kr.emb-japan.go.jp)은 공식 사이트가 자동 접속을 막아(HTTP 403) IN-K의 확인 요청에 제목을 주지 않았습니다. 외교부가 직접 링크한 공식 주소라서 그대로 실었습니다. 우크라이나(korea.mfa.gov.ua)는 정부24 안내에 있는 공식 주소입니다.
+- 외교부 항목의 수정일은 오래된 것도 있습니다(예: 크로아티아 2020-01-14, 브루나이 2019-09-03). 페이지의 각 줄에 `MOFA updated` 날짜를 그대로 적어 독자가 직접 판단하게 합니다.
+- 영어 국가명은 외교부의 한글 국명을 IN-K가 영어권 통용 표기로 옮긴 것입니다(예: 체코 Czechia, 튀르키예 Türkiye, 코트디부아르 Côte d'Ivoire, 콩고(D.R.) Democratic Republic of the Congo). 검색 상자에는 한국어 국명과 흔한 별칭(USA, UK, UAE, Turkey, Czech Republic, Vietnam/Viet Nam 등)도 들어갑니다.
+
 ## 홈페이지의 숫자
 
 | 숫자 | 출처 | 확인한 때 |

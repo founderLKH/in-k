@@ -1,0 +1,2569 @@
+{
+ "source": {
+  "name": "Ministry of Foreign Affairs (MOFA) — 주한공관주소록 (Diplomatic missions in Korea: address list)",
+  "url": "https://www.mofa.go.kr/www/pgm/m_4073/uss/cnsrshp/inKoEmblgbdAdres.do",
+  "checked": "2027-01-02",
+  "entries_on_mofa_page": 158,
+  "embassies": 116,
+  "consulates": 11,
+  "other_missions_not_listed": 31
+ },
+ "missions": [
+  {
+   "id": "e001",
+   "name_en": "Afghanistan",
+   "name_ko": "아프가니스탄",
+   "country_ko": "아프가니스탄",
+   "country_en": "Afghanistan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 독서당로 90",
+   "zip": "04420",
+   "phone_raw": "793-3535",
+   "phones": [
+    "02-793-3535"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.01.17",
+   "aliases": []
+  },
+  {
+   "id": "e002",
+   "name_en": "Algeria",
+   "name_ko": "알제리",
+   "country_ko": "알제리",
+   "country_en": "Algeria",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 회나무로 81",
+   "zip": "04344",
+   "phone_raw": "794-5034~6",
+   "phones": [
+    "02-794-5034",
+    "02-794-5035",
+    "02-794-5036"
+   ],
+   "website": "http://www.algerianemb.or.kr/",
+   "site_via": "mofa",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e003",
+   "name_en": "Angola",
+   "name_ko": "앙골라",
+   "country_ko": "앙골라",
+   "country_en": "Angola",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 성북구 선잠로5길 14",
+   "zip": "02839",
+   "phone_raw": "792-8463",
+   "phones": [
+    "02-792-8463"
+   ],
+   "website": "https://angolaembassy.or.kr/",
+   "site_via": "mofa",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e004",
+   "name_en": "Argentina",
+   "name_ko": "아르헨티나",
+   "country_ko": "아르헨티나",
+   "country_en": "Argentina",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 녹사평대로 206 천우빌딩 5층",
+   "zip": "04345",
+   "phone_raw": "796-8144",
+   "phones": [
+    "02-796-8144"
+   ],
+   "website": "https://ecore.cancilleria.gob.ar/",
+   "site_via": "mofa",
+   "mofa_updated": "2024.10.28",
+   "aliases": []
+  },
+  {
+   "id": "e005",
+   "name_en": "Australia",
+   "name_ko": "호주",
+   "country_ko": "호주",
+   "country_en": "Australia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 종로1, 교보빌딩 19층",
+   "zip": "03154",
+   "phone_raw": "2003-0100",
+   "phones": [
+    "02-2003-0100"
+   ],
+   "website": "https://southkorea.embassy.gov.au/",
+   "site_via": "mofa",
+   "mofa_updated": "2024.04.26",
+   "aliases": []
+  },
+  {
+   "id": "e006",
+   "name_en": "Austria",
+   "name_ko": "오스트리아",
+   "country_ko": "오스트리아",
+   "country_en": "Austria",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 종로1,  교보빌딩 21층",
+   "zip": "03154",
+   "phone_raw": "721-1700",
+   "phones": [
+    "02-721-1700"
+   ],
+   "website": "https://www.bmeia.gv.at/oeb-seoul",
+   "site_via": "mofa",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e007",
+   "name_en": "Azerbaijan",
+   "name_ko": "아제르바이잔",
+   "country_ko": "아제르바이잔",
+   "country_en": "Azerbaijan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 퇴계로 97 고려대연각타워 15층",
+   "zip": "04535",
+   "phone_raw": "767-6200",
+   "phones": [
+    "02-767-6200"
+   ],
+   "website": "https://seoul.mfa.gov.az/en",
+   "site_via": "checked",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e008",
+   "name_en": "Bahrain",
+   "name_ko": "바레인",
+   "country_ko": "바레인",
+   "country_en": "Bahrain",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 한강대로 416, 서울스퀘어빌딩 22층",
+   "zip": "04637",
+   "phone_raw": "02-3273-7077",
+   "phones": [
+    "02-3273-7077"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.12.02",
+   "aliases": []
+  },
+  {
+   "id": "e009",
+   "name_en": "Bangladesh",
+   "name_ko": "방글라데시",
+   "country_ko": "방글라데시",
+   "country_en": "Bangladesh",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로6길 17",
+   "zip": "04393",
+   "phone_raw": "796-4056/7",
+   "phones": [
+    "02-796-4056",
+    "02-796-4057"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e010",
+   "name_en": "Belarus",
+   "name_ko": "벨라루스",
+   "country_ko": "벨라루스",
+   "country_en": "Belarus",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 회나무로44길 90",
+   "zip": "04346",
+   "phone_raw": "2237-8171",
+   "phones": [
+    "02-2237-8171"
+   ],
+   "website": "https://korea.mfa.gov.by/ru/",
+   "site_via": "checked",
+   "mofa_updated": "2026.04.30",
+   "aliases": []
+  },
+  {
+   "id": "e011",
+   "name_en": "Belgium",
+   "name_ko": "벨기에",
+   "country_ko": "벨기에",
+   "country_en": "Belgium",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 이태원로45길 23",
+   "zip": "04349",
+   "phone_raw": "749-0381~4",
+   "phones": [
+    "02-749-0381",
+    "02-749-0382",
+    "02-749-0383",
+    "02-749-0384"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.10.28",
+   "aliases": []
+  },
+  {
+   "id": "e012",
+   "name_en": "Bolivia",
+   "name_ko": "볼리비아",
+   "country_ko": "볼리비아",
+   "country_en": "Bolivia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 55, 부영태평빌딩 20층",
+   "zip": "04513",
+   "phone_raw": "318-1767",
+   "phones": [
+    "02-318-1767"
+   ],
+   "website": "https://www.embolcorea.com/",
+   "site_via": "checked",
+   "mofa_updated": "2026.02.19",
+   "aliases": []
+  },
+  {
+   "id": "e013",
+   "name_en": "Brazil",
+   "name_ko": "브라질",
+   "country_ko": "브라질",
+   "country_en": "Brazil",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 청와대로 73",
+   "zip": "03054",
+   "phone_raw": "738-4970 / 720-4428",
+   "phones": [
+    "02-738-4970",
+    "02-720-4428"
+   ],
+   "website": "https://www.gov.br/mre/pt-br/embaixada-seul",
+   "site_via": "checked",
+   "mofa_updated": "2026.07.28",
+   "aliases": []
+  },
+  {
+   "id": "e014",
+   "name_en": "Brunei",
+   "name_ko": "브루나이",
+   "country_ko": "브루나이",
+   "country_en": "Brunei",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 자하문로 133",
+   "zip": "03031",
+   "phone_raw": "790-1078/9",
+   "phones": [
+    "02-790-1078",
+    "02-790-1079"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2019.09.03",
+   "aliases": [
+    "Brunei Darussalam"
+   ]
+  },
+  {
+   "id": "e015",
+   "name_en": "Bulgaria",
+   "name_ko": "불가리아",
+   "country_ko": "불가리아",
+   "country_en": "Bulgaria",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 한남대로 102-8",
+   "zip": "04418",
+   "phone_raw": "794-8625/6",
+   "phones": [
+    "02-794-8625",
+    "02-794-8626"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.04.26",
+   "aliases": []
+  },
+  {
+   "id": "e016",
+   "name_en": "Cambodia",
+   "name_ko": "캄보디아",
+   "country_ko": "캄보디아",
+   "country_en": "Cambodia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 55, 부영태평빌딩 14층",
+   "zip": "04513",
+   "phone_raw": "3785-1041",
+   "phones": [
+    "02-3785-1041"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e017",
+   "name_en": "Canada",
+   "name_ko": "캐나다",
+   "country_ko": "캐나다",
+   "country_en": "Canada",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 정동길 21",
+   "zip": "04518",
+   "phone_raw": "3783-6000",
+   "phones": [
+    "02-3783-6000"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e018",
+   "name_en": "Chile",
+   "name_ko": "칠레",
+   "country_ko": "칠레",
+   "country_en": "Chile",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 퇴계로 97 고려대연각빌딩 1801호",
+   "zip": "04535",
+   "phone_raw": "779-2610",
+   "phones": [
+    "02-779-2610"
+   ],
+   "website": "https://www.chile.gob.cl/corea-del-sur/",
+   "site_via": "checked",
+   "mofa_updated": "2022.07.29",
+   "aliases": []
+  },
+  {
+   "id": "e019",
+   "name_en": "China",
+   "name_ko": "중국",
+   "country_ko": "중국",
+   "country_en": "China",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 명동2길 27",
+   "zip": "04536",
+   "phone_raw": "771-9020",
+   "phones": [
+    "02-771-9020"
+   ],
+   "website": "https://kr.china-embassy.gov.cn/kor/",
+   "site_via": "checked",
+   "mofa_updated": "2025.04.11",
+   "aliases": [
+    "People's Republic of China",
+    "PRC"
+   ]
+  },
+  {
+   "id": "e020",
+   "name_en": "Colombia",
+   "name_ko": "콜롬비아",
+   "country_ko": "콜롬비아",
+   "country_en": "Colombia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 종로1, 교보빌딩 11층",
+   "zip": "03154",
+   "phone_raw": "720-1361/9",
+   "phones": [
+    "02-720-1361",
+    "02-720-1369"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.07.28",
+   "aliases": []
+  },
+  {
+   "id": "e021",
+   "name_en": "Costa Rica",
+   "name_ko": "코스타리카",
+   "country_ko": "코스타리카",
+   "country_en": "Costa Rica",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 퇴계로 97, 고려대연각빌딩 902호",
+   "zip": "04535",
+   "phone_raw": "753-9300/9400",
+   "phones": [
+    "02-753-9300",
+    "02-753-9400"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.04.24",
+   "aliases": []
+  },
+  {
+   "id": "e022",
+   "name_en": "Côte d'Ivoire",
+   "name_ko": "코트디부아르",
+   "country_ko": "코트디부아르",
+   "country_en": "Côte d'Ivoire",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 55 부영태평빌딩 19층",
+   "zip": "04513",
+   "phone_raw": "3785-0561/2",
+   "phones": [
+    "02-3785-0561",
+    "02-3785-0562"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.07.13",
+   "aliases": [
+    "Ivory Coast",
+    "Cote d'Ivoire"
+   ]
+  },
+  {
+   "id": "e023",
+   "name_en": "Croatia",
+   "name_ko": "크로아티아",
+   "country_ko": "크로아티아",
+   "country_en": "Croatia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구  퇴계로 97 고려대연각타워 1302호",
+   "zip": "04535",
+   "phone_raw": "310-9660",
+   "phones": [
+    "02-310-9660"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2020.01.14",
+   "aliases": []
+  },
+  {
+   "id": "e024",
+   "name_en": "Cuba",
+   "name_ko": "쿠바",
+   "country_ko": "쿠바",
+   "country_en": "Cuba",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로4길 25 901호",
+   "zip": "04527",
+   "phone_raw": "02-6366-9905",
+   "phones": [
+    "02-6366-9905"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.04.10",
+   "aliases": []
+  },
+  {
+   "id": "e025",
+   "name_en": "Czechia",
+   "name_ko": "체코",
+   "country_ko": "체코",
+   "country_en": "Czechia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 종로1길 50 더케이트윈타워 B동 7층",
+   "zip": "03142",
+   "phone_raw": "725-6765",
+   "phones": [
+    "02-725-6765"
+   ],
+   "website": "https://mzv.gov.cz/seoul/",
+   "site_via": "checked",
+   "mofa_updated": "2023.10.17",
+   "aliases": [
+    "Czech Republic"
+   ]
+  },
+  {
+   "id": "e026",
+   "name_en": "Democratic Republic of the Congo",
+   "name_ko": "콩고(D.R.)",
+   "country_ko": "콩고(D.R.)",
+   "country_en": "Democratic Republic of the Congo",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 회나무로 73-1",
+   "zip": "04344",
+   "phone_raw": "722-7958",
+   "phones": [
+    "02-722-7958"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.10.19",
+   "aliases": [
+    "DR Congo",
+    "DRC",
+    "Congo"
+   ]
+  },
+  {
+   "id": "e027",
+   "name_en": "Denmark",
+   "name_ko": "덴마크",
+   "country_ko": "덴마크",
+   "country_en": "Denmark",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 한강대로 416, 서울스퀘어 11층",
+   "zip": "04637",
+   "phone_raw": "6363-4800",
+   "phones": [
+    "02-6363-4800"
+   ],
+   "website": "https://um.dk/sydkorea/en/",
+   "site_via": "checked",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e028",
+   "name_en": "Dominican Republic",
+   "name_ko": "도미니카공화국",
+   "country_ko": "도미니카공화국",
+   "country_en": "Dominican Republic",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 73 태평로빌딩 19층",
+   "zip": "04514",
+   "phone_raw": "756-3513",
+   "phones": [
+    "02-756-3513"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e029",
+   "name_en": "Ecuador",
+   "name_ko": "에콰도르",
+   "country_ko": "에콰도르",
+   "country_en": "Ecuador",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 종로 47, SC제일은행빌딩 16층",
+   "zip": "03160",
+   "phone_raw": "739-2401/2",
+   "phones": [
+    "02-739-2401",
+    "02-739-2402"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.04.11",
+   "aliases": []
+  },
+  {
+   "id": "e030",
+   "name_en": "Egypt",
+   "name_ko": "이집트",
+   "country_ko": "이집트",
+   "country_en": "Egypt",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 독서당로 114",
+   "zip": "04420",
+   "phone_raw": "749-0787/9",
+   "phones": [
+    "02-749-0787",
+    "02-749-0789"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e031",
+   "name_en": "El Salvador",
+   "name_ko": "엘살바도르",
+   "country_ko": "엘살바도르",
+   "country_en": "El Salvador",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 55, 부영태평빌딩 20층",
+   "zip": "04513",
+   "phone_raw": "753-3432/3",
+   "phones": [
+    "02-753-3432",
+    "02-753-3433"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.07.28",
+   "aliases": []
+  },
+  {
+   "id": "e032",
+   "name_en": "Estonia",
+   "name_ko": "에스토니아",
+   "country_ko": "에스토니아",
+   "country_en": "Estonia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 한강대로 416, 서울스퀘어 22층",
+   "zip": "04637",
+   "phone_raw": "02-6077-3700",
+   "phones": [
+    "02-6077-3700"
+   ],
+   "website": "https://seoul.mfa.ee/",
+   "site_via": "mofa",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e033",
+   "name_en": "Ethiopia",
+   "name_ko": "에티오피아",
+   "country_ko": "에티오피아",
+   "country_en": "Ethiopia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 성북구 성북로 80",
+   "zip": "02838",
+   "phone_raw": "744-8558",
+   "phones": [
+    "02-744-8558"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.05.12",
+   "aliases": []
+  },
+  {
+   "id": "e034",
+   "name_en": "Finland",
+   "name_ko": "핀란드",
+   "country_ko": "핀란드",
+   "country_en": "Finland",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 종로1, 교보빌딩 18층",
+   "zip": "03154",
+   "phone_raw": "3701-0300",
+   "phones": [
+    "02-3701-0300"
+   ],
+   "website": "https://finlandabroad.fi/web/kor/frontpage",
+   "site_via": "checked",
+   "mofa_updated": "2024.10.28",
+   "aliases": []
+  },
+  {
+   "id": "e035",
+   "name_en": "France",
+   "name_ko": "프랑스",
+   "country_ko": "프랑스",
+   "country_en": "France",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 서대문구 서소문로 43-12",
+   "zip": "03741",
+   "phone_raw": "3149-4300",
+   "phones": [
+    "02-3149-4300"
+   ],
+   "website": "https://kr.diplomatie.gouv.fr/",
+   "site_via": "checked",
+   "mofa_updated": "2026.11.12",
+   "aliases": []
+  },
+  {
+   "id": "e036",
+   "name_en": "Gabon",
+   "name_ko": "가봉",
+   "country_ko": "가봉",
+   "country_en": "Gabon",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 이태원로 239, 유성빌딩 4층",
+   "zip": "04348",
+   "phone_raw": "793-9575/6",
+   "phones": [
+    "02-793-9575",
+    "02-793-9576"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.04.11",
+   "aliases": []
+  },
+  {
+   "id": "e037",
+   "name_en": "Georgia",
+   "name_ko": "조지아",
+   "country_ko": "조지아",
+   "country_en": "Georgia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 이태원로 27길 30",
+   "zip": "04349",
+   "phone_raw": "792-7118/7171",
+   "phones": [
+    "02-792-7118",
+    "02-792-7171"
+   ],
+   "website": "https://korea.mfa.gov.ge/",
+   "site_via": "checked",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e038",
+   "name_en": "Germany",
+   "name_ko": "독일",
+   "country_ko": "독일",
+   "country_en": "Germany",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 한강대로 416 서울스퀘어 8층",
+   "zip": "04637",
+   "phone_raw": "748-4114",
+   "phones": [
+    "02-748-4114"
+   ],
+   "website": "https://seoul.diplo.de/",
+   "site_via": "checked",
+   "mofa_updated": "2023.10.17",
+   "aliases": []
+  },
+  {
+   "id": "e039",
+   "name_en": "Ghana",
+   "name_ko": "가나",
+   "country_ko": "가나",
+   "country_en": "Ghana",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 독서당로 120",
+   "zip": "04420",
+   "phone_raw": "3785-1427/ 749-8982/3",
+   "phones": [
+    "02-3785-1427",
+    "02-749-8982",
+    "02-749-8983"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e040",
+   "name_en": "Greece",
+   "name_ko": "그리스",
+   "country_ko": "그리스",
+   "country_en": "Greece",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 청계천로 86 한화빌딩 27층",
+   "zip": "04541",
+   "phone_raw": "729-1400/1",
+   "phones": [
+    "02-729-1400",
+    "02-729-1401"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.04.11",
+   "aliases": []
+  },
+  {
+   "id": "e041",
+   "name_en": "Guatemala",
+   "name_ko": "과테말라",
+   "country_ko": "과테말라",
+   "country_en": "Guatemala",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 55, 부영태평빌딩 20층",
+   "zip": "04513",
+   "phone_raw": "771-7582/3",
+   "phones": [
+    "02-771-7582",
+    "02-771-7583"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.05.12",
+   "aliases": []
+  },
+  {
+   "id": "e042",
+   "name_en": "Holy See",
+   "name_ko": "교황청",
+   "country_ko": "교황청",
+   "country_en": "Holy See",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 서초구 반포대로 222 옴니버스파크",
+   "zip": "06591",
+   "phone_raw": "736-5725 / 739-2310",
+   "phones": [
+    "02-736-5725",
+    "02-739-2310"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.06.17",
+   "aliases": [
+    "Vatican",
+    "Vatican City"
+   ]
+  },
+  {
+   "id": "e043",
+   "name_en": "Honduras",
+   "name_ko": "온두라스",
+   "country_ko": "온두라스",
+   "country_en": "Honduras",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 청계천로 11, 청계한국빌딩 9층",
+   "zip": "03187",
+   "phone_raw": "738-8402 / 730-8403",
+   "phones": [
+    "02-738-8402",
+    "02-730-8403"
+   ],
+   "website": "https://www.hondurasembassykr.com/",
+   "site_via": "checked",
+   "mofa_updated": "2026.10.12",
+   "aliases": []
+  },
+  {
+   "id": "e044",
+   "name_en": "Hungary",
+   "name_ko": "헝가리",
+   "country_ko": "헝가리",
+   "country_en": "Hungary",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 58",
+   "zip": "04348",
+   "phone_raw": "792-2105",
+   "phones": [
+    "02-792-2105"
+   ],
+   "website": "https://seoul.mfa.gov.hu/",
+   "site_via": "checked",
+   "mofa_updated": "2026.12.14",
+   "aliases": []
+  },
+  {
+   "id": "e045",
+   "name_en": "India",
+   "name_ko": "인도",
+   "country_ko": "인도",
+   "country_en": "India",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 독서당로 101",
+   "zip": "04419",
+   "phone_raw": "798-4257/798-4268",
+   "phones": [
+    "02-798-4257",
+    "02-798-4268"
+   ],
+   "website": "https://www.indembassyseoul.gov.in/",
+   "site_via": "checked",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e046",
+   "name_en": "Indonesia",
+   "name_ko": "인도네시아",
+   "country_ko": "인도네시아",
+   "country_en": "Indonesia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 영등포구 여의대방로 380",
+   "zip": "07342",
+   "phone_raw": "2224-9000/783-5675/7",
+   "phones": [
+    "02-2224-9000",
+    "02-783-5675",
+    "02-783-5677"
+   ],
+   "website": "https://kemlu.go.id/seoul/en",
+   "site_via": "checked",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e047",
+   "name_en": "Iran",
+   "name_ko": "이란",
+   "country_ko": "이란",
+   "country_en": "Iran",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 45",
+   "zip": "04392",
+   "phone_raw": "793-7751~3",
+   "phones": [
+    "02-793-7751",
+    "02-793-7752",
+    "02-793-7753"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.10.12",
+   "aliases": []
+  },
+  {
+   "id": "e048",
+   "name_en": "Iraq",
+   "name_ko": "이라크",
+   "country_ko": "이라크",
+   "country_en": "Iraq",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 한남대로 40길 33",
+   "zip": "04392",
+   "phone_raw": "790-4202~4",
+   "phones": [
+    "02-790-4202",
+    "02-790-4203",
+    "02-790-4204"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.12.14",
+   "aliases": []
+  },
+  {
+   "id": "e049",
+   "name_en": "Ireland",
+   "name_ko": "아일랜드",
+   "country_ko": "아일랜드",
+   "country_en": "Ireland",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 종로1길 42, 이마빌딩 13층",
+   "zip": "03152",
+   "phone_raw": "721-7200",
+   "phones": [
+    "02-721-7200"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.08.24",
+   "aliases": []
+  },
+  {
+   "id": "e050",
+   "name_en": "Israel",
+   "name_ko": "이스라엘",
+   "country_ko": "이스라엘",
+   "country_en": "Israel",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 청계천로 11 청계한국빌딩 18층",
+   "zip": "03187",
+   "phone_raw": "3210-8500",
+   "phones": [
+    "02-3210-8500"
+   ],
+   "website": "https://embassies.gov.il/seoul/en",
+   "site_via": "checked",
+   "mofa_updated": "2026.11.04",
+   "aliases": []
+  },
+  {
+   "id": "e051",
+   "name_en": "Italy",
+   "name_ko": "이탈리아",
+   "country_ko": "이탈리아",
+   "country_en": "Italy",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 한남대로 98 일신빌딩 3층",
+   "zip": "04418",
+   "phone_raw": "750-0200/1",
+   "phones": [
+    "02-750-0200",
+    "02-750-0201"
+   ],
+   "website": "https://ambseoul.esteri.it/it/",
+   "site_via": "mofa",
+   "mofa_updated": "2023.10.17",
+   "aliases": []
+  },
+  {
+   "id": "e052",
+   "name_en": "Japan",
+   "name_ko": "일본",
+   "country_ko": "일본",
+   "country_en": "Japan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 율곡로 6 트윈트리타워 A동 8층",
+   "zip": "03142",
+   "phone_raw": "2170-5200",
+   "phones": [
+    "02-2170-5200"
+   ],
+   "website": "https://www.kr.emb-japan.go.jp/",
+   "site_via": "mofa",
+   "mofa_updated": "2024.05.21",
+   "aliases": []
+  },
+  {
+   "id": "e053",
+   "name_en": "Jordan",
+   "name_ko": "요르단",
+   "country_ko": "요르단",
+   "country_en": "Jordan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 율곡로 6 트윈트리타워 B동 6층",
+   "zip": "03142",
+   "phone_raw": "318-2897/8",
+   "phones": [
+    "02-318-2897",
+    "02-318-2898"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.08.21",
+   "aliases": []
+  },
+  {
+   "id": "e054",
+   "name_en": "Kazakhstan",
+   "name_ko": "카자흐스탄",
+   "country_ko": "카자흐스탄",
+   "country_en": "Kazakhstan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 53",
+   "zip": "04392",
+   "phone_raw": "379-9714/9716",
+   "phones": [
+    "02-379-9714",
+    "02-379-9716"
+   ],
+   "website": "https://www.gov.kz/org/mfa-seoul",
+   "site_via": "checked",
+   "mofa_updated": "2026.07.28",
+   "aliases": []
+  },
+  {
+   "id": "e055",
+   "name_en": "Kenya",
+   "name_ko": "케냐",
+   "country_ko": "케냐",
+   "country_en": "Kenya",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 회나무로44길 38",
+   "zip": "04346",
+   "phone_raw": "3785-2903/4",
+   "phones": [
+    "02-3785-2903",
+    "02-3785-2904"
+   ],
+   "website": "https://kenya-embassy.or.kr/",
+   "site_via": "checked",
+   "mofa_updated": "2024.04.26",
+   "aliases": []
+  },
+  {
+   "id": "e056",
+   "name_en": "Kuwait",
+   "name_ko": "쿠웨이트",
+   "country_ko": "쿠웨이트",
+   "country_en": "Kuwait",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 34",
+   "zip": "04393",
+   "phone_raw": "3270-8714/5",
+   "phones": [
+    "02-3270-8714",
+    "02-3270-8715"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.07.28",
+   "aliases": []
+  },
+  {
+   "id": "e057",
+   "name_en": "Kyrgyzstan",
+   "name_ko": "키르기스스탄",
+   "country_ko": "키르기스스탄",
+   "country_en": "Kyrgyzstan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 자하문로 125-12",
+   "zip": "03031",
+   "phone_raw": "379-0951/2",
+   "phones": [
+    "02-379-0951",
+    "02-379-0952"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.10.12",
+   "aliases": [
+    "Kyrgyz Republic"
+   ]
+  },
+  {
+   "id": "e058",
+   "name_en": "Laos",
+   "name_ko": "라오스",
+   "country_ko": "라오스",
+   "country_en": "Laos",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 대사관로11길 30-4",
+   "zip": "04401",
+   "phone_raw": "796-1713/4",
+   "phones": [
+    "02-796-1713",
+    "02-796-1714"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.07.28",
+   "aliases": [
+    "Lao PDR"
+   ]
+  },
+  {
+   "id": "e059",
+   "name_en": "Latvia",
+   "name_ko": "라트비아",
+   "country_ko": "라트비아",
+   "country_en": "Latvia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 한남대로36길 29",
+   "zip": "04417",
+   "phone_raw": "2022-3800",
+   "phones": [
+    "02-2022-3800"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.08.28",
+   "aliases": []
+  },
+  {
+   "id": "e060",
+   "name_en": "Lebanon",
+   "name_ko": "레바논",
+   "country_ko": "레바논",
+   "country_en": "Lebanon",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 37",
+   "zip": "04392",
+   "phone_raw": "794-6482~3",
+   "phones": [
+    "02-794-6482",
+    "02-794-6483"
+   ],
+   "website": "https://www.lebanoninkorea.com/",
+   "site_via": "mofa",
+   "mofa_updated": "2026.03.04",
+   "aliases": []
+  },
+  {
+   "id": "e061",
+   "name_en": "Libya",
+   "name_ko": "리비아",
+   "country_ko": "리비아",
+   "country_en": "Libya",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 51",
+   "zip": "04392",
+   "phone_raw": "797-6001/2",
+   "phones": [
+    "02-797-6001",
+    "02-797-6002"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.12.16",
+   "aliases": []
+  },
+  {
+   "id": "e062",
+   "name_en": "Lithuania",
+   "name_ko": "리투아니아",
+   "country_ko": "리투아니아",
+   "country_en": "Lithuania",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 종로 1, 교보빌딩 11층",
+   "zip": "03154",
+   "phone_raw": "2031-3500",
+   "phones": [
+    "02-2031-3500"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.10.12",
+   "aliases": []
+  },
+  {
+   "id": "e063",
+   "name_en": "Luxembourg",
+   "name_ko": "룩셈부르크",
+   "country_ko": "룩셈부르크",
+   "country_en": "Luxembourg",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 삼일대로 363, 장교빌딩 1102호",
+   "zip": "04541",
+   "phone_raw": "777-2552",
+   "phones": [
+    "02-777-2552"
+   ],
+   "website": "https://seoul.mae.lu/en.html",
+   "site_via": "checked",
+   "mofa_updated": "2024.04.26",
+   "aliases": []
+  },
+  {
+   "id": "e064",
+   "name_en": "Malaysia",
+   "name_ko": "말레이시아",
+   "country_ko": "말레이시아",
+   "country_en": "Malaysia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 독서당로 129",
+   "zip": "04419",
+   "phone_raw": "2077-8600",
+   "phones": [
+    "02-2077-8600"
+   ],
+   "website": "https://www.kln.gov.my/web/kor_seoul/home",
+   "site_via": "checked",
+   "mofa_updated": "2024.04.26",
+   "aliases": []
+  },
+  {
+   "id": "e065",
+   "name_en": "Mauritania",
+   "name_ko": "모리타니아",
+   "country_ko": "모리타니아",
+   "country_en": "Mauritania",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 한강대로 26, 트럼프타워 3차 101-902",
+   "zip": "04389",
+   "phone_raw": "790-6458",
+   "phones": [
+    "02-790-6458"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.09.04",
+   "aliases": []
+  },
+  {
+   "id": "e066",
+   "name_en": "Mexico",
+   "name_ko": "멕시코",
+   "country_ko": "멕시코",
+   "country_en": "Mexico",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 율곡로 6, 트윈트리타워 B동 17층",
+   "zip": "03142",
+   "phone_raw": "6111-1600",
+   "phones": [
+    "02-6111-1600"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.02.10",
+   "aliases": []
+  },
+  {
+   "id": "e067",
+   "name_en": "Mongolia",
+   "name_ko": "몽골",
+   "country_ko": "몽골",
+   "country_en": "Mongolia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 대사관로34길 41",
+   "zip": "04410",
+   "phone_raw": "798-3464",
+   "phones": [
+    "02-798-3464"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.07.02",
+   "aliases": []
+  },
+  {
+   "id": "e068",
+   "name_en": "Morocco",
+   "name_ko": "모로코",
+   "country_ko": "모로코",
+   "country_en": "Morocco",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 32, 1층",
+   "zip": "04393",
+   "phone_raw": "793-6249/794-1479",
+   "phones": [
+    "02-793-6249",
+    "02-794-1479"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.03.29",
+   "aliases": []
+  },
+  {
+   "id": "e069",
+   "name_en": "Myanmar",
+   "name_ko": "미얀마",
+   "country_ko": "미얀마",
+   "country_en": "Myanmar",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 한남대로28길 12",
+   "zip": "04418",
+   "phone_raw": "790-3814~6",
+   "phones": [
+    "02-790-3814",
+    "02-790-3815",
+    "02-790-3816"
+   ],
+   "website": "https://www.myanmar-embassy-seoul.com/",
+   "site_via": "checked",
+   "mofa_updated": "2025.11.06",
+   "aliases": [
+    "Burma"
+   ]
+  },
+  {
+   "id": "e070",
+   "name_en": "Nepal",
+   "name_ko": "네팔",
+   "country_ko": "네팔",
+   "country_en": "Nepal",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 성북구 선잠로2길 19",
+   "zip": "02823",
+   "phone_raw": "3789-9770/1",
+   "phones": [
+    "02-3789-9770",
+    "02-3789-9771"
+   ],
+   "website": "https://kr.nepalembassy.gov.np/",
+   "site_via": "checked",
+   "mofa_updated": "2026.05.29",
+   "aliases": []
+  },
+  {
+   "id": "e071",
+   "name_en": "Netherlands",
+   "name_ko": "네덜란드",
+   "country_ko": "네덜란드",
+   "country_en": "Netherlands",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 정동길 21-15, 정동빌딩 10층",
+   "zip": "04518",
+   "phone_raw": "311-8600",
+   "phones": [
+    "02-311-8600"
+   ],
+   "website": "https://www.netherlandsandyou.nl/web/south-korea/about-us",
+   "site_via": "checked",
+   "mofa_updated": "2023.10.17",
+   "aliases": [
+    "Holland"
+   ]
+  },
+  {
+   "id": "e072",
+   "name_en": "New Zealand",
+   "name_ko": "뉴질랜드",
+   "country_ko": "뉴질랜드",
+   "country_en": "New Zealand",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 정동길 21-15, 정동빌딩 8층",
+   "zip": "04518",
+   "phone_raw": "3701-7700",
+   "phones": [
+    "02-3701-7700"
+   ],
+   "website": "https://www.mfat.govt.nz/en/countries-and-regions/asia/republic-of-korea-south",
+   "site_via": "checked",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e073",
+   "name_en": "Nigeria",
+   "name_ko": "나이지리아",
+   "country_ko": "나이지리아",
+   "country_en": "Nigeria",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로6길 13",
+   "zip": "04393",
+   "phone_raw": "797-2370/3280",
+   "phones": [
+    "02-797-2370",
+    "02-797-3280"
+   ],
+   "website": "https://www.nigerianembassy.or.kr/",
+   "site_via": "checked",
+   "mofa_updated": "2026.07.28",
+   "aliases": []
+  },
+  {
+   "id": "e074",
+   "name_en": "Norway",
+   "name_ko": "노르웨이",
+   "country_ko": "노르웨이",
+   "country_en": "Norway",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 정동길 21-15, 정동빌딩 13층",
+   "zip": "04518",
+   "phone_raw": "727-7100",
+   "phones": [
+    "02-727-7100"
+   ],
+   "website": "https://www.norway.no/en/south-korea/",
+   "site_via": "checked",
+   "mofa_updated": "2026.10.12",
+   "aliases": []
+  },
+  {
+   "id": "e075",
+   "name_en": "Oman",
+   "name_ko": "오만",
+   "country_ko": "오만",
+   "country_en": "Oman",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 새문안로3길 9",
+   "zip": "03175",
+   "phone_raw": "790-2431/2",
+   "phones": [
+    "02-790-2431",
+    "02-790-2432"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.03.29",
+   "aliases": []
+  },
+  {
+   "id": "e076",
+   "name_en": "Pakistan",
+   "name_ko": "파키스탄",
+   "country_ko": "파키스탄",
+   "country_en": "Pakistan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 강남구 도산대로 169",
+   "zip": "06037",
+   "phone_raw": "796-8252/0312",
+   "phones": [
+    "02-796-8252",
+    "02-796-0312"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e077",
+   "name_en": "Panama",
+   "name_ko": "파나마",
+   "country_ko": "파나마",
+   "country_en": "Panama",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 신문로2가 1-134 / 서울특별시 종로구 경희궁길 49",
+   "zip": "03176",
+   "phone_raw": "734-8610/1",
+   "phones": [
+    "02-734-8610",
+    "02-734-8611"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.04.11",
+   "aliases": []
+  },
+  {
+   "id": "e078",
+   "name_en": "Papua New Guinea",
+   "name_ko": "파푸아뉴기니",
+   "country_ko": "파푸아뉴기니",
+   "country_en": "Papua New Guinea",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 삼봉로 81, 두산위브파빌리온 210호",
+   "zip": "03150",
+   "phone_raw": "2198-5771~4",
+   "phones": [
+    "02-2198-5771",
+    "02-2198-5772",
+    "02-2198-5773",
+    "02-2198-5774"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.10.28",
+   "aliases": []
+  },
+  {
+   "id": "e079",
+   "name_en": "Paraguay",
+   "name_ko": "파라과이",
+   "country_ko": "파라과이",
+   "country_en": "Paraguay",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 55, 부영태평빌딩 22층",
+   "zip": "04513",
+   "phone_raw": "792-8335/1174",
+   "phones": [
+    "02-792-8335",
+    "02-792-1174"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.10.28",
+   "aliases": []
+  },
+  {
+   "id": "e080",
+   "name_en": "Peru",
+   "name_ko": "페루",
+   "country_ko": "페루",
+   "country_en": "Peru",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 55, 부영태평빌딩 19층",
+   "zip": "04513",
+   "phone_raw": "757-1736/7",
+   "phones": [
+    "02-757-1736",
+    "02-757-1737"
+   ],
+   "website": "https://www.gob.pe/embajada-del-peru-en-corea",
+   "site_via": "checked",
+   "mofa_updated": "2023.07.07",
+   "aliases": []
+  },
+  {
+   "id": "e081",
+   "name_en": "Philippines",
+   "name_ko": "필리핀",
+   "country_ko": "필리핀",
+   "country_en": "Philippines",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 회나무로 80",
+   "zip": "04346",
+   "phone_raw": "788-2100/1",
+   "phones": [
+    "02-788-2100",
+    "02-788-2101"
+   ],
+   "website": "https://www.philembassy-seoul.com/",
+   "site_via": "checked",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e082",
+   "name_en": "Poland",
+   "name_ko": "폴란드",
+   "country_ko": "폴란드",
+   "country_en": "Poland",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 삼청로 20-1",
+   "zip": "03062",
+   "phone_raw": "723-9681",
+   "phones": [
+    "02-723-9681"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e083",
+   "name_en": "Portugal",
+   "name_ko": "포르투갈",
+   "country_ko": "포르투갈",
+   "country_en": "Portugal",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 한강대로 416, 서울스퀘어 7층",
+   "zip": "04637",
+   "phone_raw": "3675-2251~3",
+   "phones": [
+    "02-3675-2251",
+    "02-3675-2252",
+    "02-3675-2253"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.08.24",
+   "aliases": []
+  },
+  {
+   "id": "e084",
+   "name_en": "Qatar",
+   "name_ko": "카타르",
+   "country_ko": "카타르",
+   "country_en": "Qatar",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 48",
+   "zip": "04393",
+   "phone_raw": "798-2444~6",
+   "phones": [
+    "02-798-2444",
+    "02-798-2445",
+    "02-798-2446"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.11.19",
+   "aliases": []
+  },
+  {
+   "id": "e085",
+   "name_en": "Romania",
+   "name_ko": "루마니아",
+   "country_ko": "루마니아",
+   "country_en": "Romania",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 50",
+   "zip": "04393",
+   "phone_raw": "797-4924/ 790-3718",
+   "phones": [
+    "02-797-4924",
+    "02-790-3718"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2022.03.28",
+   "aliases": []
+  },
+  {
+   "id": "e086",
+   "name_en": "Russia",
+   "name_ko": "러시아",
+   "country_ko": "러시아",
+   "country_en": "Russia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 서소문로11길 43",
+   "zip": "04516",
+   "phone_raw": "318-2116/8",
+   "phones": [
+    "02-318-2116",
+    "02-318-2118"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.04.26",
+   "aliases": [
+    "Russian Federation"
+   ]
+  },
+  {
+   "id": "e087",
+   "name_en": "Rwanda",
+   "name_ko": "르완다",
+   "country_ko": "르완다",
+   "country_en": "Rwanda",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 회나무로41길 5",
+   "zip": "04344",
+   "phone_raw": "798-1052/3",
+   "phones": [
+    "02-798-1052",
+    "02-798-1053"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.10.17",
+   "aliases": []
+  },
+  {
+   "id": "e088",
+   "name_en": "Saudi Arabia",
+   "name_ko": "사우디아라비아",
+   "country_ko": "사우디아라비아",
+   "country_en": "Saudi Arabia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 녹사평대로26길 37",
+   "zip": "04390",
+   "phone_raw": "2022-7400",
+   "phones": [
+    "02-2022-7400"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e089",
+   "name_en": "Senegal",
+   "name_ko": "세네갈",
+   "country_ko": "세네갈",
+   "country_en": "Senegal",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 퇴계로 97 대연각 타워 501호",
+   "zip": "04535",
+   "phone_raw": "745-5554",
+   "phones": [
+    "02-745-5554"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.10.12",
+   "aliases": []
+  },
+  {
+   "id": "e090",
+   "name_en": "Serbia",
+   "name_ko": "세르비아",
+   "country_ko": "세르비아",
+   "country_en": "Serbia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 55, 부영태평빌딩 22층",
+   "zip": "04513",
+   "phone_raw": "797-5109",
+   "phones": [
+    "02-797-5109"
+   ],
+   "website": "https://seoul.mfa.gov.rs/",
+   "site_via": "checked",
+   "mofa_updated": "2026.06.02",
+   "aliases": []
+  },
+  {
+   "id": "e091",
+   "name_en": "Sierra Leone",
+   "name_ko": "시에라리온",
+   "country_ko": "시에라리온",
+   "country_en": "Sierra Leone",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로9가길 39",
+   "zip": "04392",
+   "phone_raw": "792-8911/2",
+   "phones": [
+    "02-792-8911",
+    "02-792-8912"
+   ],
+   "website": "https://sierra-leone.or.kr/",
+   "site_via": "mofa",
+   "mofa_updated": "2025.08.09",
+   "aliases": []
+  },
+  {
+   "id": "e092",
+   "name_en": "Singapore",
+   "name_ko": "싱가포르",
+   "country_ko": "싱가포르",
+   "country_en": "Singapore",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 136 서울파이낸스센터 28층",
+   "zip": "04520",
+   "phone_raw": "774-2464",
+   "phones": [
+    "02-774-2464"
+   ],
+   "website": "https://seoul.mfa.gov.sg/",
+   "site_via": "checked",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e093",
+   "name_en": "Slovakia",
+   "name_ko": "슬로바키아",
+   "country_ko": "슬로바키아",
+   "country_en": "Slovakia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 한남대로10길 28",
+   "zip": "04420",
+   "phone_raw": "794-3981",
+   "phones": [
+    "02-794-3981"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.04.26",
+   "aliases": []
+  },
+  {
+   "id": "e094",
+   "name_en": "Slovenia",
+   "name_ko": "슬로베니아",
+   "country_ko": "슬로베니아",
+   "country_en": "Slovenia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 이태원로55나길 11",
+   "zip": "04348",
+   "phone_raw": "797-9971",
+   "phones": [
+    "02-797-9971"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.10.12",
+   "aliases": []
+  },
+  {
+   "id": "e095",
+   "name_en": "South Africa",
+   "name_ko": "남아프리카공화국",
+   "country_ko": "남아프리카공화국",
+   "country_en": "South Africa",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 독서당로 104",
+   "zip": "04420",
+   "phone_raw": "2077-5900",
+   "phones": [
+    "02-2077-5900"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.10.28",
+   "aliases": [
+    "Republic of South Africa"
+   ]
+  },
+  {
+   "id": "e096",
+   "name_en": "Spain",
+   "name_ko": "스페인",
+   "country_ko": "스페인",
+   "country_en": "Spain",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 한남대로36길 17",
+   "zip": "04417",
+   "phone_raw": "794-3581/2",
+   "phones": [
+    "02-794-3581",
+    "02-794-3582"
+   ],
+   "website": "https://www.exteriores.gob.es/Embajadas/seul/es/Paginas/index.aspx",
+   "site_via": "checked",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e097",
+   "name_en": "Sri Lanka",
+   "name_ko": "스리랑카",
+   "country_ko": "스리랑카",
+   "country_en": "Sri Lanka",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 동호로10길 39",
+   "zip": "04590",
+   "phone_raw": "735-2966/7/794-2968",
+   "phones": [
+    "02-735-2966",
+    "02-735-2967",
+    "02-794-2968"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e098",
+   "name_en": "Sudan",
+   "name_ko": "수단",
+   "country_ko": "수단",
+   "country_en": "Sudan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로6길 12, 3층",
+   "zip": "04393",
+   "phone_raw": "793-8692 / 749-1090",
+   "phones": [
+    "02-793-8692",
+    "02-749-1090"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.07.28",
+   "aliases": []
+  },
+  {
+   "id": "e099",
+   "name_en": "Sweden",
+   "name_ko": "스웨덴",
+   "country_ko": "스웨덴",
+   "country_en": "Sweden",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 소월로 10 다남빌딩 8층",
+   "zip": "04527",
+   "phone_raw": "3703-3700",
+   "phones": [
+    "02-3703-3700"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.10.28",
+   "aliases": []
+  },
+  {
+   "id": "e100",
+   "name_en": "Switzerland",
+   "name_ko": "스위스",
+   "country_ko": "스위스",
+   "country_en": "Switzerland",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 송월길 77",
+   "zip": "03165",
+   "phone_raw": "739-9511",
+   "phones": [
+    "02-739-9511"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e101",
+   "name_en": "Tajikistan",
+   "name_ko": "타지키스탄",
+   "country_ko": "타지키스탄",
+   "country_en": "Tajikistan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 유엔빌리지길 37",
+   "zip": "04420",
+   "phone_raw": "792-2535",
+   "phones": [
+    "02-792-2535"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.10.17",
+   "aliases": []
+  },
+  {
+   "id": "e102",
+   "name_en": "Tanzania",
+   "name_ko": "탄자니아",
+   "country_ko": "탄자니아",
+   "country_en": "Tanzania",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 퇴계로 97, 고려대연각타워 11층",
+   "zip": "04535",
+   "phone_raw": "793-7007",
+   "phones": [
+    "02-793-7007"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.07.28",
+   "aliases": []
+  },
+  {
+   "id": "e103",
+   "name_en": "Thailand",
+   "name_ko": "태국",
+   "country_ko": "태국",
+   "country_en": "Thailand",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 대사관로 42",
+   "zip": "04402",
+   "phone_raw": "795-0095/3098/3253",
+   "phones": [
+    "02-795-0095",
+    "02-795-3098",
+    "02-795-3253"
+   ],
+   "website": "https://seoul.thaiembassy.org/en/",
+   "site_via": "checked",
+   "mofa_updated": "2026.11.12",
+   "aliases": []
+  },
+  {
+   "id": "e104",
+   "name_en": "Timor-Leste",
+   "name_ko": "동티모르",
+   "country_ko": "동티모르",
+   "country_en": "Timor-Leste",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 마포구 성미산로10길 26",
+   "zip": "03998",
+   "phone_raw": "797-6151",
+   "phones": [
+    "02-797-6151"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.01.26",
+   "aliases": [
+    "East Timor"
+   ]
+  },
+  {
+   "id": "e105",
+   "name_en": "Tunisia",
+   "name_ko": "튀니지",
+   "country_ko": "튀니지",
+   "country_en": "Tunisia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로6길 8",
+   "zip": "04393",
+   "phone_raw": "790-4334/5",
+   "phones": [
+    "02-790-4334",
+    "02-790-4335"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.10.17",
+   "aliases": []
+  },
+  {
+   "id": "e106",
+   "name_en": "Türkiye",
+   "name_ko": "튀르키예",
+   "country_ko": "튀르키예",
+   "country_en": "Türkiye",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 동호로20나길 40, 해동빌딩",
+   "zip": "04606",
+   "phone_raw": "3780-1600",
+   "phones": [
+    "02-3780-1600"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.10.12",
+   "aliases": [
+    "Turkey",
+    "Turkiye"
+   ]
+  },
+  {
+   "id": "e107",
+   "name_en": "Turkmenistan",
+   "name_ko": "투르크메니스탄",
+   "country_ko": "투르크메니스탄",
+   "country_en": "Turkmenistan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 62",
+   "zip": "04393",
+   "phone_raw": "796-9975",
+   "phones": [
+    "02-796-9975"
+   ],
+   "website": "https://korea.tmembassy.gov.tm/",
+   "site_via": "checked",
+   "mofa_updated": "2023.03.29",
+   "aliases": []
+  },
+  {
+   "id": "e108",
+   "name_en": "Ukraine",
+   "name_ko": "우크라이나",
+   "country_ko": "우크라이나",
+   "country_en": "Ukraine",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 이태원로 45길 21",
+   "zip": "04349",
+   "phone_raw": "790-5696",
+   "phones": [
+    "02-790-5696"
+   ],
+   "website": "https://korea.mfa.gov.ua/",
+   "site_via": "checked",
+   "mofa_updated": "2025.11.06",
+   "aliases": []
+  },
+  {
+   "id": "e109",
+   "name_en": "United Arab Emirates",
+   "name_ko": "아랍에미리트",
+   "country_ko": "아랍에미리트",
+   "country_en": "United Arab Emirates",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 독서당로 118",
+   "zip": "04420",
+   "phone_raw": "790-3235/7",
+   "phones": [
+    "02-790-3235",
+    "02-790-3237"
+   ],
+   "website": "https://www.mofa.gov.ae/en/missions/seoul",
+   "site_via": "checked",
+   "mofa_updated": "2026.08.24",
+   "aliases": [
+    "UAE"
+   ]
+  },
+  {
+   "id": "e110",
+   "name_en": "United Kingdom",
+   "name_ko": "영국",
+   "country_ko": "영국",
+   "country_en": "United Kingdom",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 세종대로 19길 24",
+   "zip": "04519",
+   "phone_raw": "3210-5500",
+   "phones": [
+    "02-3210-5500"
+   ],
+   "website": "https://www.gov.uk/world/organisations/british-embassy-seoul",
+   "site_via": "checked",
+   "mofa_updated": "2023.03.29",
+   "aliases": [
+    "UK",
+    "Britain",
+    "Great Britain"
+   ]
+  },
+  {
+   "id": "e111",
+   "name_en": "United States",
+   "name_ko": "미국",
+   "country_ko": "미국",
+   "country_en": "United States",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 세종대로 188",
+   "zip": "03141",
+   "phone_raw": "397-4114",
+   "phones": [
+    "02-397-4114"
+   ],
+   "website": "https://kr.usembassy.gov/",
+   "site_via": "checked",
+   "mofa_updated": "2026.08.24",
+   "aliases": [
+    "USA",
+    "US",
+    "America",
+    "United States of America"
+   ]
+  },
+  {
+   "id": "e112",
+   "name_en": "Uruguay",
+   "name_ko": "우루과이",
+   "country_ko": "우루과이",
+   "country_en": "Uruguay",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 중구 퇴계로 97, 고려대연각타워 1506호",
+   "zip": "04535",
+   "phone_raw": "6245-3179/80",
+   "phones": [
+    "02-6245-3179",
+    "02-6245-3180"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.07.15",
+   "aliases": []
+  },
+  {
+   "id": "e113",
+   "name_en": "Uzbekistan",
+   "name_ko": "우즈베키스탄",
+   "country_ko": "우즈베키스탄",
+   "country_en": "Uzbekistan",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 돈화문로11가길 99",
+   "zip": "03131",
+   "phone_raw": "574-6554",
+   "phones": [
+    "02-574-6554"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.10.28",
+   "aliases": []
+  },
+  {
+   "id": "e114",
+   "name_en": "Venezuela",
+   "name_ko": "베네수엘라",
+   "country_ko": "베네수엘라",
+   "country_en": "Venezuela",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 세종대로 149, 광화문빌딩 17층",
+   "zip": "03186",
+   "phone_raw": "732-1546/7",
+   "phones": [
+    "02-732-1546",
+    "02-732-1547"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "e115",
+   "name_en": "Vietnam",
+   "name_ko": "베트남",
+   "country_ko": "베트남",
+   "country_en": "Vietnam",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 종로구 북촌로 123",
+   "zip": "03151",
+   "phone_raw": "720-5124/8994",
+   "phones": [
+    "02-720-5124",
+    "02-720-8994"
+   ],
+   "website": "https://vnembassy-seoul.mofa.gov.vn/",
+   "site_via": "checked",
+   "mofa_updated": "2024.04.26",
+   "aliases": [
+    "Viet Nam"
+   ]
+  },
+  {
+   "id": "e116",
+   "name_en": "Zambia",
+   "name_ko": "잠비아",
+   "country_ko": "잠비아",
+   "country_en": "Zambia",
+   "kind": "embassy",
+   "city": "Seoul",
+   "address": "서울특별시 용산구 장문로 51",
+   "zip": "04392",
+   "phone_raw": "793-1961",
+   "phones": [
+    "02-793-1961"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.10.17",
+   "aliases": []
+  },
+  {
+   "id": "c01",
+   "name_en": "Consulate General of China in Busan",
+   "name_ko": "주부산중국총영사관",
+   "country_ko": "중국",
+   "country_en": "China",
+   "kind": "consulate",
+   "city": "Busan",
+   "address": "부산광역시 해운대구 해운대로394번길 25",
+   "zip": "48089",
+   "phone_raw": "(051) 743-7983",
+   "phones": [
+    "051-743-7983"
+   ],
+   "website": "https://busan.china-consulate.gov.cn/",
+   "site_via": "mofa",
+   "mofa_updated": "2023.03.29",
+   "aliases": [
+    "People's Republic of China",
+    "PRC"
+   ]
+  },
+  {
+   "id": "c02",
+   "name_en": "Consulate General of Japan in Busan",
+   "name_ko": "주부산일본총영사관",
+   "country_ko": "일본",
+   "country_en": "Japan",
+   "kind": "consulate",
+   "city": "Busan",
+   "address": "부산광역시 동구 고관로 18",
+   "zip": "48792",
+   "phone_raw": "(051) 465-5104~6",
+   "phones": [
+    "051-465-5104",
+    "051-465-5105",
+    "051-465-5106"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.03.29",
+   "aliases": []
+  },
+  {
+   "id": "c03",
+   "name_en": "Consulate General of Kazakhstan in Busan",
+   "name_ko": "주부산카자흐스탄총영사관",
+   "country_ko": "카자흐스탄",
+   "country_en": "Kazakhstan",
+   "kind": "consulate",
+   "city": "Busan",
+   "address": "부산광역시 동구 중앙대로 244, 2층",
+   "zip": "48732",
+   "phone_raw": "(051) 469-7003/8",
+   "phones": [
+    "051-469-7003",
+    "051-469-7008"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.08.24",
+   "aliases": []
+  },
+  {
+   "id": "c04",
+   "name_en": "Consulate General of Russia in Busan",
+   "name_ko": "주부산러시아총영사관",
+   "country_ko": "러시아",
+   "country_en": "Russia",
+   "kind": "consulate",
+   "city": "Busan",
+   "address": "부산광역시 중구 중앙대로94, KEB하나은행빌딩 8층",
+   "zip": "48939",
+   "phone_raw": "(051) 441-9904/5",
+   "phones": [
+    "051-441-9904",
+    "051-441-9905"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2023.03.29",
+   "aliases": [
+    "Russian Federation"
+   ]
+  },
+  {
+   "id": "c05",
+   "name_en": "Consulate General of the Philippines in Busan",
+   "name_ko": "주부산필리핀총영사관",
+   "country_ko": "필리핀",
+   "country_en": "Philippines",
+   "kind": "consulate",
+   "city": "Busan",
+   "address": "부산광역시 동구 중앙대로 267, 신동빌딩 7층(임시주소)",
+   "zip": "48792",
+   "phone_raw": ".",
+   "phones": [],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.03.27",
+   "aliases": []
+  },
+  {
+   "id": "c06",
+   "name_en": "Consulate General of Vietnam in Busan",
+   "name_ko": "주부산베트남총영사관",
+   "country_ko": "베트남",
+   "country_en": "Vietnam",
+   "kind": "consulate",
+   "city": "Busan",
+   "address": "부산광역시 해운대구 센텀동로 99, 벽산이센텀클래스원 718호",
+   "zip": "48059",
+   "phone_raw": "051-715-8689",
+   "phones": [
+    "051-715-8689"
+   ],
+   "website": "https://vnconsulate-busan.org/",
+   "site_via": "mofa",
+   "mofa_updated": "2026.03.04",
+   "aliases": [
+    "Viet Nam"
+   ]
+  },
+  {
+   "id": "c07",
+   "name_en": "Consulate of Mongolia in Busan",
+   "name_ko": "주부산몽골영사관",
+   "country_ko": "몽골",
+   "country_en": "Mongolia",
+   "kind": "consulate",
+   "city": "Busan",
+   "address": "부산광역시 해운대구 센텀동로 99, 벽산이센텀클래스원 1410호",
+   "zip": "48059",
+   "phone_raw": "(051) 465-9996",
+   "phones": [
+    "051-465-9996"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.01.26",
+   "aliases": []
+  },
+  {
+   "id": "c08",
+   "name_en": "Consulate of the United States in Busan",
+   "name_ko": "주부산미국영사관",
+   "country_ko": "미국",
+   "country_en": "United States",
+   "kind": "consulate",
+   "city": "Busan",
+   "address": "부산광역시 부산진구 중앙대로 993, 롯데골드로즈빌딩 612호",
+   "zip": "47209",
+   "phone_raw": "(051) 863-0731/2",
+   "phones": [
+    "051-863-0731",
+    "051-863-0732"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2026.01.26",
+   "aliases": [
+    "USA",
+    "US",
+    "America",
+    "United States of America",
+    "US Consulate Busan",
+    "American Consulate Busan"
+   ]
+  },
+  {
+   "id": "c09",
+   "name_en": "Consulate General of China in Gwangju",
+   "name_ko": "주광주중국총영사관",
+   "country_ko": "중국",
+   "country_en": "China",
+   "kind": "consulate",
+   "city": "Gwangju",
+   "address": "광주광역시 남구 대남대로 413",
+   "zip": "61610",
+   "phone_raw": "(062) 385-8874",
+   "phones": [
+    "062-385-8874"
+   ],
+   "website": "https://gwangju.china-consulate.gov.cn/",
+   "site_via": "mofa",
+   "mofa_updated": "2024.12.12",
+   "aliases": [
+    "People's Republic of China",
+    "PRC"
+   ]
+  },
+  {
+   "id": "c10",
+   "name_en": "Consulate General of China in Jeju",
+   "name_ko": "주제주중국총영사관",
+   "country_ko": "중국",
+   "country_en": "China",
+   "kind": "consulate",
+   "city": "Jeju",
+   "address": "제주도 제주시 청사로1길 10",
+   "zip": "63219",
+   "phone_raw": "(064) 900-8830/40",
+   "phones": [
+    "064-900-8830",
+    "064-900-8840"
+   ],
+   "website": "",
+   "site_via": "",
+   "mofa_updated": "2024.11.14",
+   "aliases": [
+    "People's Republic of China",
+    "PRC"
+   ]
+  },
+  {
+   "id": "c11",
+   "name_en": "Consulate General of Japan in Jeju",
+   "name_ko": "주제주일본총영사관",
+   "country_ko": "일본",
+   "country_en": "Japan",
+   "kind": "consulate",
+   "city": "Jeju",
+   "address": "제주도 제주시 1100로 3351",
+   "zip": "63083",
+   "phone_raw": "(064) 710-9500",
+   "phones": [
+    "064-710-9500"
+   ],
+   "website": "https://www.jeju.kr.emb-japan.go.jp/",
+   "site_via": "mofa",
+   "mofa_updated": "2025.05.09",
+   "aliases": []
+  }
+ ]
+}

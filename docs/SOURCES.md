@@ -213,6 +213,19 @@
 
 IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 스스로 찾는 것입니다. 화면 안의 진짜 지도(`map/index.html`)는 운영자가 자기 키를 `settings.js`의 `maps`에 넣은 회사만 켜집니다. 사용법의 출처: 네이버 https://navermaps.github.io/maps.js.ncp/docs/tutorial-2-Getting-Started.html (한국어, 영어, 중국어, 일본어 지도), 카카오 https://apis.map.kakao.com/web/guide/ (하루 300,000번까지 무료, 계정의 첫 앱만), 티맵 https://tmapapi.tmapmobility.com/terms.html (지도 보기 하루 100,000번까지 무료).
 
+## 검색용 낱개 안내 페이지 (`/guides/…`, 2027년 1월 1일 확인)
+
+앱 안의 해시(`#…`)에만 있던 주제 다섯을 검색에서 따로 열리도록 정적 페이지로 만들었습니다. 내용은 위 표와 앱의 같은 안내에서 그대로 가져왔고, 페이지마다 확인한 날과 공식 페이지를 적었습니다. 앱 안내를 고치면 이 페이지들도 함께 고칩니다.
+
+| 페이지 | 바탕이 된 앱 안내 | 확인한 날 | 공식 페이지 |
+| --- | --- | --- | --- |
+| `/guides/arrival-card/` | `#travel-entry` + 전자입국신고 503 안내 | 2027-01-01 (K-ETA·입국 규칙 2026-12-28) | https://www.e-arrivalcard.go.kr , https://www.k-eta.go.kr |
+| `/guides/bank-account-without-arc/` | `#study-first`, `#living-arc`, `#living-money`, `#living-start` | 2027-01-01 (앱 안내 2026-12-29·30) | https://www.hikorea.go.kr , https://www.studyinkorea.go.kr , https://www.easylaw.go.kr |
+| `/guides/trash-recycling-korea/` | `#trash` (230곳), `#travel-rules` | 2027-01-01 (지역 230곳 2026-12-26) | https://www.easylaw.go.kr , https://www.mois.go.kr |
+| `/guides/regional-visa-2027/` | `#study-visa` 광역형 비자 | 2027-01-01 | https://www.moj.go.kr/bbs/moj/182/609609/artclView.do , https://www.immigration.go.kr/bbs/immigration/214/498513/download.do , https://www.visa.go.kr |
+| `/guides/transit-cards-korea/` | `#travel-card`, `#airport`, `#rail` | 2027-01-01 (앱 안내 2026-12-26) | https://www.airportrailroad.com/ |
+| `/guides/` | 위 다섯 페이지의 목록 | 2027-01-01 | — |
+
 ## 홈페이지의 숫자
 
 | 숫자 | 출처 | 확인한 때 |

@@ -425,3 +425,31 @@ test('the Korean fonts load only on the Korean page: other languages load a smal
     assert.doesNotMatch(h, /"Song Myung","Nanum Myeongjo",serif;color:var\(--red\)/, `${f}: no number keeps a hard-coded Song Myung`);
   }
 });
+
+// 2027-01-01: five static guide pages for search (one topic per URL), plus the /guides/ hub. Each page keeps its own facts in step with the app guides.
+test('the five guide pages for search: own title, description, canonical, structured data that matches the page, and a way into the app', () => {
+  const guides = { 'arrival-card': 'travel-entry', 'bank-account-without-arc': 'living-money', 'trash-recycling-korea': 'trash', 'regional-visa-2027': 'study-visa', 'transit-cards-korea': 'travel-card' };
+  const sm = read('sitemap.xml'), titles = new Set(), descs = new Set();
+  for (const [slug, to] of Object.entries(guides)) {
+    const f = `guides/${slug}/index.html`, h = read(f), url = `https://in-k.guide/guides/${slug}/`;
+    const title = h.match(/<title>([^<]+)<\/title>/)[1], desc = h.match(/<meta name="description" content="([^"]+)">/)[1];
+    assert.ok(title.length >= 15 && title.length <= 75, `${slug}: title is ${title.length} letters`); assert.ok(desc.length >= 60 && desc.length <= 170, `${slug}: description is ${desc.length} letters`);
+    titles.add(title); descs.add(desc);
+    assert.equal((h.match(/<link rel="canonical" /g) || []).length, 1, `${slug}: one canonical`); assert.ok(h.includes(`<link rel="canonical" href="${url}">`), `${slug}: canonical`);
+    for (const p of ['og:title', 'og:description', 'og:url', 'og:image']) assert.ok(h.includes(`<meta property="${p}" content="`), `${slug}: ${p}`);
+    assert.ok(h.includes(`<meta property="og:url" content="${url}">`), `${slug}: og:url`);
+    assert.ok(h.includes('href="../../"'), `${slug}: a way home`); assert.ok(h.includes(`href="../../app/#${to}"`), `${slug}: a way into the app guide #${to}`);
+    assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, `${slug}: visit.js`);
+    assert.ok(h.includes('<a href="../">All IN-K guides'), `${slug}: the list of guides`);
+    assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-01</lastmod>`), `${slug}: in the site map for 2027-01-01`);
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), `${slug}: structured data is a list`);
+    const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.headline && art.description && art.inLanguage === 'en' && art.dateModified === '2027-01-01' && art.mainEntityOfPage['@id'] === url, `${slug}: Article`);
+    assert.ok(h.includes(`<h1>${art.headline}</h1>`), `${slug}: the Article headline is the heading on the page`);
+    const faq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(faq && faq.mainEntity.length >= 4, `${slug}: FAQPage`);
+    for (const q of faq.mainEntity) { assert.ok(h.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`), `${slug}: the question "${q.name}" is not written the same on the page`); }
+  }
+  assert.equal(titles.size, 5, 'every guide has its own title'); assert.equal(descs.size, 5, 'every guide has its own description');
+  const hub = read('guides/index.html'); for (const slug of Object.keys(guides)) assert.ok(hub.includes(`href="${slug}/"`), `guides/ does not link to ${slug}`);
+  assert.ok(sm.includes('<loc>https://in-k.guide/guides/</loc><lastmod>2027-01-01</lastmod>'), 'the hub is in the site map');
+  assert.ok([...sm.matchAll(/<loc>/g)].length >= 28, 'the site map has 23 pages plus the new guides');
+});

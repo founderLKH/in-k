@@ -646,9 +646,16 @@ test('first home essentials: both official affiliate disclosures sit right under
 });
 
 test('the guide pages for search read on a phone, fit 320, 360 and 1280, and lead into the app', async ({ page, site }) => {
-  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea']) {
+  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai']) {
     await page.goto(`${site}guides/${g}/`); await expect(page.locator('h1')).toHaveText(/\S{4}/); await expect(page.locator('#faq details').first()).toBeVisible(); await expect(page.locator('a[href*="app/#"]').first()).toBeVisible();
     await expect(page.locator('#sources')).toContainText(/checked \d+ \w+ 202\d/i); for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${g} at ${w}`); }
   }
   await page.goto(site + 'guides/'); await expect(page.locator('h1')).toHaveText(/\S{4}/); await page.locator('a[href="arrival-card/"]').click(); await expect(page).toHaveURL(/guides\/arrival-card\/$/); await expect(page.locator('h1')).toContainText('e-Arrival Card'); await fits(page, 'guides hub');
+});
+
+test('the Korean AI tutor guide: 7 prompt cards, and the copy button answers a tap', async ({ page, site }) => {
+  await page.goto(site + 'guides/learn-korean-with-ai/'); await expect(page.locator('article.prompt')).toHaveCount(7);
+  const btn = page.locator('article.prompt').first().locator('button.copy'); await btn.scrollIntoViewIfNeeded(); await expect(btn).toHaveText('Copy');
+  await btn.click(); await expect(btn).toHaveText(/Copied|Press Ctrl\+C/); await expect(page.locator('#p1')).toContainText('[level]');
+  await expect.poll(() => btn.textContent()).toBe('Copy');
 });

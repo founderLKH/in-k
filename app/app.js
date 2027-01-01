@@ -561,7 +561,7 @@ async function translate() {
 asker.then(f => { if (!f) { trOff = true; drawTr(); } });
 function drawHaru() {
   $('mylines').hidden = !OPEN && !S.notes.length;
-  const f = new Intl.DateTimeFormat([langOf(S.lang)[2], 'en-GB'], {month:'long', day:'numeric', weekday:'short'});
+  const f = S.notes.length && new Intl.DateTimeFormat([langOf(S.lang)[2], 'en-GB'], {month:'long', day:'numeric', weekday:'short'});   // making one costs the first screen about 35 ms on a slow phone
   $('notes').replaceChildren(...(S.notes.length ? S.notes.map(n => {
     const li = el('li', 'entry'), r = el('div', 'acts'); r.style.flexWrap = 'wrap';
     const c = el('button', '', t('cp')), d = el('button', '', t('del')); c.style.width = d.style.width = 'auto';

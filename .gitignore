@@ -1,0 +1,24 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+credentials.json
+.npmrc
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dependencies, builds, and caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+playwright-report/
+test-results/

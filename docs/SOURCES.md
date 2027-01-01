@@ -70,11 +70,18 @@
 | 어학당 10주 1,200,000~1,800,000원 | 날짜 없음, 다시 볼 것 | https://studyinkorea.go.kr/ko/plan/schoolType.do |
 | 생활비 한 달 750,000~1,000,000원 | 날짜 없음, 다시 볼 것 | https://studyinkorea.go.kr/ko/life/livingExpense.do |
 | 유학생 건강보험 2026년 한 달 79,320원 | 현재 시행 | https://sungshin.ac.kr/bbs/main_eng/4941/152421/artclView.do |
+| 광역형 비자 정식 시행: 2027년 1월 1일 시작, 2027~2028 사업, 유학(D-2)·특정활동(E-7) 함께 설계, 전국 쿼터 최대 3,000여 명(기존 6,790명), 국내 거주 외국인 우선, 해외 거주자는 일반 D-2 입국 후 1~2학기 뒤 선발, 운영 지역·기준 2027년 초 발표 예정 | 시행 (2027년 1월 1일~2028년 12월 31일). 법무부 보도자료 2026-08-24·공고 제2026-335호, 2027-01-01 다시 확인 | https://www.moj.go.kr/bbs/moj/182/609609/artclView.do , https://www.immigration.go.kr/bbs/immigration/214/498513/download.do |
 | 유학생 건강보험 2027년 한 달 약 83,500원 | 시행 예정 (2027년 1월). 외국인 평균 158,630원에서 167,030원으로 오른다는 공단 공지의 절반을 계산한 값. **[확인 필요: 유학생의 정확한 금액, 1월 고지서나 공단 공지]** | https://edi.nhis.or.kr |
 | 90일 안에 외국인등록 | 현재 시행 (출입국관리법 제31조) | https://www.easylaw.go.kr/CSA/template/hwp/csm/2853/2-3-1-1/parsed/content.view.html , https://www.hikorea.go.kr |
 | 선불 유심은 여권, 후불은 외국인등록증, 은행은 여권이나 외국인등록증 | 은행과 통신사마다 다름 | https://studyinkorea.go.kr/ko/life/livingAndHousing.do |
 
 송금 주의, 방을 보기 전에 돈을 보내지 않기, 서류 공증은 학교와 대사관마다 달라 "먼저 물어보기"로만 썼습니다.
+
+## 입국 신고서 누리집 (`#travel-entry`, 2027년 1월 1일 확인)
+
+| 내용 | 상태 | 출처 |
+| --- | --- | --- |
+| 전자입국신고 누리집(e-arrivalcard.go.kr) 접속 | 2026-12-30·12-31·2027-01-01 사흘 연속 오류 화면(`err/503_eac.html`) — 앱 배너에 확인일 2027-01-01과 종이 입국신고서 안내를 표시. 공지된 점검 기간은 2027년 1월 6일까지 | https://www.e-arrivalcard.go.kr |
 
 ## 사기 예방, 공과금, 한국을 떠날 때 (`#living-scam`, `#living-utility`, `#living-leave`, 2026년 12월 28일 확인, `#living-leave` 하이코리아 공지는 12월 31일 확인)
 

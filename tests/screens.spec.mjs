@@ -267,6 +267,14 @@ test.describe('counting visitors', () => {
     expect(sent).toEqual([{ w: 'home', l: 'ko', d: 1, n: 1, m: 1 }, { w: 'app', l: expect.any(String) }]);
     await context.clock.setFixedTime(new Date(+NOON + 864e5)); await on(page, site + 'app/'); expect(sent.slice(2)).toEqual([{ w: 'app', l: expect.any(String), d: 1, r: 1, ...(sameMonth(1) ? { b: 1 } : { m: 1 }) }]);
   });
+  test('the affiliate page opens from Today, and is counted as its own part', async ({ page, site }) => {
+    const sent = await counter(page);
+    await on(page, site + 'app/'); expect(sent).toEqual([{ w: 'app', l: expect.any(String), d: 1, n: 1, m: 1 }]);
+    const ess = page.locator('#quick #essg'); await expect(ess).toHaveText('First home essentials: what to buy'); await ess.click();
+    await expect(page).toHaveURL(/app\/#living-essentials$/); await expect(page.locator('#row-essentials')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane')).toContainText('쿠팡 파트너스 활동의 일환');
+    await expect.poll(() => sent.length).toBe(2); expect(sent[1]).toEqual({ w: 'ess', l: expect.any(String) });
+    await on(page, site + 'app/#living-essentials'); expect(sent.length).toBe(2);   // once a day for the same part
+  });
   test('nothing is counted without an address, for robots, or when the browser says no', async ({ browser, site }) => {
     for (const how of [{ visits: '' }, { visits: 'https://example.com/x' }, { quick: false }, { more: "Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });" }, { more: "Object.defineProperty(navigator, 'doNotTrack', { value: '1' });" }, { more: "Storage.prototype.setItem = () => { throw new Error('private window'); };" }]) {
       const page = await (await browser.newContext()).newPage(), sent = await counter(page, how); if (how.quick === false) { await page.goto(site); await expect(page.locator('h1')).toBeVisible(); expect(await page.evaluate(() => navigator.webdriver)).toBe(true); } else await on(page, site); expect(sent, JSON.stringify(how)).toEqual([]); await page.context().close();

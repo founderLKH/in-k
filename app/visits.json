@@ -1,16 +1,18 @@
 {
-  "date": "2026-12-30",
-  "people": 14,
+  "date": "2026-12-31",
+  "people": 40,
   "screens": {
-    "home": 10,
+    "home": 33,
     "app": 7,
-    "pdf": 2
+    "pdf": 4
   },
   "languages": {
-    "en": 40,
-    "ko": 22,
+    "en": 73,
+    "ko": 25,
     "my": 3,
-    "th": 1
+    "th": 1,
+    "ru": 1,
+    "ja": 1
   },
-  "checked": "2026-12-31"
+  "checked": "2027-01-01"
 }

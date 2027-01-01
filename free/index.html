@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free Korea Station Map (.kml) for Google My Maps | IN-K</title>
+<meta name="description" content="A free KML file of 1,152 subway and train stations in Korea, with names and coordinates from IN-K rail data. Import it into Google My Maps or Google Earth.">
+<link rel="canonical" href="https://in-k.guide/free/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IN-K">
+<meta property="og:title" content="Free Korea Station Map (.kml) for Google My Maps | IN-K">
+<meta property="og:description" content="A free KML file of 1,152 subway and train stations in Korea, with names and coordinates from IN-K rail data. Import it into Google My Maps or Google Earth.">
+<meta property="og:url" content="https://in-k.guide/free/">
+<meta property="og:image" content="https://in-k.guide/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&text=%20-027%3FABCDHIKMNRTacdefghiklmnorstuvwxy&display=swap">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Dataset","name":"IN-K Korea Subway & Train Stations (KML)","description":"A free KML file of 1,152 subway and train stations in Korea, with names and coordinates from IN-K rail data. Import it into Google My Maps or Google Earth.","url":"https://in-k.guide/free/","inLanguage":"en","isAccessibleForFree":true,"dateModified":"2027-01-02","spatialCoverage":"South Korea","creator":{"@type":"Organization","name":"IN-K","url":"https://in-k.guide/"},"distribution":[{"@type":"DataDownload","contentUrl":"https://in-k.guide/free/in-k-korea-spots.kml","encodingFormat":"application/vnd.google-earth.kml+xml"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the KML file free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The file is free to download, needs no account and has no ads or tracking. IN-K does not know who downloads it."}},{"@type":"Question","name":"How do I open it in Google My Maps?","acceptedAnswer":{"@type":"Answer","text":"Download the .kml file, open google.com/mymaps, tap Create a new map, then tap Import in the first layer and choose the file. The 1,152 station pins appear on the map."}},{"@type":"Question","name":"Can I open it in Google Earth or on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Google Earth can import the same .kml file and keeps its six folders and descriptions. On a phone, open the downloaded file with the Google Earth app, or open a map you saved in the My Maps app."}},{"@type":"Question","name":"Where do the coordinates come from?","acceptedAnswer":{"@type":"Answer","text":"All coordinates copy the station positions in IN-K's rail data (app/rail): city rail from kskyj/subway-timetable with OpenStreetMap contributors, and Korail trains from KORAIL timetables. Checked 26 December 2026."}},{"@type":"Question","name":"Does the file include opening hours, fares or timetables?","acceptedAnswer":{"@type":"Answer","text":"No. It has station names, the lines or train kinds that stop there, and coordinates only. For times and fares use the IN-K app's subway and train screen."}}]}]</script>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#faf8f4,#15181b);--card:light-dark(#ffffff,#1e2326);--ink:light-dark(#231d19,#f2ead9);--soft:light-dark(#5d5247,#bdb19b);--line:light-dark(#ece5d8,#3d403f);--red:light-dark(#a3301e,#f2906d);--onred:light-dark(#ffffff,#2a0d06);--navy:#17304f;--gold:light-dark(#e8c56b,#7a3a20);--jade:light-dark(#eef3ee,#1d3932);--warm:light-dark(#fff7ef,#2e211a);--warmline:light-dark(#f0c9a8,#7a4a33);--head:"Song Myung","Nanum Myeongjo","Apple Myungjo",Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);overflow-wrap:anywhere}
+.wrap{width:min(860px,100%);margin-inline:auto;padding-inline:clamp(18px,4vw,32px)}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+p{margin:0 0 12px}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(30px,5.6vw,46px);line-height:1.14;margin:0}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;margin:0 0 14px}
+h3{font-size:20px;line-height:1.28;margin:0 0 6px}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:17px}
+.brand img{width:44px;height:44px;object-fit:contain}
+.crumb{font-size:14px;color:var(--soft)}
+.crumb a{color:inherit}
+.hero{padding-block:clamp(26px,5vw,52px) clamp(8px,2vw,16px)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--red);letter-spacing:.01em;margin:0 0 10px}
+.lead{font-size:clamp(18px,2.4vw,21px);line-height:1.55;margin:14px 0 0;max-width:46em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:6px;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px light-dark(rgba(46,34,18,.06),rgba(0,0,0,.25))}
+.btn.main{background:var(--red);border-color:var(--red);color:var(--onred);box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px var(--gold)}
+.body{padding-bottom:clamp(24px,5vw,48px)}
+section{margin-top:clamp(26px,4.4vw,44px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 8px 22px light-dark(rgba(46,34,18,.07),rgba(0,0,0,.28)),0 1px 3px light-dark(rgba(46,34,18,.05),rgba(0,0,0,.2))}
+.card>*:last-child{margin-bottom:0}
+.chip{display:inline-block;font-size:13px;font-weight:700;line-height:1.35;padding:3px 9px;border-radius:999px;background:var(--jade);color:var(--ink);margin-bottom:8px}
+.small{font-size:15px;color:var(--soft)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 56px;position:relative;box-shadow:0 6px 18px light-dark(rgba(46,34,18,.06),rgba(0,0,0,.25))}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--onred);font-weight:700;font-size:15px;display:grid;place-items:center}
+ol.steps h3{font-size:19px}
+ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:7px;border:solid var(--red);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px light-dark(rgba(46,34,18,.07),rgba(0,0,0,.28))}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{font-size:13.5px;letter-spacing:.02em;color:var(--soft);background:light-dark(#fbf7ee,#242a2e)}
+tbody th{font-weight:600;width:32%}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-top:10px;box-shadow:0 6px 18px light-dark(rgba(46,34,18,.06),rgba(0,0,0,.25))}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1;font-weight:700;flex:none}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 14px;color:var(--ink)}
+.callout{background:var(--jade);border-radius:10px;padding:16px 18px;margin-top:14px}
+.callout p:last-child{margin-bottom:0}
+.url{display:block;background:light-dark(#fbf7ee,#242a2e);border:1px solid var(--line);border-radius:8px;padding:10px 13px;font-size:15px;margin:10px 0 0;word-break:break-all}
+.sources{font-size:15px;color:var(--soft)}
+.sources ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
+.sources a{color:inherit}
+.more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.more a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px;text-decoration:none;font-weight:600}
+.more a span{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-top:2px}
+.foot{background:var(--navy);color:#d9e2ea;font-size:15px;padding-block:24px 30px;margin-top:28px}
+.foot p{margin:0 0 6px}
+.foot a{color:inherit}
+@media(max-width:640px){.more ul{grid-template-columns:minmax(0,1fr)}tbody th{width:38%}th,td{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="../"><img src="../logo-560.webp" alt="IN-K" width="560" height="560"><span>IN-K</span></a><nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <span>Free station map</span></nav></div></header>
+<main id="main"><article>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">IN-K free map file · Checked 2 January 2027</p>
+<h1>Korea Subway &amp; Train Map (.kml)</h1>
+<p class="lead">A free KML file of 1,152 subway and train stations in Korea. Every pin copies a station and its coordinates from the rail data IN-K already uses in its app. Open the file in Google My Maps or Google Earth and every station is on the map.</p>
+<p class="cta"><a class="btn main" href="in-k-korea-spots.kml" download>Download in-k-korea-spots.kml</a><a class="btn" href="../tools/">IN-K tools</a><a class="btn" href="../guides/">IN-K guides</a></p>
+<p class="small">Direct link: <a href="https://in-k.guide/free/in-k-korea-spots.kml">https://in-k.guide/free/in-k-korea-spots.kml</a> · KML 2.2 · about 550 KB · free, no login.</p>
+</div></header>
+<div class="wrap body">
+
+<section id="inside"><h2>What is inside the file</h2>
+<p>The file has six folders: Seoul area, Busan, Daegu, Daejeon, Gwangju and Korail trains. Google Earth keeps them as folders you can switch on and off. Google My Maps imports the file as station pins and may keep the folders or put all pins in one layer; 1,152 is under My Maps' 2,000-row limit either way. Each pin is named in Korean and English, with Chinese where the data has it, and its balloon lists the lines or train kinds that stop there and the day the data was checked.</p>
+<div class="tablewrap"><table>
+<thead><tr><th scope="col">Folder (map layer)</th><th scope="col">Stations</th><th scope="col">Lines or trains</th></tr></thead>
+<tbody>
+<tr><th scope="row">수도권 전철 · Seoul area metro &amp; rail</th><td>660</td><td>Seoul Metro 1–9, Gyeongui-Jungang, Suin-Bundang, Shinbundang, Airport Railroad, GTX-A, Incheon 1–2 and more</td></tr>
+<tr><th scope="row">부산 지역 전철 · Busan metro &amp; Donghae Line</th><td>145</td><td>Busan Lines 1–4, Busan-Gimhae LRT, Donghae Line</td></tr>
+<tr><th scope="row">대구 지역 전철 · Daegu metro &amp; Daegyeong Line</th><td>97</td><td>Daegu Lines 1–3, Daegyeong Line</td></tr>
+<tr><th scope="row">대전 도시철도 · Daejeon metro</th><td>22</td><td>Daejeon Line 1</td></tr>
+<tr><th scope="row">광주 도시철도 · Gwangju metro</th><td>20</td><td>Gwangju Line 1</td></tr>
+<tr><th scope="row">전국 기차역 · KORAIL train stations</th><td>208</td><td>KTX, KTX-Sancheon, KTX-Eum, KTX-Cheongryong, ITX-Saemaeul, ITX-Maum, ITX-Cheongchun, Saemaeul, Nuriro, Mugunghwa</td></tr>
+</tbody></table></div>
+<p class="small">Total: 1,152 pins. 58 Korail stations also appear in a city rail file (for example 서울역, 부산역 and 대구역); each is combined into one pin that lists both the metro lines and the trains. Busan data is from before 31 December 2026, when the Yangsan Line opened and Line 2 changed.</p>
+<ul class="ticks">
+<li><b>Only checked coordinates.</b> All 1,152 pins copy a latitude and longitude from IN-K's rail data (<code>app/rail</code>). None is guessed or added by hand.</li>
+<li><b>Stations only.</b> The file has no restaurants, markets or sights, because IN-K does not publish coordinates it has not checked; the app opens those as map searches instead.</li>
+<li><b>No timetables.</b> Times, fares and first or last trains are in the app's subway and train screen, not in this file.</li>
+</ul>
+</section>
+
+<section id="mymaps"><h2>How to open it in Google My Maps (3 steps)</h2>
+<ol class="steps">
+<li><h3>Open Google My Maps</h3><p>Go to <a href="https://www.google.com/mymaps" rel="noopener">google.com/mymaps</a> on a computer or in a browser and sign in with a Google account. Tap <b>Create a new map</b>.</p></li>
+<li><h3>Import the .kml file</h3><p>In the first layer (<b>Untitled layer</b>), tap <b>Import</b>. Upload the file you downloaded from this page (or pick it from Google Drive) and confirm. Google My Maps accepts KML files directly.</p></li>
+<li><h3>Look at the pins and save</h3><p>The 1,152 station pins appear on the map. Rename the layer if you like, tick it on and off, and the map saves to your Google account by itself. Tap <b>Share</b> if you want to send it to someone.</p></li>
+</ol>
+<p class="small" style="margin-top:12px">Google Earth works too: open <a href="https://earth.google.com/web/" rel="noopener">earth.google.com</a>, create or open a project and choose <b>Import KML file</b>, or use File → Import in Google Earth Pro. On a phone, download the file and open it with the Google My Maps or Google Earth app.</p>
+</section>
+
+<section id="notes"><h2>Good to know</h2>
+<ul class="ticks">
+<li><b>Free and private.</b> No account, no payment and no ads. The file is a plain download; IN-K is not told who downloads it.</li>
+<li><b>Attribution.</b> City rail names and coordinates come from kskyj/subway-timetable with © OpenStreetMap contributors (ODbL). Korail train stops come from KORAIL timetables. Keep the credit line if you share the file.</li>
+<li><b>Formatting.</b> Google My Maps may simplify KML folders and formatted balloons; Google Earth keeps both. Pin names and positions always come through.</li>
+<li><b>Changes.</b> Stations and lines can change. The IN-K app (<a href="../app/#rail">subway and train screen</a>) keeps the current lines and the latest timetable sources.</li>
+</ul>
+<div class="callout"><p>Need times, the last train or the way to the airport? The free IN-K app has subway, train, bus and airport timetables in 20 languages.</p><p class="cta"><a class="btn main" href="../app/#rail">Open the subway &amp; train screen</a><a class="btn" href="../guides/transit-cards-korea/">Transit cards guide</a></p></div>
+</section>
+
+<section class="more"><h2>More from IN-K</h2><ul>
+<li><a href="../">Home<span>Open in-k.guide in your language.</span></a></li>
+<li><a href="../guides/">IN-K Guides<span>Short checked guides for life in Korea.</span></a></li>
+<li><a href="../tools/">Free Korea Tools<span>ARC deadline, tax refund and 2027 holidays.</span></a></li>
+<li><a href="../app/">IN-K app<span>Help numbers, transit, trash days and everyday Korean.</span></a></li>
+</ul></section>
+
+<section id="faq"><h2>Questions</h2>
+<details><summary>Is the KML file free?</summary><p>Yes. The file is free to download, needs no account and has no ads or tracking. IN-K does not know who downloads it.</p></details>
+<details><summary>How do I open it in Google My Maps?</summary><p>Download the .kml file, open google.com/mymaps, tap Create a new map, then tap Import in the first layer and choose the file. The 1,152 station pins appear on the map.</p></details>
+<details><summary>Can I open it in Google Earth or on my phone?</summary><p>Yes. Google Earth can import the same .kml file and keeps its six folders and descriptions. On a phone, open the downloaded file with the Google Earth app, or open a map you saved in the My Maps app.</p></details>
+<details><summary>Where do the coordinates come from?</summary><p>All coordinates copy the station positions in IN-K's rail data (app/rail): city rail from kskyj/subway-timetable with OpenStreetMap contributors, and Korail trains from KORAIL timetables. Checked 26 December 2026.</p></details>
+<details><summary>Does the file include opening hours, fares or timetables?</summary><p>No. It has station names, the lines or train kinds that stop there, and coordinates only. For times and fares use the IN-K app's subway and train screen.</p></details>
+</section>
+
+<section class="sources" id="sources"><h2>Sources and checked dates</h2><ul>
+<li><b>Station names and coordinates:</b> IN-K rail data (<code>app/rail/*.json</code>), checked 26 December 2026. City timetables were gathered on 20 to 23 December 2026; the Korail timetable is from 1 November 2026.</li>
+<li><b>City rail:</b> <a href="https://github.com/kskyj/subway-timetable" rel="noopener">kskyj/subway-timetable</a>, <a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a> (ODbL).</li>
+<li><b>Korail trains:</b> <a href="https://www.korail.com/" rel="noopener">KORAIL</a> timetables at korail.com.</li>
+<li><b>How to import:</b> <a href="https://www.google.com/mymaps" rel="noopener">Google My Maps</a>, <a href="https://earth.google.com/web/" rel="noopener">Google Earth</a>.</li>
+</ul><p>The file was built from the app's rail data and checked 2 January 2027. IN-K is a private community, not a government service. Station names, lines and stops can change; check the official operator before you travel.</p></section>
+</div>
+</article></main>
+<footer class="foot"><div class="wrap"><p>Run by Munger. IN-K is a private community, not a government service.</p><p><a href="../">in-k.guide</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:koica710047@gmail.com">koica710047@gmail.com</a></p></div></footer>
+<script src="../config.js"></script>
+<script src="../settings.js"></script>
+<script defer src="../visit.js"></script>
+</body>
+</html>

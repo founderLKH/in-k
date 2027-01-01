@@ -715,8 +715,8 @@ test('the foreign embassies directory: every one of the 127 MOFA missions has it
   const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.description === desc && art.inLanguage === 'en' && art.datePublished === '2027-01-02' && art.dateModified === '2027-01-02' && art.mainEntityOfPage['@id'] === url, 'Article');
   const h1 = h.match(/<h1>([^<]+)<\/h1>/)[1]; assert.equal(art.headline, h1, 'the Article headline is the heading on the page'); assert.ok(h1.includes('Embassies') && h1.includes('2027'), h1);
   const faq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(faq && faq.mainEntity.length >= 4, 'FAQPage');
-  for (const q of faq.mainEntity) { assert.ok(h.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`), `the question "${q.name}" is not written the same on the page`); assert.ok(!/[<>]/.test(q.acceptedAnswer.text), `"${q.name}": no markup inside the answer`); }
-  assert.equal((h.match(/<details><summary>/g) || []).length, faq.mainEntity.length, 'each FAQ answer is a details block');
+  for (const q of faq.mainEntity) { assert.ok(h.includes(`<details><summary><h2>${q.name}</h2></summary><p>${q.acceptedAnswer.text}</p></details>`), `the question "${q.name}" is not written the same on the page as a question heading with its answer`); assert.ok(!/[<>]/.test(q.acceptedAnswer.text), `"${q.name}": no markup inside the answer`); assert.match(q.name, /\?$/, 'every FAQ heading is a question'); }
+  assert.equal((h.match(/<details><summary><h2>/g) || []).length, faq.mainEntity.length, 'each FAQ answer is a details block under an h2 question');
 
   // the two tables: 116 embassies in Seoul and 11 consulates outside it, one row per mission, in data.json order
   const tableSrc = id => { const m = h.match(new RegExp(`<table class="dir" id="${id}">([\\s\\S]*?)</table>`)); assert.ok(m, `table ${id}`); return m[1]; };
@@ -728,7 +728,7 @@ test('the foreign embassies directory: every one of the 127 MOFA missions has it
   for (const m of M) {
     assert.ok(h.includes(`<tr id="${m.id}" data-kind="${m.kind}"`), m.id);
     assert.ok(h.includes(`<span lang="ko">${m.address}</span><span class="zip">${m.zip}</span>`), `${m.id}: address or postal code`);
-    const [y, mo, dd] = m.mofa_updated.split('.'); assert.ok(h.includes(`MOFA updated ${Number(dd)} ${MONTHS[Number(mo) - 1]} ${y}`), `${m.id}: MOFA date`);
+    const [y, mo, dd] = m.mofa_updated.split('.'); assert.ok(h.includes(`<a href="${MOFA}" target="_blank" rel="noopener">MOFA</a> updated ${Number(dd)} ${MONTHS[Number(mo) - 1]} ${y} · checked 2 Jan 2027</small>`), `${m.id}: MOFA source link, update date and check date`);
     if (m.phones.length) { assert.ok(h.includes(`<a href="tel:${m.phones[0].replaceAll('-', '')}">${m.phones[0]}</a>`), `${m.id}: main phone link`); for (const p of m.phones.slice(1)) assert.ok(h.includes(p), `${m.id}: also ${p}`); } else assert.ok(h.includes('Not listed on MOFA'), `${m.id}: missing phone said honestly`);
     if (m.website) { assert.ok(h.includes(`href="${m.website}" target="_blank" rel="noopener">${host(m.website)}</a>`), `${m.id}: website ${m.website}`); assert.ok(!h.includes(`google.com/search?q=${encodeURIComponent(m.name_en + ' official website')}`), `${m.id}: has a site, so no search link`); }
     else assert.ok(h.includes(`href="https://www.google.com/search?q=${encodeURIComponent(m.name_en + ' official website')}"`), `${m.id}: a search link instead of an unconfirmed site`);
@@ -736,6 +736,7 @@ test('the foreign embassies directory: every one of the 127 MOFA missions has it
     assert.ok(h.includes(`https://map.naver.com/p/search/${encodeURIComponent(m.country_ko + ' ' + m.address)}`), `${m.id}: Naver Map link from the address`);
   }
   const httpSites = [...h.matchAll(/href="(http:\/\/[^"]+)"/g)].map(x => x[1]); for (const u of httpSites) assert.ok(M.some(m => m.website === u && m.site_via === 'mofa'), `plain http website that MOFA does not give: ${u}`);
+  assert.equal((h.match(/ · checked 2 Jan 2027<\/small>/g) || []).length, 127, 'every row states the day it was checked');
   assert.ok(embT.includes('United States') && embT.includes('베트남') && conT.includes('Consulate General of Japan in Jeju'), 'names in the two tables');
   assert.ok(h.includes('id="q"') && h.includes("addEventListener('input'") && h.includes('Showing '), 'the country search is on the page');
 

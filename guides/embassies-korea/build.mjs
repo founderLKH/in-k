@@ -50,7 +50,7 @@ function row(m) {
   const title = m.kind === 'embassy'
     ? `<span class="en">${esc(m.name_en)}</span><span class="ko" lang="ko">${esc(m.name_ko)}</span>`
     : `<span class="en">${esc(m.name_en)}</span>`;
-  return `<tr id="${m.id}" data-kind="${m.kind}" data-k="${esc(searchKey(m))}"><th scope="row">${title}<small class="upd">MOFA updated ${mofaDate(m.mofa_updated)}</small></th>` +
+  return `<tr id="${m.id}" data-kind="${m.kind}" data-k="${esc(searchKey(m))}"><th scope="row">${title}<small class="upd"><a href="${esc(MOFA_URL)}" target="_blank" rel="noopener">MOFA</a> updated ${mofaDate(m.mofa_updated)} · checked 2 Jan 2027</small></th>` +
     `<td class="addr" data-label="Address"><span lang="ko">${esc(m.address)}</span><span class="zip">${esc(m.zip)}</span></td>` +
     `<td class="tel" data-label="Phone">${phones}</td>` +
     `<td class="webc" data-label="Website">${web}</td>` +
@@ -76,7 +76,7 @@ const FAQ = [
   ['What if my country does not have an embassy in Korea?',
    "Some countries cover Korea from an embassy in Tokyo, Beijing or elsewhere. The MOFA address list only shows missions with an office in Korea. Ask the Ministry of Foreign Affairs consular call centre, 02-3210-0404, or your own country's foreign ministry which embassy handles Korea."],
 ];
-const faqHtml = FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n');
+const faqHtml = FAQ.map(([q, a]) => `<details><summary><h2>${esc(q)}</h2></summary><p>${esc(a)}</p></details>`).join('\n');
 
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, description: DESC, datePublished: '2027-01-02', dateModified: '2027-01-02', inLanguage: 'en',
@@ -88,7 +88,7 @@ const ld = [
 const faqText = FAQ.map(f => f.join(' ')).join(' ');
 const h2 = ['If you need help now', `Embassies in Seoul (${emb.length})`, `Consulates outside Seoul (${con.length})`, 'How to read this list', 'Questions', 'More IN-K guides', 'Sources and checked dates'];
 const h3 = ['119 · 112', '02-3210-0404', '1345'];
-const fontChars = [...new Set([H1, ...h2, ...h3, 'in-k.guide'].join(''))].sort().join('');
+const fontChars = [...new Set([H1, ...h2, ...h3, ...FAQ.map(f => f[0]), 'in-k.guide'].join(''))].sort().join('');
 const fontUrl = `https://fonts.googleapis.com/css2?family=Song+Myung&text=${encodeURIComponent(fontChars)}&display=swap`;
 
 const CSS = `
@@ -168,6 +168,7 @@ summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:fl
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--red);font-size:22px;line-height:1;font-weight:700;flex:none}
 details[open] summary::after{content:"\\2212"}
+summary h2{font-size:19px;line-height:1.3;margin:0;font-weight:400}
 details p{padding:0 0 14px;color:var(--ink)}
 .sources{font-size:15px;color:var(--soft)}
 .sources ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}

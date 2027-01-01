@@ -213,9 +213,9 @@
 
 IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 스스로 찾는 것입니다. 화면 안의 진짜 지도(`map/index.html`)는 운영자가 자기 키를 `settings.js`의 `maps`에 넣은 회사만 켜집니다. 사용법의 출처: 네이버 https://navermaps.github.io/maps.js.ncp/docs/tutorial-2-Getting-Started.html (한국어, 영어, 중국어, 일본어 지도), 카카오 https://apis.map.kakao.com/web/guide/ (하루 300,000번까지 무료, 계정의 첫 앱만), 티맵 https://tmapapi.tmapmobility.com/terms.html (지도 보기 하루 100,000번까지 무료).
 
-## 검색용 낱개 안내 페이지 (`/guides/…`, 2027년 1월 1일 확인)
+## 검색용 낱개 안내 페이지 (`/guides/…`, 2027년 1월 1~2일 확인)
 
-앱 안의 해시(`#…`)에만 있던 주제 다섯과, 새로 쓴 한국어 AI 학습 프롬프트 글 하나를 검색에서 따로 열리도록 정적 페이지로 만들었습니다. 내용은 위 표와 앱의 같은 안내에서 그대로 가져왔고, 페이지마다 확인한 날과 공식 페이지를 적었습니다. 앱 안내를 고치면 이 페이지들도 함께 고칩니다.
+앱 안의 해시(`#…`)에만 있던 주제 다섯과, 새로 쓴 한국어 AI 학습 프롬프트 글 하나, 외국인 필수 앱 3열 기준표(`/guides/apps-without-arc/`)를 검색에서 따로 열리도록 정적 페이지로 만들었습니다. 내용은 위 표와 앱의 같은 안내에서 그대로 가져왔고, 페이지마다 확인한 날과 공식 페이지를 적었습니다. 앱 안내를 고치면 이 페이지들도 함께 고칩니다.
 
 | 페이지 | 바탕이 된 앱 안내 | 확인한 날 | 공식 페이지 |
 | --- | --- | --- | --- |
@@ -225,7 +225,10 @@ IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 �
 | `/guides/regional-visa-2027/` | `#study-visa` 광역형 비자 | 2027-01-01 | https://www.moj.go.kr/bbs/moj/182/609609/artclView.do , https://www.immigration.go.kr/bbs/immigration/214/498513/download.do , https://www.visa.go.kr |
 | `/guides/transit-cards-korea/` | `#travel-card`, `#airport`, `#rail` | 2027-01-01 (앱 안내 2026-12-26) | https://www.airportrailroad.com/ |
 | `/guides/learn-korean-with-ai/` | 새 글(앱 안내 아님): AI 채팅으로 한국어를 배우는 프롬프트 7개 | 2027-01-01 | https://www.instagram.com/p/DgzVTVeE6QM/ (원문 아이디어, 2026-12-11) |
-| `/guides/` | 위 여섯 페이지의 목록 | 2027-01-01 | — |
+| `/guides/apps-without-arc/` | `#travel-maps`, `#travel-taxi`, `#travel-train`, `#travel-wait`, `#travel-deliv`, `#travel-talk`, `#travel-card`, `#airport`, `#living-arc`, `#living-money`, `#living-pass`, `#study-first`, `#living-start` | 2027-01-02 (앱 안내 2026-12-26·12-29·12-30) | https://www.hikorea.go.kr , https://www.studyinkorea.go.kr , https://www.airportrailroad.com/ |
+| `/guides/` | 위 일곱 페이지의 목록 | 2027-01-02 | — |
+
+`/guides/apps-without-arc/`의 앱 22개 중 Toss Bank·KakaoBank, Kakao Pay·Naver Pay, Yogiyo, Coupang 쇼핑 앱은 공식 페이지를 아직 확인하지 않아 조건 칸을 `Check before sign-up`·`Varies by carrier/issuer`로 적고 본문에도 그렇다고 밝힘. 확인하게 되면 `app/app.js`·위 표에 출처를 먼저 넣고 페이지를 고칩니다.
 
 ## 10초 미니 도구 (`/tools/…`, 2027년 1월 2일 확인)
 

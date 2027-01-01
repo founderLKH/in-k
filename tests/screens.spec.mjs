@@ -646,7 +646,7 @@ test('first home essentials: both official affiliate disclosures sit right under
 });
 
 test('the guide pages for search read on a phone, fit 320, 360 and 1280, and lead into the app', async ({ page, site }) => {
-  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai']) {
+  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai', 'apps-without-arc']) {
     await page.goto(`${site}guides/${g}/`); await expect(page.locator('h1')).toHaveText(/\S{4}/); await expect(page.locator('#faq details').first()).toBeVisible(); await expect(page.locator('a[href*="app/#"]').first()).toBeVisible();
     await expect(page.locator('#sources')).toContainText(/checked \d+ \w+ 202\d/i); for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${g} at ${w}`); }
   }
@@ -717,4 +717,15 @@ test('2027 holiday check: a holiday, a substitute holiday, a business day, the n
   await page.fill('#date', '2027-12-31'); await expect(page.locator('#day-status')).toHaveText('Business day'); await expect(page.locator('#next-business')).toContainText('2028-01-03'); await expect(page.locator('#next-holiday')).toContainText('No more public holidays');
   await expect(page.locator('#list tbody tr')).toHaveCount(24);
   const seol = Math.round((Date.UTC(2027, 1, 6) - noonBase) / KST_DAY); await expect(page.locator('#seollal-count')).toHaveText(seol > 1 ? `In ${seol} days` : seol === 1 ? 'Tomorrow' : seol === 0 ? 'Today' : `Ended ${-seol} days ago`);
+});
+
+test('the apps without ARC matrix: 22 rows, the table scrolls inside its own strip on a 320 phone, and the page itself never sticks out', async ({ page, site }) => {
+  await page.setViewportSize({ width: 320, height: 760 }); await page.goto(site + 'guides/apps-without-arc/');
+  await expect(page.locator('table.matrix tbody tr')).toHaveCount(22);
+  const wrap = page.locator('#matrix .tablewrap'); await wrap.scrollIntoViewIfNeeded();
+  const m = await wrap.evaluate(el => ({ sw: el.scrollWidth, cw: el.clientWidth, ox: getComputedStyle(el).overflowX })); expect(m.ox).toBe('auto'); expect(m.sw, 'the table is wider than the screen but inside the strip').toBeGreaterThan(m.cw);
+  await wrap.evaluate(el => { el.scrollLeft = el.scrollWidth; }); expect(await wrap.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);   // it really scrolls sideways
+  await expect(page.locator('#matrix .swipe')).toBeVisible(); await fits(page, 'apps matrix at 320');
+  await page.setViewportSize({ width: 360, height: 760 }); await fits(page, 'apps matrix at 360');
+  await expect(page.locator('h1')).toContainText('Korea Apps Without ARC'); await expect(page.locator('#summary .card')).toHaveCount(2);
 });

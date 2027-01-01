@@ -450,7 +450,7 @@ test('the five guide pages for search: own title, description, canonical, struct
   }
   assert.equal(titles.size, 5, 'every guide has its own title'); assert.equal(descs.size, 5, 'every guide has its own description');
   const hub = read('guides/index.html'); for (const slug of Object.keys(guides)) assert.ok(hub.includes(`href="${slug}/"`), `guides/ does not link to ${slug}`);
-  assert.ok(sm.includes('<loc>https://in-k.guide/guides/</loc><lastmod>2027-01-01</lastmod>'), 'the hub is in the site map');
+  assert.ok(sm.includes('<loc>https://in-k.guide/guides/</loc><lastmod>2027-01-02</lastmod>'), 'the hub is in the site map');
   assert.ok([...sm.matchAll(/<loc>/g)].length >= 28, 'the site map has 23 pages plus the new guides');
 });
 
@@ -482,8 +482,51 @@ test('the Korean AI tutor guide: 7 copyable prompts with brackets, a FAQ that ma
   const all = words.map(m => m[2]).join('\n');
   for (const blank of ['[level]', '[goal]', '[minutes]', '[number]', '[topic]', '[country]', '[goal / situation]']) { assert.ok(all.includes(blank), `a prompt uses ${blank}`); assert.ok(h.includes(`<code>${blank}</code>`), `the table explains ${blank}`); }
   assert.ok(h.includes('navigator.clipboard') && h.includes('document.execCommand') && h.includes('Press Ctrl+C'), 'Copy works, and says what to do when the browser will not copy');
-  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Six guides:'), 'the hub FAQ counts six guides');
-  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea']) assert.ok(read(`guides/${g}/index.html`).includes('Six guides for life in Korea'), `${g}: says six guides`);
+  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Seven guides:'), 'the hub FAQ counts seven guides');
+  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai']) assert.ok(read(`guides/${g}/index.html`).includes('Seven guides for life in Korea'), `${g}: says seven guides`);
+});
+
+// 2027-01-02: the apps-without-ARC matrix — 22 apps by Korean phone, ARC and foreign card, only facts already in app/app.js and docs/SOURCES.md.
+test('the Korea apps without ARC guide: 22 app rows, four steps, unchecked cells said honestly, and a FAQ that matches the page', () => {
+  const slug = 'apps-without-arc', f = `guides/${slug}/index.html`, h = read(f), url = `https://in-k.guide/guides/${slug}/`, app = read('app/app.js');
+  const title = h.match(/<title>([^<]+)<\/title>/)[1], desc = h.match(/<meta name="description" content="([^"]+)">/)[1];
+  assert.equal(title, 'Korea Apps Without ARC (2027): Phone, ID &amp; Card Matrix | IN-K', 'title'); assert.ok(title.length <= 75, `title is ${title.length} letters`);
+  assert.ok(desc.length >= 60 && desc.length <= 170, `description is ${desc.length} letters`);
+  assert.equal((h.match(/<link rel="canonical" /g) || []).length, 1, 'one canonical'); assert.ok(h.includes(`<link rel="canonical" href="${url}">`), 'canonical');
+  for (const p of ['og:title', 'og:description', 'og:url', 'og:image']) assert.ok(h.includes(`<meta property="${p}" content="`), p);
+  assert.ok(h.includes(`<meta property="og:url" content="${url}">`), 'og:url');
+  assert.ok(h.includes('href="../../"'), 'a way home'); assert.ok(h.includes('href="../"'), 'a way to the guides hub');
+  assert.ok(h.includes('href="../bank-account-without-arc/"') && h.includes('href="../transit-cards-korea/"'), 'links to the related guides');
+  assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, 'visit.js'); assert.ok(h.includes('<a href="../">All IN-K guides'), 'the list of guides');
+  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02');
+  assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length, 35, 'the site map has 35 pages (34 + the apps guide)');
+  assert.ok(h.includes('Rules vary by branch, carrier, and card issuer. Check the official app before signing up.'), 'the honest line at the top');
+  assert.ok(h.includes('First week vs after the ARC') && h.includes('Works in your first week') && h.includes('Opens after the ARC'), 'the first-week / after-ARC summary');
+  // the matrix: five columns, 22 app rows, every cell filled, unchecked conditions said as such
+  const head = h.match(/<table class="matrix"[^>]*><thead><tr>(.*?)<\/tr><\/thead><tbody>([\s\S]*?)<\/tbody><\/table>/); assert.ok(head, 'the matrix table');
+  assert.deepEqual([...head[1].matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(m => m[1]), ['App', 'Korean Phone (010)', 'ARC', 'Foreign Card', 'What works / Blocker'], 'the five columns');
+  const rows = [...head[2].matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)];
+  assert.equal(rows.length, 22, `${rows.length} app rows`);
+  for (const [, name, ...cells] of rows) { assert.ok(name.length >= 3, name); for (const c of cells) assert.ok(c.replace(/<[^>]+>/g, '').trim().length >= 3, `${name}: an empty cell`); }
+  const names = rows.map(r => r[1]).join(' | '); for (const want of ['Naver Map', 'KakaoMap', 'Google Maps', 'Papago', 'KakaoTalk', 'Kakao T', 'Uber', 'T-money', 'WOWPASS', 'Climate Card', 'KORAIL+', 'AREX', 'CatchTable Global', 'Baemin', 'Coupang Eats', 'Yogiyo', 'Shuttle Delivery', 'Coupang', 'Toss Bank', 'KakaoBank', 'PASS', 'Kakao Pay', 'Naver Pay', 'Gov24', 'HiKorea']) assert.ok(names.includes(want), `the matrix mentions ${want}`);
+  assert.ok(h.includes('Check before sign-up') && h.includes('Varies by carrier/issuer'), 'unchecked conditions are named honestly');
+  const scrolls = h.includes('class="tablewrap" role="region"') && h.includes('overflow-x:auto') && /matrix\{min-width:7\d\dpx/.test(h); assert.ok(scrolls, 'the matrix scrolls sideways inside its own strip on a phone');
+  // four steps in order
+  const steps = [...h.matchAll(/<ol class="steps">([\s\S]*?)<\/ol>/g)]; assert.equal(steps.length, 1, 'one numbered list');
+  const items = [...steps[0][1].matchAll(/<li><h3>([^<]+)<\/h3>/g)].map(m => m[1]); assert.equal(items.length, 4, `${items.length} steps`);
+  assert.match(items[0], /before you fly/i); assert.match(items[1], /ARC/); assert.match(items[2], /bank, phone, PASS/i); assert.match(items[3], /delivery/i);
+  // every app hash linked exists in app/app.js (guide ids under TRAVEL/LIVING/STUDY or a tab/place name)
+  const hashes = [...new Set([...h.matchAll(/href="\.\.\/\.\.\/app\/#(\w[\w-]*)"/g)].map(m => m[1]))]; assert.ok(hashes.length >= 8, `${hashes.length} app links`);
+  const known = new Set(['today', 'words', 'help', 'club', 'haru', 'map', 'prep', 'nums', 'rail', 'bus', 'air', 'trash', 'eat', 'cards', 'airport', 'numbers', 'travel', 'living', 'study', 'need']);
+  for (const id of hashes) { if (known.has(id)) continue; const g = /^(travel|living|study|need|prep)-(.+)$/.exec(id); assert.ok(g, `odd hash #${id}`); assert.ok(app.includes(`{id:'${g[2]}'`), `#${id} is not in app/app.js`); }
+  assert.ok(h.includes('href="../../app/#living-money"') && h.includes('href="../../app/#living-arc"') && h.includes('href="../../app/#travel-card"') && h.includes('href="../../app/#words"'), 'links to the real app screens named in the brief');
+  // structured data and the FAQ on the page say the same words
+  const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
+  const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.description === desc && art.inLanguage === 'en' && art.datePublished === '2027-01-02' && art.dateModified === '2027-01-02' && art.mainEntityOfPage['@id'] === url, 'Article');
+  const h1 = h.match(/<h1>([^<]+)<\/h1>/)[1].replace(/&amp;/g, '&'); assert.equal(art.headline, h1, 'the Article headline is the heading on the page'); assert.equal(h1, 'Korea Apps Without ARC (2027): Phone, ID & Card Matrix', 'h1');
+  const faq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(faq && faq.mainEntity.length >= 4, 'FAQPage');
+  for (const q of faq.mainEntity) { assert.ok(h.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`), `the question "${q.name}" is not written the same on the page`); assert.ok(!/[<>]/.test(q.acceptedAnswer.text), `"${q.name}": no markup inside the answer`); }
+  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Seven guides:'), 'the hub FAQ counts seven guides');
 });
 
 // 2027-01-02: three 10-second mini tools that run in the browser (ARC deadline, tax refund, 2027 holidays) and the /tools/ hub.
@@ -517,7 +560,7 @@ test('the mini tools and their hub: own title, description, canonical, structure
   const hub = read('tools/index.html'); for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) assert.ok(hub.includes(`href="${s}"`), `tools hub does not link to ${s}`);
   assert.ok(hub.includes('href="../guides/"') && hub.includes('href="../app/"'), 'hub links to the guides and the app');
   for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) { const h = read(`tools/${s}index.html`); assert.ok(h.includes('href="../"'), `${s}: a way back to the hub`); assert.ok(h.includes('href="../../"'), `${s}: a way to the site`); }
-  assert.equal([...sm.matchAll(/<loc>/g)].length, 34, 'site map has 34 addresses (30 + hub + three tools)');
+  assert.equal([...sm.matchAll(/<loc>/g)].length, 35, 'site map has 35 addresses (30 + hub + three tools + apps guide)');
   const src = read('docs/SOURCES.md'); assert.ok(src.includes('## 10초 미니 도구'), 'docs/SOURCES.md lists the tools'); for (const host of ['hikorea.go.kr', 'law.go.kr', 'visitkorea.or.kr', 'gtfetrs.com', 'kasa.go.kr', 'astro.kasi.re.kr']) assert.ok(src.includes(host), `SOURCES.md: ${host}`);
 });
 

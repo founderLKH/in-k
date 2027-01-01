@@ -482,7 +482,7 @@ test('the Korean AI tutor guide: 7 copyable prompts with brackets, a FAQ that ma
   const all = words.map(m => m[2]).join('\n');
   for (const blank of ['[level]', '[goal]', '[minutes]', '[number]', '[topic]', '[country]', '[goal / situation]']) { assert.ok(all.includes(blank), `a prompt uses ${blank}`); assert.ok(h.includes(`<code>${blank}</code>`), `the table explains ${blank}`); }
   assert.ok(h.includes('navigator.clipboard') && h.includes('document.execCommand') && h.includes('Press Ctrl+C'), 'Copy works, and says what to do when the browser will not copy');
-  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Eight guides:'), 'the hub FAQ counts eight guides');
+  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Nine guides:'), 'the hub FAQ counts nine guides');
   for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai']) assert.ok(read(`guides/${g}/index.html`).includes('Seven guides for life in Korea'), `${g}: says seven guides`);
 });
 
@@ -499,7 +499,7 @@ test('the Korea apps without ARC guide: 22 app rows, four steps, unchecked cells
   assert.ok(h.includes('href="../bank-account-without-arc/"') && h.includes('href="../transit-cards-korea/"'), 'links to the related guides');
   assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, 'visit.js'); assert.ok(h.includes('<a href="../">All IN-K guides'), 'the list of guides');
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02');
-  assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length, 37, 'the site map has 37 pages (34 + the apps guide + the free KML map + the embassies directory)');
+  assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length, 38, 'the site map has 38 pages (34 + the apps guide + the free KML map + the embassies directory + the utility bills guide)');
   assert.ok(h.includes('Rules vary by branch, carrier, and card issuer. Check the official app before signing up.'), 'the honest line at the top');
   assert.ok(h.includes('First week vs after the ARC') && h.includes('Works in your first week') && h.includes('Opens after the ARC'), 'the first-week / after-ARC summary');
   // the matrix: five columns, 22 app rows, every cell filled, unchecked conditions said as such
@@ -526,7 +526,7 @@ test('the Korea apps without ARC guide: 22 app rows, four steps, unchecked cells
   const h1 = h.match(/<h1>([^<]+)<\/h1>/)[1].replace(/&amp;/g, '&'); assert.equal(art.headline, h1, 'the Article headline is the heading on the page'); assert.equal(h1, 'Korea Apps Without ARC (2027): Phone, ID & Card Matrix', 'h1');
   const faq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(faq && faq.mainEntity.length >= 4, 'FAQPage');
   for (const q of faq.mainEntity) { assert.ok(h.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`), `the question "${q.name}" is not written the same on the page`); assert.ok(!/[<>]/.test(q.acceptedAnswer.text), `"${q.name}": no markup inside the answer`); }
-  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Eight guides:'), 'the hub FAQ counts eight guides');
+  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Nine guides:'), 'the hub FAQ counts nine guides');
 });
 
 // 2027-01-02: three 10-second mini tools that run in the browser (ARC deadline, tax refund, 2027 holidays) and the /tools/ hub.
@@ -560,7 +560,7 @@ test('the mini tools and their hub: own title, description, canonical, structure
   const hub = read('tools/index.html'); for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) assert.ok(hub.includes(`href="${s}"`), `tools hub does not link to ${s}`);
   assert.ok(hub.includes('href="../guides/"') && hub.includes('href="../app/"'), 'hub links to the guides and the app');
   for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) { const h = read(`tools/${s}index.html`); assert.ok(h.includes('href="../"'), `${s}: a way back to the hub`); assert.ok(h.includes('href="../../"'), `${s}: a way to the site`); }
-  assert.equal([...sm.matchAll(/<loc>/g)].length, 37, 'site map has 37 addresses (30 + hub + three tools + apps guide + free KML map + embassies directory)');
+  assert.equal([...sm.matchAll(/<loc>/g)].length, 38, 'site map has 38 addresses (30 + hub + three tools + apps guide + free KML map + embassies directory + utility bills guide)');
   const src = read('docs/SOURCES.md'); assert.ok(src.includes('## 10초 미니 도구'), 'docs/SOURCES.md lists the tools'); for (const host of ['hikorea.go.kr', 'law.go.kr', 'visitkorea.or.kr', 'gtfetrs.com', 'kasa.go.kr', 'astro.kasi.re.kr']) assert.ok(src.includes(host), `SOURCES.md: ${host}`);
 });
 
@@ -660,7 +660,7 @@ test('the free KML station map: well-formed KML built only from app/rail station
   assert.ok(h.includes('href="in-k-korea-spots.kml" download'), 'a direct download button'); assert.ok(h.includes(kmlUrl), 'the full KML address is written on the page'); assert.ok(fs.existsSync(path.join(ROOT, 'free/in-k-korea-spots.kml')), 'the KML file exists');
   const steps = h.match(/<ol class="steps">([\s\S]*?)<\/ol>/); assert.ok(steps, 'a numbered list'); assert.equal([...steps[1].matchAll(/<li><h3>/g)].length, 3, 'three steps');
   for (const t of ['google.com/mymaps', 'Create a new map', 'Import', 'Download']) assert.ok(h.includes(t), `the steps mention ${t}`);
-  assert.ok(h.includes('1,152'), 'the page says 1,152 stations'); assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 37, 'the site map has 37 pages');
+  assert.ok(h.includes('1,152'), 'the page says 1,152 stations'); assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 38, 'the site map has 38 pages');
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
   const ds = ld.find(x => x['@type'] === 'Dataset'); assert.ok(ds && ds.description === desc && ds.url === url && ds.isAccessibleForFree === true && ds.dateModified === '2027-01-02', 'Dataset');
   assert.equal(ds.distribution[0].contentUrl, kmlUrl, 'Dataset points at the KML file'); assert.match(ds.distribution[0].encodingFormat, /kml/, 'Dataset encoding is KML');
@@ -709,7 +709,7 @@ test('the foreign embassies directory: every one of the 127 MOFA missions has it
   assert.ok(h.includes(`<meta property="og:url" content="${url}">`), 'og:url'); assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image">'), 'twitter card');
   for (const to of ['href="../../"', 'href="../"', 'href="../../tools/"', 'href="../../free/"', 'href="../../app/#numbers"']) assert.ok(h.includes(to), `no link to ${to}`);
   assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, 'visit.js'); assert.ok(h.includes('<a href="../">All IN-K guides'), 'the list of guides');
-  assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 37, 'the site map has 37 pages');
+  assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 38, 'the site map has 38 pages');
   // structured data says the same words as the page
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
   const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.description === desc && art.inLanguage === 'en' && art.datePublished === '2027-01-02' && art.dateModified === '2027-01-02' && art.mainEntityOfPage['@id'] === url, 'Article');
@@ -745,7 +745,65 @@ test('the foreign embassies directory: every one of the 127 MOFA missions has it
   for (const t of ['2 January 2027', 'mofa.go.kr', '주한공관주소록', '02-3210-0404', '127', '119']) assert.ok(src[1].includes(t), `sources: ${t}`);
   assert.ok(src[1].includes(MOFA), 'sources link the MOFA page');
   const help = h.match(/<section id="help">([\s\S]*?)<\/section>/)[1]; for (const t of ['tel:119', 'tel:112', 'tel:0232100404', 'tel:1345', '02-3210-0404', '1345']) assert.ok(help.includes(t), `help: ${t}`);
-  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Eight guides:'), 'the hub FAQ counts eight guides');
+  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Nine guides:'), 'the hub FAQ counts nine guides');
   assert.ok(hub.includes('embassies-korea/'), 'the hub card'); assert.ok(hub.includes('foreign embassies in Korea'), 'the hub description names the embassies guide');
   const doc = read('docs/SOURCES.md'); assert.ok(doc.includes('## 외교부 주한 외국 공관 디렉토리') && doc.includes('/guides/embassies-korea/'), 'docs/SOURCES.md lists the directory'); assert.ok(doc.includes(MOFA) && doc.includes('02-3210-0404'), 'SOURCES.md names the MOFA page and the call centre');
+});
+
+// 2027-01-02: how to read Korean utility bills — electricity, city gas, water and maintenance fee, with illustrative bill layouts, a 1·2·3 payment checklist and a matching FAQ.
+test('the Korean utility bills guide: four tabbed example bills, illustrative amounts labelled, a 1·2·3 checklist, official sources and a FAQ that matches the page', () => {
+  const slug = 'how-to-read-korean-bills', f = `guides/${slug}/index.html`, h = read(f), url = `https://in-k.guide/guides/${slug}/`, sm = read('sitemap.xml'), app = read('app/app.js');
+  const title = h.match(/<title>([^<]+)<\/title>/)[1], desc = h.match(/<meta name="description" content="([^"]+)">/)[1];
+  assert.ok(title.length >= 15 && title.length <= 75, `title is ${title.length} letters`); assert.ok(desc.length >= 60 && desc.length <= 170, `description is ${desc.length} letters`);
+  assert.equal((h.match(/<link rel="canonical" /g) || []).length, 1, 'one canonical'); assert.ok(h.includes(`<link rel="canonical" href="${url}">`), 'canonical');
+  for (const p of ['og:title', 'og:description', 'og:url', 'og:image']) assert.ok(h.includes(`<meta property="${p}" content="`), p);
+  assert.ok(h.includes(`<meta property="og:url" content="${url}">`), 'og:url'); assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image">'), 'twitter card');
+  for (const to of ['href="../../"', 'href="../"', 'href="../../tools/"', 'href="../../free/"', 'href="../../app/#living-utility"']) assert.ok(h.includes(to), `no link to ${to}`);
+  assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, 'visit.js'); assert.ok(h.includes('<a href="../">All IN-K guides'), 'the list of guides');
+  assert.ok(h.includes('Nine guides for life in Korea'), 'the more-guides card counts nine guides');
+  assert.ok(app.includes("{id:'utility'"), 'the #living-utility hash is a real guide id in app/app.js');
+  assert.equal((h.match(/<img /g) || []).length, 1, 'only the logo image: the bill pictures are HTML and CSS');
+  assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 38, 'the site map has 38 pages');
+
+  // structured data and the FAQ on the page say the same words
+  const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
+  const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.description === desc && art.inLanguage === 'en' && art.datePublished === '2027-01-02' && art.dateModified === '2027-01-02' && art.mainEntityOfPage['@id'] === url, 'Article');
+  const h1 = h.match(/<h1>([^<]+)<\/h1>/)[1]; assert.equal(art.headline, h1, 'the Article headline is the heading on the page'); assert.ok(h1.includes('Utility Bills') && h1.includes('Maintenance'), h1);
+  const faq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(faq && faq.mainEntity.length >= 6, 'FAQPage');
+  for (const q of faq.mainEntity) { assert.ok(h.includes(`<details><summary><h2>${q.name}</h2></summary><p>${q.acceptedAnswer.text}</p></details>`), `the question "${q.name}" is not written the same on the page`); assert.ok(!/[<>]/.test(q.acceptedAnswer.text), `"${q.name}": no markup inside the answer`); assert.match(q.name, /\?$/, 'every FAQ heading is a question'); }
+  assert.equal((h.match(/<details><summary><h2>/g) || []).length, faq.mainEntity.length, 'each FAQ answer is a details block under an h2 question');
+
+  // the interactive bill anatomy: four tabs, four panels, each panel opening with the illustrative-numbers label
+  const tabs = [...h.matchAll(/<button type="button" role="tab" id="tab-(\w+)" aria-controls="panel-\1" aria-selected="(true|false)" data-bill="\1">([^<]+)<\/button>/g)];
+  assert.deepEqual(tabs.map(t => t[1]), ['elec', 'gas', 'water', 'maint'], 'the four tabs in order');
+  assert.deepEqual(tabs.map(t => t[3]), ['Electricity', 'City gas', 'Water', 'Maintenance fee']);
+  assert.equal(tabs.filter(t => t[2] === 'true').length, 1, 'exactly one tab starts selected');
+  for (const id of ['elec', 'gas', 'water', 'maint']) {
+    const p = h.match(new RegExp(`<div class="billpanel" id="panel-${id}"[^>]*data-panel="${id}"${id === 'elec' ? '' : ' hidden'}>([\\s\\S]*?)<p class="billnote">`)); assert.ok(p, `panel ${id}`);
+    assert.ok(p[1].includes('Example layout · illustrative numbers'), `panel ${id}: labelled as an example`);
+    assert.ok(p[1].includes('class="chip red"'), `panel ${id}: the illustrative chip`);
+    assert.ok((p[1].match(/<details class="brow"/g) || []).length >= 8, `panel ${id}: tappable lines`);
+    assert.ok((p[1].match(/<details class="brow"/g) || []).length === (p[1].match(/<\/details>/g) || []).length, `panel ${id}: every row closes`);
+  }
+  assert.ok(h.includes("document.querySelectorAll('.tabs [role=\"tab\"]')") && h.includes('ArrowRight') && h.includes('panel-'), 'the local tab script');
+  assert.doesNotMatch(h, /<script[^>]+src="https?:/, 'no external script: only config.js, settings.js and visit.js');
+
+  // the terms the brief asks for, all on the page
+  for (const term of ['청구금액', '납부기한', '고객번호', '전월지침', '당월지침', '사용량', '기본요금', '전력량요금', '기후환경요금', '연료비조정액', '부가가치세', '전력산업기반기금', '가상계좌', '자동이체',
+    'MJ', 'm³', '검침', '납부마감일', '입금전용계좌', '상수도요금', '하수도사용료', '물이용부담금', '납기내', '납기후', '일반관리비', '청소비', '경비비', '승강기유지비', '장기수선충당금']) assert.ok(h.includes(term), `missing term: ${term}`);
+  assert.ok(h.includes('0.5%') && h.includes('2.7%') && h.includes('10%') && h.includes('7,300') && h.includes('120.0') && h.includes('214.6'), 'electricity rates');
+  assert.ok(h.includes('123') && h.includes('1588-5788') && h.includes('120'), 'the provider phone numbers');
+  assert.ok(h.includes('Example layout · illustrative numbers') && h.includes('illustrative numbers for the layout only'), 'the illustrative disclaimer');
+
+  // the 1 · 2 · 3 action checklist
+  const steps = h.match(/<ol class="steps">([\s\S]*?)<\/ol>/); assert.ok(steps, 'the numbered checklist');
+  assert.equal((steps[1].match(/<li><h3>/g) || []).length, 3, 'exactly three steps');
+  for (const t of ['due date', 'virtual account', 'Convenience store', 'giro', 'Auto-transfer', 'Moving out']) assert.ok(steps[1].includes(t), `checklist: ${t}`);
+
+  // sources, checked date, docs/SOURCES.md, hub
+  const src = h.match(/<section class="sources" id="sources">([\s\S]*?)<\/section>/); assert.ok(src, 'a sources section');
+  for (const t of ['2 January 2027', 'online.kepco.co.kr', 'seoulgas.co.kr', 'i121.seoul.go.kr', 'law.go.kr', '123', '120', 'Article 31']) assert.ok(src[1].includes(t), `sources: ${t}`);
+  const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Nine guides:'), 'the hub FAQ counts nine guides'); assert.ok(hub.includes('How to Read Korean Utility Bills'), 'the hub card');
+  const doc = read('docs/SOURCES.md'); assert.ok(doc.includes('## 한국 고지서 읽는 법') && doc.includes('/guides/how-to-read-korean-bills/'), 'docs/SOURCES.md lists the guide');
+  for (const u of ['online.kepco.co.kr', 'seoulgas.co.kr', 'i121.seoul.go.kr', 'law.go.kr']) assert.ok(doc.includes(u), `docs/SOURCES.md: ${u}`);
 });

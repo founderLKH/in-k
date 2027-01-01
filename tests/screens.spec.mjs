@@ -751,7 +751,7 @@ test('the foreign embassies directory: 127 missions, a live search by English or
   for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `embassies at ${w}`); }
   await page.setViewportSize({ width: 360, height: 760 });
   for (const t of ['119', '112', '02-3210-0404', '1345']) await expect(page.locator(`#help a[href^="tel:${t.replaceAll('-', '')}"]`).first()).toBeVisible();
-  await expect(page.locator('#faq details')).toHaveCount(6);
+  await expect(page.locator('#faq details')).toHaveCount(6); await expect(page.locator('#faq details h2')).toHaveCount(6); await expect(page.locator('#faq details h2').first()).toHaveText('How many foreign embassies are in Korea?');
   await page.fill('#q', 'viet'); await expect(page.locator('#count')).toHaveText('Showing 2 of 127 missions'); await expect(page.locator('#emb tbody tr:visible')).toHaveCount(1); await expect(page.locator('#emb tbody tr:visible')).toContainText('Vietnam'); await expect(page.locator('#con tbody tr:visible')).toHaveCount(1); await expect(page.locator('#con tbody tr:visible')).toContainText('Vietnam'); await expect(page.locator('#none')).toBeHidden();
   await page.fill('#q', '베트남'); await expect(page.locator('#count')).toHaveText('Showing 2 of 127 missions'); await expect(page.locator('#emb tbody tr:visible')).toContainText('Vietnam');
   await page.fill('#q', 'usa'); await expect(page.locator('#count')).toHaveText('Showing 2 of 127 missions'); await expect(page.locator('#emb tbody tr:visible')).toContainText('United States'); await expect(page.locator('#con tbody tr:visible')).toContainText('United States');

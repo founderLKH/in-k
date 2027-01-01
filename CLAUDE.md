@@ -56,4 +56,4 @@
 - `docs/DAILY.md`: 매일 보완할 목록과 한 일
 - `docs/SOURCES.md`: 안내의 출처, 상태, 확인한 날. 도움 안내의 전화나 주소를 바꾸면 여기도 고치기 (검사가 봄)
 - `node tests/history.mjs 7`: 지난 7일 자동 검사가 걸린 시간과 "됐다 안 됐다" 한 검사
-- `.claude/rules/lessons-learned.md`: 실제로 겪은 실수와 재발 방지 규칙(언어 추가·딥링크·번역·느린 검사·facts.json·도메인)
+- `.claude/rules/lessons-learned.md`: 실제로 겪은 실수와 재발 방지 규칙(언어 추가·딥링크·번역·느린 검사·facts.json·도메인·글꼴과 첫 화면·뒤로 버튼·큰 글자). 같은 실수를 하면 원인과 다음에 할 일을 여기에 2~3줄로 더하기

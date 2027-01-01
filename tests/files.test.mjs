@@ -485,3 +485,73 @@ test('the Korean AI tutor guide: 7 copyable prompts with brackets, a FAQ that ma
   const hub = read('guides/index.html'); assert.ok(hub.includes(`href="${slug}/"`), 'guides/ links to it'); assert.ok(hub.includes('Six guides:'), 'the hub FAQ counts six guides');
   for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea']) assert.ok(read(`guides/${g}/index.html`).includes('Six guides for life in Korea'), `${g}: says six guides`);
 });
+
+// 2027-01-02: three 10-second mini tools that run in the browser (ARC deadline, tax refund, 2027 holidays) and the /tools/ hub.
+test('the mini tools and their hub: own title, description, canonical, structured data that matches the page, and links to each other', () => {
+  const slugs = ['tools/', 'tools/arc-deadline/', 'tools/tax-refund/', 'tools/korea-holidays/'], sm = read('sitemap.xml'), titles = new Set(), descs = new Set();
+  for (const slug of slugs) {
+    const f = `${slug}index.html`, h = read(f), url = `https://in-k.guide/${slug}`, prefix = slug === 'tools/' ? '../' : '../../';
+    const title = h.match(/<title>([^<]+)<\/title>/)[1], desc = h.match(/<meta name="description" content="([^"]+)">/)[1];
+    assert.ok(title.length >= 15 && title.length <= 75, `${slug}: title is ${title.length} letters`); assert.ok(desc.length >= 60 && desc.length <= 170, `${slug}: description is ${desc.length} letters`);
+    titles.add(title); descs.add(desc);
+    assert.equal((h.match(/<link rel="canonical" /g) || []).length, 1, `${slug}: one canonical`); assert.ok(h.includes(`<link rel="canonical" href="${url}">`), `${slug}: canonical`);
+    for (const p of ['og:title', 'og:description', 'og:url', 'og:image']) assert.ok(h.includes(`<meta property="${p}" content="`), `${slug}: ${p}`);
+    assert.ok(h.includes(`<meta property="og:url" content="${url}">`), `${slug}: og:url`); assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image">'), `${slug}: twitter card`);
+    assert.ok(h.includes(`href="${prefix}"`), `${slug}: a way home`); assert.ok(h.includes(`<script defer src="${prefix}visit.js"></script>`), `${slug}: visit.js`);
+    assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), `${slug}: in the site map for 2027-01-02`);
+    assert.ok(h.includes('<h1>') && h.includes('</h1>'), `${slug}: a heading`);
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), `${slug}: structured data is a list`);
+    const main = ld[0], h1 = h.match(/<h1>([^<]+)<\/h1>/)[1];
+    assert.equal(main.inLanguage, 'en', `${slug}: in English`);
+    if (slug === 'tools/') {
+      assert.equal(main['@type'], 'CollectionPage', 'the hub is a CollectionPage'); assert.equal(main.url, url, 'hub url');
+    } else {
+      assert.equal(main['@type'], 'WebApplication', `${slug}: WebApplication`); assert.equal(main.name, h1, `${slug}: the WebApplication name is the heading on the page`);
+      assert.equal(main.description, desc, `${slug}: description matches`); assert.equal(main.url, url, `${slug}: url matches`); assert.equal(main.isAccessibleForFree, true, `${slug}: free`); assert.equal(main.offers.price, '0', `${slug}: no charge`);
+    }
+    const fq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(fq && fq.mainEntity.length >= 2, `${slug}: FAQPage`);
+    for (const q of fq.mainEntity) assert.ok(h.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`), `${slug}: the question "${q.name}" is not written the same on the page`);
+    const src = h.match(/<section class="sources" id="sources">([\s\S]*?)<\/section>/); assert.ok(src && /checked 2 January 2027/.test(src[1]), `${slug}: sources checked on 2 January 2027`);
+  }
+  assert.equal(titles.size, 4, 'every tool page has its own title'); assert.equal(descs.size, 4, 'every tool page has its own description');
+  const hub = read('tools/index.html'); for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) assert.ok(hub.includes(`href="${s}"`), `tools hub does not link to ${s}`);
+  assert.ok(hub.includes('href="../guides/"') && hub.includes('href="../app/"'), 'hub links to the guides and the app');
+  for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) { const h = read(`tools/${s}index.html`); assert.ok(h.includes('href="../"'), `${s}: a way back to the hub`); assert.ok(h.includes('href="../../"'), `${s}: a way to the site`); }
+  assert.equal([...sm.matchAll(/<loc>/g)].length, 34, 'site map has 34 addresses (30 + hub + three tools)');
+  const src = read('docs/SOURCES.md'); assert.ok(src.includes('## 10초 미니 도구'), 'docs/SOURCES.md lists the tools'); for (const host of ['hikorea.go.kr', 'law.go.kr', 'visitkorea.or.kr', 'gtfetrs.com', 'kasa.go.kr', 'astro.kasi.re.kr']) assert.ok(src.includes(host), `SOURCES.md: ${host}`);
+});
+
+test('the ARC deadline tool: the 90-day rule and its official sources are on the page, and the date maths is 90 days from arrival with a 60-day-before booking date', () => {
+  const h = read('tools/arc-deadline/index.html');
+  for (const t of ['90 days', 'Article 31', 'Civil Act', '35,000 won', '1345', 'hikorea.go.kr', 'exempt', '90 days or less']) assert.ok(h.includes(t), `ARC page: ${t}`);
+  for (const id of ['id="arrival"', 'id="out"', 'id="arrival" name="arrival"']) assert.ok(h.includes(id), `ARC page: ${id}`);
+  assert.match(h, /a \+ 90 \* DAY/, 'deadline is arrival + 90 days'); assert.match(h, /deadline - 60 \* DAY/, 'recommended booking date is 60 days before the deadline');
+  assert.match(h, /weekend/, 'weekend deadline warning'); assert.match(h, /Deadline passed/, 'past-deadline warning');
+  const src = h.match(/<section class="sources" id="sources">([\s\S]*?)<\/section>/)[1]; for (const host of ['law.go.kr', 'gov.kr', 'hikorea.go.kr', 'tel:1345']) assert.ok(src.includes(host), `ARC sources: ${host}`);
+});
+
+test('the tax refund calculator: 15,000 won minimum, the official limits and all 80 bands of the Global Tax Free table', () => {
+  const h = read('tools/tax-refund/index.html'), m = h.match(/var BANDS = (\[\[[\s\S]*?\]\]);/); assert.ok(m, 'the refund table is in the page script');
+  const bands = JSON.parse(m[1]); assert.equal(bands.length, 80, '80 bands'); assert.deepEqual(bands[0], [15000, 29999, 1000]); assert.deepEqual(bands[4], [100000, 124999, 7000]); assert.deepEqual(bands[79], [5900000, 5999999, 480000]);
+  assert.equal(bands[0][0], 15000, 'the table starts at 15,000 won'); assert.equal(bands[79][1], 5999999, 'the table ends at 5,999,999 won, then 6,000,000 won and over is 90% of VAT');
+  for (let i = 1; i < bands.length; i++) { assert.equal(bands[i][0], bands[i - 1][1] + 1, `band ${i} starts right after the last`); assert.ok(bands[i][2] >= bands[i - 1][2], `refund never falls at band ${i}`); }
+  assert.equal([...h.matchAll(/<tr data-min="/g)].length, 80, '80 rows in the table on the page');
+  for (const t of ['15,000 won', '1,000,000 won', '5,000,000 won', '6,000,000 won', 'Global Tax Free', 'Enforcement Decree Article 6(2)', 'Article 10-2', '3 months', 'different amount']) assert.ok(h.includes(t), `tax page: ${t}`);
+  for (const id of ['id="amount"', 'id="out"']) assert.ok(h.includes(id), `tax page: ${id}`);
+  assert.match(h, /n < 15000/, 'under 15,000 won is not eligible'); assert.match(h, /n < 1000000/, 'immediate refund under 1,000,000 won'); assert.match(h, /n <= 6000000/, 'downtown refund up to 6,000,000 won'); assert.match(h, /vat \* 0\.9 \/ 100/, '6,000,000 won and over is 90% of VAT, rounded down to 100 won');
+  const src = h.match(/<section class="sources" id="sources">([\s\S]*?)<\/section>/)[1]; for (const host of ['law.go.kr', 'visitkorea.or.kr', 'gtfetrs.com', 'customs.go.kr']) assert.ok(src.includes(host), `tax sources: ${host}`);
+});
+
+test('the 2027 holiday check: the official 24 holiday dates including 7 substitute holidays, Seollal and Chuseok, and the notes about exceptions', () => {
+  const h = read('tools/korea-holidays/index.html'), m = h.match(/var HOL = (\{[\s\S]*?\});/); assert.ok(m, 'the holiday list is in the page script');
+  const hol = JSON.parse(m[1]), dates = Object.keys(hol).sort();
+  const expected = ['2027-01-01', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09', '2027-03-01', '2027-05-01', '2027-05-03', '2027-05-05', '2027-05-13', '2027-06-06', '2027-07-17', '2027-07-19', '2027-08-15', '2027-08-16', '2027-09-14', '2027-09-15', '2027-09-16', '2027-10-03', '2027-10-04', '2027-10-09', '2027-10-11', '2027-12-25', '2027-12-27'];
+  assert.deepEqual(dates, expected, 'the 24 dates of the official 2027 calendar (KASA 월력요항, 29 June 2026)');
+  const subs = dates.filter(d => hol[d][1] === 'substitute'); assert.deepEqual(subs, ['2027-02-09', '2027-05-03', '2027-07-19', '2027-08-16', '2027-10-04', '2027-10-11', '2027-12-27'], 'the 7 substitute holidays');
+  assert.equal(dates.filter(d => hol[d][1] === 'holiday').length, 17, '17 regular holiday dates');
+  assert.equal([...h.matchAll(/<tr data-date="/g)].length, 24, '24 rows in the table on the page');
+  for (const d of expected) assert.ok(h.includes(`data-date="${d}"`), `table row ${d}`);
+  for (const t of ['Seollal', 'Chuseok', '주민센터', 'Substitute', 'open on holidays', 'temporary public holiday', 'Local holidays', 'Saturday is not a public holiday', '24 public holiday dates']) assert.ok(h.includes(t), `holiday page: ${t}`);
+  for (const id of ['id="date"', 'id="out"', 'id="seollal-count" data-start="2027-02-06"', 'id="chuseok-count" data-start="2027-09-14"']) assert.ok(h.includes(id), `holiday page: ${id}`);
+  const src = h.match(/<section class="sources" id="sources">([\s\S]*?)<\/section>/)[1]; for (const host of ['kasa.go.kr', 'astro.kasi.re.kr', 'law.go.kr']) assert.ok(src.includes(host), `holiday sources: ${host}`);
+});

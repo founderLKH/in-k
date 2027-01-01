@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Korea ARC Registration Deadline Calculator (90 Days) | IN-K</title>
+<meta name="description" content="Enter the day you arrived in Korea to find your 90-day foreigner registration deadline, the days left, a recommended HiKorea booking date and 1345.">
+<link rel="canonical" href="https://in-k.guide/tools/arc-deadline/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IN-K">
+<meta property="og:title" content="Korea ARC Registration Deadline Calculator (90 Days) | IN-K">
+<meta property="og:description" content="Enter the day you arrived in Korea to find your 90-day foreigner registration deadline, the days left, a recommended HiKorea booking date and 1345.">
+<meta property="og:url" content="https://in-k.guide/tools/arc-deadline/">
+<meta property="og:image" content="https://in-k.guide/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&text=%20-09%3FDFHIKMNTUWabcdefghiklmnoprstuvwy&display=swap">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Korea ARC Registration Deadline Calculator","url":"https://in-k.guide/tools/arc-deadline/","description":"Enter the day you arrived in Korea to find your 90-day foreigner registration deadline, the days left, a recommended HiKorea booking date and 1345.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","browserRequirements":"Runs in a modern web browser. No login.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Organization","name":"IN-K","url":"https://in-k.guide/"},"publisher":{"@type":"Organization","name":"IN-K","url":"https://in-k.guide/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://in-k.guide/tools/arc-deadline/"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the 90-day deadline counted?","acceptedAnswer":{"@type":"Answer","text":"The day you arrive is not counted. Day 90 is your arrival date plus 90 days, following Article 157 of the Civil Act. For example, if you arrive on 2 January 2027, your last day is 2 April 2027. The calculator uses the same rule."}},{"@type":"Question","name":"Do I need to register if I stay in Korea for 90 days or less?","acceptedAnswer":{"@type":"Answer","text":"No. Registration is for foreigners who stay more than 90 days after arrival. A short stay of 90 days or less does not need an ARC. If you change to a long-term status, you register when the immigration office gives you that status."}},{"@type":"Question","name":"What if my 90th day is a weekend or public holiday?","acceptedAnswer":{"@type":"Answer","text":"Immigration offices are usually closed on Saturdays, Sundays and public holidays. Finish your registration before those days and do not wait for the last day. You can check a date with the IN-K 2027 holidays tool."}},{"@type":"Question","name":"How do I book a visit to the immigration office?","acceptedAnswer":{"@type":"Answer","text":"Use HiKorea at hikorea.go.kr or call 1345. Since 24 December 2026, HiKorea has paused online visit booking for foreigners who have not registered yet: you can go without a booking, or a Korean family member or employer can book in their name. Check the latest notice before you go."}},{"@type":"Question","name":"Is this calculator official?","acceptedAnswer":{"@type":"Answer","text":"No. It is a free helper from IN-K based on Immigration Act Article 31 and the 90-day rule. Rules can change and some visas have their own exceptions, so confirm your date with HiKorea or 1345."}}]}]</script>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#faf8f4,#15181b);--card:light-dark(#ffffff,#1e2326);--ink:light-dark(#231d19,#f2ead9);--soft:light-dark(#5d5247,#bdb19b);--line:light-dark(#ece5d8,#3d403f);--red:light-dark(#a3301e,#f2906d);--onred:light-dark(#ffffff,#2a0d06);--navy:#17304f;--gold:light-dark(#e8c56b,#7a3a20);--jade:light-dark(#eef3ee,#1d3932);--warm:light-dark(#fff7ef,#2e211a);--warmline:light-dark(#f0c9a8,#7a4a33);--head:"Song Myung","Nanum Myeongjo","Apple Myungjo",Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);overflow-wrap:anywhere}
+.wrap{width:min(860px,100%);margin-inline:auto;padding-inline:clamp(18px,4vw,32px)}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+p{margin:0 0 12px}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(30px,5.6vw,46px);line-height:1.14;margin:0}
+h2{font-size:clamp(23px,3.4vw,30px);line-height:1.2;margin:0 0 14px}
+h3{font-size:20px;line-height:1.28;margin:0 0 6px}
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:17px}
+.brand img{width:44px;height:44px;object-fit:contain}
+.crumb{font-size:14px;color:var(--soft)}
+.crumb a{color:inherit}
+.hero{padding-block:clamp(26px,5vw,52px) clamp(8px,2vw,16px)}
+.eyebrow{font-size:14px;font-weight:700;color:var(--red);letter-spacing:.01em;margin:0 0 10px}
+.lead{font-size:clamp(18px,2.4vw,21px);line-height:1.55;margin:14px 0 0;max-width:46em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:6px;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 2px light-dark(rgba(46,34,18,.06),rgba(0,0,0,.25))}
+.btn.main{background:var(--red);border-color:var(--red);color:var(--onred);box-shadow:inset 0 0 0 2px var(--red),inset 0 0 0 3px var(--gold)}
+.body{padding-bottom:clamp(24px,5vw,48px)}
+section{margin-top:clamp(26px,4.4vw,44px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 8px 22px light-dark(rgba(46,34,18,.07),rgba(0,0,0,.28)),0 1px 3px light-dark(rgba(46,34,18,.05),rgba(0,0,0,.2))}
+.card>*:last-child{margin-bottom:0}
+.alert{border-color:var(--warmline);background:var(--warm)}
+.alert h2{font-size:clamp(21px,3vw,26px)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid .card,.grid3 .card{padding:16px 18px}
+.chip{display:inline-block;font-size:13px;font-weight:700;line-height:1.35;padding:3px 9px;border-radius:999px;background:var(--jade);color:var(--ink);margin-bottom:8px}
+.chip.red{background:light-dark(#fbe3da,#4a241b)}
+.chip.gold{background:light-dark(#fbf1d8,#463a1f)}
+.small{font-size:15px;color:var(--soft)}
+ul.plain,ol.steps{list-style:none;margin:0;padding:0}
+ol.steps{counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px 16px 56px;position:relative;box-shadow:0 6px 18px light-dark(rgba(46,34,18,.06),rgba(0,0,0,.25))}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;background:var(--red);color:var(--onred);font-weight:700;font-size:15px;display:grid;place-items:center}
+ol.steps h3{font-size:19px}
+ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:.42em;width:12px;height:7px;border:solid var(--red);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+ul.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.links li a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px;text-decoration:none;font-weight:600}
+ul.links li a span{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-top:2px}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px light-dark(rgba(46,34,18,.07),rgba(0,0,0,.28))}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:11px 13px;border-bottom:1px solid var(--line)}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{font-size:13.5px;letter-spacing:.02em;color:var(--soft);background:light-dark(#fbf7ee,#242a2e)}
+tbody th{font-weight:600;width:32%}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 18px;margin-top:10px;box-shadow:0 6px 18px light-dark(rgba(46,34,18,.06),rgba(0,0,0,.25))}
+summary{cursor:pointer;font-weight:600;padding:14px 0;list-style:none;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red);font-size:22px;line-height:1;font-weight:700;flex:none}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 14px;color:var(--ink)}
+.callout{background:var(--jade);border-radius:10px;padding:16px 18px;margin-top:14px}
+.callout p:last-child{margin-bottom:0}
+.say{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:14px}
+.say .ko{font-size:22px;font-weight:700}
+.say .rom{color:var(--soft);font-size:15px}
+.sources{font-size:15px;color:var(--soft)}
+.sources ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
+.sources a{color:inherit}
+.more ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.more a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 16px;text-decoration:none;font-weight:600}
+.more a span{display:block;font-weight:400;font-size:15px;color:var(--soft);margin-top:2px}
+.foot{background:var(--navy);color:#d9e2ea;font-size:15px;padding-block:24px 30px;margin-top:28px}
+.foot p{margin:0 0 6px}
+.foot a{color:inherit}
+@media(max-width:640px){.grid,.grid3,.more ul{grid-template-columns:minmax(0,1fr)}tbody th{width:38%}th,td{padding:10px 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;box-shadow:0 8px 22px light-dark(rgba(46,34,18,.07),rgba(0,0,0,.28)),0 1px 3px light-dark(rgba(46,34,18,.05),rgba(0,0,0,.2))}
+.tool>*:first-child{margin-top:0}
+.tool>*:last-child{margin-bottom:0}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input{display:block;width:100%;min-height:52px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fbf7ee,#242a2e);color:var(--ink);font:inherit;font-size:18px}
+.field input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.hint{font-size:14.5px;color:var(--soft);margin:7px 0 0}
+.out{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.big{font-family:var(--head);font-size:clamp(26px,4.6vw,34px);line-height:1.18;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-weight:700;font-size:15px;line-height:1.35;padding:4px 11px;border-radius:999px;margin:8px 0 0}
+.badge.good{background:var(--jade)}
+.badge.mid{background:light-dark(#fbf1d8,#463a1f)}
+.badge.bad{background:light-dark(#fbe3da,#4a241b)}
+.kv{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:6px 16px;margin:14px 0 0}
+.kv dt{color:var(--soft)}
+.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.warn{background:var(--warm);border:1px solid var(--warmline);border-radius:10px;padding:14px 16px;margin-top:14px}
+.warn p:last-child{margin-bottom:0}
+.toolcards a.card{display:block;text-decoration:none}
+tr.hit th,tr.hit td{background:light-dark(#fbf1d8,#463a1f)}
+.nowrap{white-space:nowrap}
+@media(max-width:640px){.kv{grid-template-columns:minmax(0,1fr);gap:0 0}.kv dd{margin-bottom:8px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="../../"><img src="../../logo-560.webp" alt="IN-K" width="560" height="560"><span>IN-K</span></a><nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../">Tools</a> / <span>ARC deadline</span></nav></div></header>
+<main id="main"><article>
+<header class="hero"><div class="wrap">
+<p class="eyebrow">IN-K Tool · Checked 2 January 2027</p>
+<h1>Korea ARC Registration Deadline Calculator</h1>
+<p class="lead">If you will stay in Korea for more than 90 days, the law says you must register as a foreigner within 90 days of arriving. Enter your arrival date to see your last day, how many days are left and when to book a visit on HiKorea.</p>
+<p class="cta"><a class="btn main" href="#calc">Find my deadline</a><a class="btn" href="../">All IN-K tools</a></p>
+</div></header>
+<div class="wrap body">
+<section id="calc"><h2>Find your deadline</h2>
+<div class="tool">
+<div class="field">
+<label for="arrival">Arrival date in Korea</label>
+<input type="date" id="arrival" name="arrival" min="2000-01-01" max="2035-12-31" autocomplete="off">
+<p class="hint">Use the date stamped in your passport when you entered Korea. The day of arrival is not counted in the 90 days (Civil Act Article 157).</p>
+</div>
+<div class="out" id="out" aria-live="polite"><p class="small">Choose your arrival date to see your deadline.</p></div>
+</div>
+<p class="hint">Book or check on <a href="https://www.hikorea.go.kr" rel="noopener">HiKorea</a> or call the Immigration Contact Center at <a href="tel:1345">1345</a>. The calculator runs only in your browser and saves nothing.</p>
+</section>
+<section id="who"><h2>Who has to register</h2><ul class="ticks">
+<li><b>Staying more than 90 days:</b> register with the immigration office that covers where you stay within 90 days of the day you arrived (Immigration Act Article 31).</li>
+<li><b>A short stay of 90 days or less:</b> not required.</li>
+<li><b>New status or changed status:</b> if you receive a status (체류자격 부여) or an approved change of status (체류자격 변경) and will stay more than 90 days, you register at that time.</li>
+<li><b>Some people are exempt:</b> for example diplomats and staff of foreign embassies or international organisations (A-1, A-2, A-3) and their families. Some nationalities and statuses have their own rules. If you are not sure, call 1345.</li>
+</ul></section>
+<section id="bring"><h2>What to bring and how long it takes</h2><div class="grid">
+<div class="card"><h3>Usually needed</h3><ul class="ticks">
+<li>Your passport and one colour photo (3.5 cm × 4.5 cm)</li>
+<li>The application form (통합신청서)</li>
+<li>Proof of where you live</li>
+<li>The fee: 35,000 won (Enforcement Rule Article 72)</li>
+<li>Your visa status may need more papers, such as a certificate of enrolment for students</li>
+</ul></div>
+<div class="card"><h3>Time to plan for</h3><ul class="ticks">
+<li>Slots fill up early, most of all near the 90-day deadline.</li>
+<li>The card usually takes 3 to 4 weeks or more after you apply.</li>
+<li>You will need the card for a bank account, a phone plan in your name and many other steps.</li>
+<li>If you move home, report the new address within 15 days at a community centre (주민센터) or immigration office.</li>
+</ul></div>
+</div></section>
+<section id="late"><h2>If your deadline has passed</h2><div class="warn"><p><b>Do not wait.</b> Register as soon as you can. Call <a href="tel:1345">1345</a> or go to the immigration office (출입국·외국인청) that covers where you stay. Stays past 90 days without registering can lead to a fine or problems with your visa, so deal with it right away.</p></div></section>
+<section class="callout"><p>Check whether your booking day is a weekend or public holiday before you choose it. The IN-K 2027 holiday check shows the official list, the next business day and the next holiday.</p><p class="cta"><a class="btn main" href="../korea-holidays/">2027 holiday check</a><a class="btn" href="../">All IN-K tools</a><a class="btn" href="../../guides/bank-account-without-arc/">Bank account without an ARC</a></p></section>
+<section class="more"><h2>More IN-K tools and guides</h2><ul>
+<li><a href="../tax-refund/">Tax Refund Calculator<span>Estimate the refund on a receipt and check the limits.</span></a></li>
+<li><a href="../korea-holidays/">2027 Holidays and Business Days<span>Banks, immigration offices and the next business day.</span></a></li>
+<li><a href="../../guides/arrival-card/">e-Arrival Card guide<span>Site status, the paper card, K-ETA and visa basics.</span></a></li>
+<li><a href="../../guides/bank-account-without-arc/">Bank Account Without an ARC<span>What to bring before and after the card.</span></a></li>
+<li><a href="../../guides/regional-visa-2027/">Korea Regional Visa 2027<span>What is confirmed about the 광역형 비자.</span></a></li>
+<li><a href="../../app/">IN-K app<span>Help numbers, transit and everyday Korean.</span></a></li>
+</ul></section>
+<section id="faq"><h2>Questions</h2>
+<details><summary>How is the 90-day deadline counted?</summary><p>The day you arrive is not counted. Day 90 is your arrival date plus 90 days, following Article 157 of the Civil Act. For example, if you arrive on 2 January 2027, your last day is 2 April 2027. The calculator uses the same rule.</p></details>
+<details><summary>Do I need to register if I stay in Korea for 90 days or less?</summary><p>No. Registration is for foreigners who stay more than 90 days after arrival. A short stay of 90 days or less does not need an ARC. If you change to a long-term status, you register when the immigration office gives you that status.</p></details>
+<details><summary>What if my 90th day is a weekend or public holiday?</summary><p>Immigration offices are usually closed on Saturdays, Sundays and public holidays. Finish your registration before those days and do not wait for the last day. You can check a date with the IN-K 2027 holidays tool.</p></details>
+<details><summary>How do I book a visit to the immigration office?</summary><p>Use HiKorea at hikorea.go.kr or call 1345. Since 24 December 2026, HiKorea has paused online visit booking for foreigners who have not registered yet: you can go without a booking, or a Korean family member or employer can book in their name. Check the latest notice before you go.</p></details>
+<details><summary>Is this calculator official?</summary><p>No. It is a free helper from IN-K based on Immigration Act Article 31 and the 90-day rule. Rules can change and some visas have their own exceptions, so confirm your date with HiKorea or 1345.</p></details>
+</section>
+<section class="sources" id="sources"><h2>Sources and checked dates</h2><ul>
+<li><b>출입국관리법 제31조 (Immigration Act Article 31):</b> register within 90 days of arrival if you stay more than 90 days. <a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&joNo=003100&lsNm=%EC%B6%9C%EC%9E%85%EA%B5%AD%EA%B4%80%EB%A6%AC%EB%B2%95&mode=11" rel="noopener">국가법령정보센터</a> · checked 2 January 2027.</li>
+<li><b>Government 24 외국인등록:</b> scope and fee (35,000 won). <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12700000025" rel="noopener">gov.kr</a> · checked 2 January 2027.</li>
+<li><b>HiKorea (하이코리아):</b> visit booking notices and immigration office services. <a href="https://www.hikorea.go.kr" rel="noopener">hikorea.go.kr</a> · checked 2 January 2027.</li>
+<li><b>Immigration Contact Center 1345:</b> multilingual help with visas and registration (<a href="tel:1345">1345</a>).</li>
+<li><b>Civil Act Article 157:</b> when a period is counted in days, the first day is not counted. That is why day 90 is your arrival date plus 90 days.</li>
+<li><b>Planning the visit:</b> the 3 to 4 week card time, the 15-day address report and the papers to bring follow the IN-K app guides (checked 29 December 2026).</li>
+</ul><p>Official pages checked 2 January 2027. Rules and fees can change and some visas have exceptions, so confirm your date with HiKorea or 1345. IN-K is a private community, not a government service; this calculator is general information, not legal or immigration advice.</p></section>
+</div>
+</article></main>
+<footer class="foot"><div class="wrap"><p>Run by Munger. IN-K is a private community, not a government service.</p><p><a href="../../">in-k.guide</a> · <a href="../../privacy.html">Privacy</a> · <a href="mailto:koica710047@gmail.com">koica710047@gmail.com</a></p></div></footer>
+<script src="../../config.js"></script>
+<script src="../../settings.js"></script>
+<script defer src="../../visit.js"></script>
+<script>
+(function () {
+  var DAY = 86400000, box = document.getElementById('arrival'), out = document.getElementById('out');
+  if (!box || !out) return;
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function parse(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return null; var y = +m[1], mo = +m[2], d = +m[3]; var t = Date.UTC(y, mo - 1, d), x = new Date(t); if (x.getUTCFullYear() !== y || x.getUTCMonth() !== mo - 1 || x.getUTCDate() !== d) return null; return t; }
+  function fmt(t) { var d = new Date(t); return DAYS[d.getUTCDay()] + ', ' + d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); }
+  function iso(t) { var d = new Date(t); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function todayKst() { var n = new Date(Date.now() + 9 * 3600000); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function render() {
+    var raw = box.value;
+    if (!raw) { out.innerHTML = '<p class="small">Choose your arrival date to see your deadline.</p>'; return; }
+    var a = parse(raw);
+    if (a === null) { out.innerHTML = '<p class="small">Enter a real date as YYYY-MM-DD.</p>'; return; }
+    var deadline = a + 90 * DAY, booking = deadline - 60 * DAY, today = todayKst();
+    var left = Math.round((deadline - today) / DAY), future = a > today;
+    var dow = new Date(deadline).getUTCDay(), weekend = dow === 0 || dow === 6;
+    var h = '';
+    h += '<p class="big" id="deadline-date">' + fmt(deadline) + '</p>';
+    h += '<p class="small">Day 90 after arrival (' + iso(deadline) + '). This is the last day to register.</p>';
+    if (left > 0) h += '<p class="badge good" id="dday">D-' + left + ' · ' + left + ' days left</p>';
+    else if (left === 0) h += '<p class="badge mid" id="dday">Today is the last day (D-day)</p>';
+    else h += '<p class="badge bad" id="dday">Deadline passed ' + (-left) + (left === -1 ? ' day ago' : ' days ago') + '</p>';
+    h += '<dl class="kv">';
+    h += '<dt>Arrival date</dt><dd id="arrival-echo">' + fmt(a) + ' (' + iso(a) + ')</dd>';
+    h += '<dt>Registration deadline</dt><dd>' + fmt(deadline) + ' (' + iso(deadline) + ')</dd>';
+    h += '<dt>Recommended booking date</dt><dd id="booking-date">' + fmt(booking) + ' (' + iso(booking) + ')</dd>';
+    h += '</dl>';
+    if (future) h += '<div class="callout"><p>This arrival date is in the future. After you arrive, book a HiKorea visit around the recommended date, 60 days before the deadline. Do not wait for the last week.</p></div>';
+    else if (left < 0) h += '<div class="warn"><p><b>This deadline has passed.</b> Your 90-day deadline was ' + fmt(deadline) + ' (' + (-left) + ' days ago). Register as soon as possible: call <a href="tel:1345">1345</a> or go to the immigration office (출입국·외국인청) that covers where you stay. If you have already registered, you can ignore this.</p></div>';
+    else if (left === 0) h += '<div class="warn"><p><b>Today is day 90.</b> Go to the immigration office or call <a href="tel:1345">1345</a> now. Do not wait until tomorrow.</p></div>';
+    if (weekend && !future && left >= 0) h += '<div class="warn"><p><b>The deadline falls on a weekend.</b> Immigration offices are usually closed on Saturdays and Sundays. Finish your visit before the weekend, or book as early as possible.</p></div>';
+    h += '<p class="small" style="margin-top:12px">A general guide for stays of more than 90 days. Some visas are exempt or have different rules: check with HiKorea or 1345.</p>';
+    out.innerHTML = h;
+  }
+  box.addEventListener('input', render);
+  box.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>

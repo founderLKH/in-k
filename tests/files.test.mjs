@@ -499,7 +499,7 @@ test('the Korea apps without ARC guide: 22 app rows, four steps, unchecked cells
   assert.ok(h.includes('href="../bank-account-without-arc/"') && h.includes('href="../transit-cards-korea/"'), 'links to the related guides');
   assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, 'visit.js'); assert.ok(h.includes('<a href="../">All IN-K guides'), 'the list of guides');
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02');
-  assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length, 35, 'the site map has 35 pages (34 + the apps guide)');
+  assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length, 36, 'the site map has 36 pages (34 + the apps guide + the free KML map)');
   assert.ok(h.includes('Rules vary by branch, carrier, and card issuer. Check the official app before signing up.'), 'the honest line at the top');
   assert.ok(h.includes('First week vs after the ARC') && h.includes('Works in your first week') && h.includes('Opens after the ARC'), 'the first-week / after-ARC summary');
   // the matrix: five columns, 22 app rows, every cell filled, unchecked conditions said as such
@@ -560,7 +560,7 @@ test('the mini tools and their hub: own title, description, canonical, structure
   const hub = read('tools/index.html'); for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) assert.ok(hub.includes(`href="${s}"`), `tools hub does not link to ${s}`);
   assert.ok(hub.includes('href="../guides/"') && hub.includes('href="../app/"'), 'hub links to the guides and the app');
   for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) { const h = read(`tools/${s}index.html`); assert.ok(h.includes('href="../"'), `${s}: a way back to the hub`); assert.ok(h.includes('href="../../"'), `${s}: a way to the site`); }
-  assert.equal([...sm.matchAll(/<loc>/g)].length, 35, 'site map has 35 addresses (30 + hub + three tools + apps guide)');
+  assert.equal([...sm.matchAll(/<loc>/g)].length, 36, 'site map has 36 addresses (30 + hub + three tools + apps guide + free KML map)');
   const src = read('docs/SOURCES.md'); assert.ok(src.includes('## 10초 미니 도구'), 'docs/SOURCES.md lists the tools'); for (const host of ['hikorea.go.kr', 'law.go.kr', 'visitkorea.or.kr', 'gtfetrs.com', 'kasa.go.kr', 'astro.kasi.re.kr']) assert.ok(src.includes(host), `SOURCES.md: ${host}`);
 });
 
@@ -597,4 +597,76 @@ test('the 2027 holiday check: the official 24 holiday dates including 7 substitu
   for (const t of ['Seollal', 'Chuseok', '주민센터', 'Substitute', 'open on holidays', 'temporary public holiday', 'Local holidays', 'Saturday is not a public holiday', '24 public holiday dates']) assert.ok(h.includes(t), `holiday page: ${t}`);
   for (const id of ['id="date"', 'id="out"', 'id="seollal-count" data-start="2027-02-06"', 'id="chuseok-count" data-start="2027-09-14"']) assert.ok(h.includes(id), `holiday page: ${id}`);
   const src = h.match(/<section class="sources" id="sources">([\s\S]*?)<\/section>/)[1]; for (const host of ['kasa.go.kr', 'astro.kasi.re.kr', 'law.go.kr']) assert.ok(src.includes(host), `holiday sources: ${host}`);
+});
+
+// 2027-01-02: a free KML file of the stations already in app/rail, and the /free/ page explaining the 3-step Google My Maps import.
+test('the free KML station map: well-formed KML built only from app/rail stations, and a /free/ page with the 3-step Google My Maps guide', () => {
+  const REG = ['seoul', 'busan', 'daegu', 'daejeon', 'gwangju'], norm = s => s.replace(/\(.*?\)/g, '').replace(/역$/, '').trim();
+  const metroSrc = REG.flatMap(k => json(`app/rail/${k}.json`).st.map(s => ({ ko: s[0], lat: s[3], lon: s[4] })));
+  const trainSrc = json('app/rail/train.json').st.map(s => ({ ko: s[0], lat: s[3], lon: s[4] }));
+  const near = (a, b) => Math.max(Math.abs(a.lat - b.lat), Math.abs(a.lon - b.lon)) * 111000 < 1000;
+  const mergeCount = trainSrc.filter(t => metroSrc.some(m => norm(m.ko) === norm(t.ko) && near(t, m))).length;
+  assert.equal(mergeCount, 58, '58 Korail stations also sit in a city rail file within 1 km');
+  const total = metroSrc.length + trainSrc.length - mergeCount; assert.equal(total, 1152, '1,152 unique stations');
+
+  const kml = read('free/in-k-korea-spots.kml');
+  assert.match(kml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<kml xmlns="http:\/\/www\.opengis\.net\/kml\/2\.2">\n<Document>/, 'KML 2.2 document');
+  assert.equal((kml.match(/<!\[CDATA\[/g) || []).length, (kml.match(/\]\]>/g) || []).length, 'CDATA opens and closes');
+  // well-formed: every tag closes in order, and no raw < or & is left in text outside CDATA
+  const body = kml.replace(/<\?xml[^?]*\?>/, '').replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, ''), stack = [];
+  for (const m of body.matchAll(/<(\/?)([A-Za-z_][\w:.-]*)([^>]*)>/g)) {
+    if (m[1]) assert.equal(stack.pop(), m[2], `</${m[2]}> closes its tag`); else if (!m[3].trim().endsWith('/')) stack.push(m[2]);
+  }
+  assert.deepEqual(stack, [], 'every KML tag is closed');
+  const text = body.replace(/<[^>]+>/g, ''); assert.ok(!text.includes('<'), 'no raw < in KML text'); assert.doesNotMatch(text, /&(?!(amp|lt|gt|quot|apos);)/, 'every & in KML text is an entity');
+  assert.ok(kml.includes(`<name>IN-K Korea Subway &amp; Train Stations (${total.toLocaleString('en-US')})</name>`), 'the document names the station count');
+  assert.ok(kml.includes('출처') || kml.includes('자료:'), 'the document names its sources');
+
+  const folders = kml.split('<Folder>').slice(1); assert.equal(folders.length, 6, 'six folders (five city rail files + Korail trains)');
+  assert.deepEqual(folders.map(x => [...x.matchAll(/<Placemark>/g)].length), [...REG.map(k => json(`app/rail/${k}.json`).st.length), trainSrc.length - mergeCount], 'folder counts match app/rail');
+  const places = [...kml.matchAll(/<Placemark>([\s\S]*?)<\/Placemark>/g)].map(m => {
+    const b = m[1], name = b.match(/<name>([^<]+)<\/name>/)[1], desc = b.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/)[1], c = b.match(/<Point><coordinates>([\d.]+),([\d.]+),0<\/coordinates><\/Point>/), style = b.match(/<styleUrl>#s-([a-z]+)<\/styleUrl>/)[1];
+    assert.ok(c, `${name}: has one Point`); return { name, ko: name.replace(/ \([^()]*\)$/, ''), desc, lon: c[1], lat: c[2], coord: `${c[1]},${c[2]}`, style };
+  });
+  assert.equal(places.length, total, 'one placemark per station');
+  const srcCoords = new Set([...metroSrc, ...trainSrc].map(s => `${s.lon},${s.lat}`));
+  for (const p of places) {
+    assert.match(p.name, /[\uac00-\ud7a3]/, `${p.name}: Korean name in the pin name`); assert.ok(+p.lat >= 33 && +p.lat <= 39 && +p.lon >= 124 && +p.lon <= 132, `${p.name}: inside Korea`);
+    assert.ok(srcCoords.has(p.coord), `${p.name}: coordinate ${p.coord} is in app/rail, not made up`);
+    for (const t of ['IN-K', '확인 2026-12-26', 'KML 2027-01-02']) assert.ok(p.desc.includes(t), `${p.name}: description names ${t}`);
+    assert.ok(p.desc.includes('OpenStreetMap') || p.desc.includes('KORAIL'), `${p.name}: description names its source`);
+  }
+  for (const [i, k] of REG.entries()) {
+    const own = new Set(json(`app/rail/${k}.json`).st.map(s => `${s[4]},${s[3]}`)), pins = new Set(places.filter(p => p.style === k).map(p => p.coord));
+    assert.equal(pins.size, own.size, `${k}: every station has a pin`); for (const c of own) assert.ok(pins.has(c), `${k}: ${c} is pinned`);
+  }
+  const trainPinCoords = new Set(places.filter(p => p.style === 'train').map(p => p.coord)); assert.equal(trainPinCoords.size, trainSrc.length - mergeCount, 'Korail-only pins');
+  let combined = 0;
+  for (const t of trainSrc) {
+    if (trainPinCoords.has(`${t.lon},${t.lat}`)) continue;
+    const hit = places.some(p => p.style !== 'train' && norm(p.ko) === norm(t.ko) && near(t, { lat: +p.lat, lon: +p.lon }) && p.desc.includes('정차 열차:')); assert.ok(hit, `Korail station ${t.ko} is in the file or combined with its city rail pin`); combined++;
+  }
+  assert.equal(combined, mergeCount, 'the combined stations are the only Korail stations without their own pin');
+
+  // the /free/ page
+  const h = read('free/index.html'), url = 'https://in-k.guide/free/', kmlUrl = url + 'in-k-korea-spots.kml', sm = read('sitemap.xml');
+  const title = h.match(/<title>([^<]+)<\/title>/)[1], desc = h.match(/<meta name="description" content="([^"]+)">/)[1];
+  assert.ok(title.length >= 15 && title.length <= 75, `title is ${title.length} letters`); assert.ok(desc.length >= 60 && desc.length <= 170, `description is ${desc.length} letters`);
+  assert.equal((h.match(/<link rel="canonical" /g) || []).length, 1, 'one canonical'); assert.ok(h.includes(`<link rel="canonical" href="${url}">`), 'canonical');
+  for (const p of ['og:title', 'og:description', 'og:url', 'og:image']) assert.ok(h.includes(`<meta property="${p}" content="`), p);
+  assert.ok(h.includes(`<meta property="og:url" content="${url}">`), 'og:url'); assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image">'), 'twitter card');
+  assert.ok(h.includes('href="../"') && h.includes('href="../guides/"') && h.includes('href="../tools/"'), 'ways home, to the guides and to the tools');
+  assert.ok(h.includes('<script defer src="../visit.js"></script>'), 'visit.js');
+  assert.ok(h.includes('href="in-k-korea-spots.kml" download'), 'a direct download button'); assert.ok(h.includes(kmlUrl), 'the full KML address is written on the page'); assert.ok(fs.existsSync(path.join(ROOT, 'free/in-k-korea-spots.kml')), 'the KML file exists');
+  const steps = h.match(/<ol class="steps">([\s\S]*?)<\/ol>/); assert.ok(steps, 'a numbered list'); assert.equal([...steps[1].matchAll(/<li><h3>/g)].length, 3, 'three steps');
+  for (const t of ['google.com/mymaps', 'Create a new map', 'Import', 'Download']) assert.ok(h.includes(t), `the steps mention ${t}`);
+  assert.ok(h.includes('1,152'), 'the page says 1,152 stations'); assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 36, 'the site map has 36 pages');
+  const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
+  const ds = ld.find(x => x['@type'] === 'Dataset'); assert.ok(ds && ds.description === desc && ds.url === url && ds.isAccessibleForFree === true && ds.dateModified === '2027-01-02', 'Dataset');
+  assert.equal(ds.distribution[0].contentUrl, kmlUrl, 'Dataset points at the KML file'); assert.match(ds.distribution[0].encodingFormat, /kml/, 'Dataset encoding is KML');
+  const faq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(faq && faq.mainEntity.length >= 4, 'FAQPage');
+  for (const q of faq.mainEntity) { assert.ok(h.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`), `the question "${q.name}" is not written the same on the page`); assert.ok(!/[<>]/.test(q.acceptedAnswer.text), `"${q.name}": no markup inside the answer`); }
+  const src = h.match(/<section class="sources" id="sources">([\s\S]*?)<\/section>/); assert.ok(src, 'a sources section'); for (const t of ['checked 2 January 2027', 'OpenStreetMap', 'KORAIL', 'kskyj/subway-timetable']) assert.ok(src[1].includes(t), `sources: ${t}`);
+  const doc = read('docs/SOURCES.md'); assert.ok(doc.includes('## 무료 KML 지도') && doc.includes('/free/'), 'docs/SOURCES.md lists the free KML map');
+  assert.ok(read('tools/index.html').includes('href="../free/"'), 'the tools hub links to the free KML map');
 });

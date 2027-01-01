@@ -729,3 +729,16 @@ test('the apps without ARC matrix: 22 rows, the table scrolls inside its own str
   await page.setViewportSize({ width: 360, height: 760 }); await fits(page, 'apps matrix at 360');
   await expect(page.locator('h1')).toContainText('Korea Apps Without ARC'); await expect(page.locator('#summary .card')).toHaveCount(2);
 });
+
+// 2027-01-02: the free KML station map page — reads on a phone, fits 320, 360 and 1280, and its download button serves the KML file.
+test('the free KML station map page: three import steps, a working download link to the KML file, and no sideways scroll at 320, 360 and 1280', async ({ page, site }) => {
+  await page.goto(site + 'free/'); await expect(page.locator('h1')).toHaveText(/KML/i);
+  await expect(page.locator('ol.steps li')).toHaveCount(3); await expect(page.locator('#faq details')).toHaveCount(5);
+  await expect(page.locator('#sources')).toContainText(/checked 2 January 2027/i); await expect(page.locator('#inside')).toContainText('1,152');
+  for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `free at ${w}`); }
+  await page.setViewportSize({ width: 360, height: 760 });
+  const a = page.locator('a[download]'); await expect(a).toHaveAttribute('href', 'in-k-korea-spots.kml'); await expect(a).toBeVisible();
+  const r = await page.request.get(site + 'free/in-k-korea-spots.kml'); expect(r.status()).toBe(200);
+  const kml = await r.text(); expect(kml).toContain('<kml xmlns="http://www.opengis.net/kml/2.2">'); expect((kml.match(/<Placemark>/g) || []).length).toBe(1152);
+  await expect(page.locator('.more a[href="../tools/"]')).toBeVisible(); await page.locator('.more a[href="../tools/"]').click(); await expect(page).toHaveURL(/tools\/$/);
+});

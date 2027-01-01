@@ -388,6 +388,19 @@ test('first home essentials: all twelve slots are filled (Coupang Partners 10, N
   assert.match(read('essentials/index.html'), /location\.replace\('\.\.\/app\/#living-essentials'\)/);
 });
 
+test('first home essentials has its own way in from the first screen, and the affiliate page has its own visitor count', () => {
+  const app = read('app/app.js'), html = read('app/index.html');
+  assert.ok(html.includes('<button id="essg"></button>'), 'the Today tab needs the essentials button');
+  assert.match(app, /\$\('essg'\)\.onclick = \(\) => \{[^}]*visit\('living-essentials'\)/);
+  for (const f of ['index.html', ...LANGS.map(l => `${l}/index.html`)]) {
+    const h = read(f), m = h.match(/<details name="six" class="k4">[\s\S]*?<\/details>/); assert.ok(m, f);
+    assert.match(m[0], /<ul><li><a href="(?:\.\.\/)?app\/#living-essentials"/, `${f}: essentials should come first under Live at home`);
+  }
+  const v = read('visit.js'); assert.match(v, /location\.hash === '#living-essentials' \? 'ess' : 'app'/); assert.match(v, /const q = \{w, l:/);
+  assert.equal(json('app/visits.json').screens.ess, 0);
+  const p = read('privacy.html'); for (const w of ['제휴 페이지', 'affiliate page', 'ទំព័រដៃគូ', 'မိတ်ဖက်စာမျက်နှာ']) assert.ok(p.includes(w), w);
+});
+
 test('the Korean fonts load only on the Korean page: other languages load a small Song Myung subset that covers every word of the day, and numbers use the page\'s own heading font', () => {
   const full = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Song+Myung&display=swap">';
   assert.ok(read('ko/index.html').includes(full), 'the Korean page keeps the full Korean fonts');

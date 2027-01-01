@@ -4,7 +4,8 @@
   "screens": {
     "home": 33,
     "app": 7,
-    "pdf": 4
+    "pdf": 4,
+    "ess": 0
   },
   "languages": {
     "en": 73,

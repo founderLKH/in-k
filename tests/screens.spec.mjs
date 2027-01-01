@@ -644,3 +644,11 @@ test('first home essentials: both official affiliate disclosures sit right under
   await expect(b2.nth(0)).toHaveAttribute('rel', 'sponsored noopener'); await expect(b2.nth(0)).toHaveAttribute('href', 'https://example.com/s1');
   await expect(page.locator('.pane h4').nth(1)).toHaveText('2. Power strip'); await expect(b2.nth(0)).toBeVisible();
 });
+
+test('the guide pages for search read on a phone, fit 320, 360 and 1280, and lead into the app', async ({ page, site }) => {
+  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea']) {
+    await page.goto(`${site}guides/${g}/`); await expect(page.locator('h1')).toHaveText(/\S{4}/); await expect(page.locator('#faq details').first()).toBeVisible(); await expect(page.locator('a[href*="app/#"]').first()).toBeVisible();
+    await expect(page.locator('#sources')).toContainText(/checked \d+ \w+ 202\d/i); for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${g} at ${w}`); }
+  }
+  await page.goto(site + 'guides/'); await expect(page.locator('h1')).toHaveText(/\S{4}/); await page.locator('a[href="arrival-card/"]').click(); await expect(page).toHaveURL(/guides\/arrival-card\/$/); await expect(page.locator('h1')).toContainText('e-Arrival Card'); await fits(page, 'guides hub');
+});

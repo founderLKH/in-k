@@ -659,3 +659,62 @@ test('the Korean AI tutor guide: 7 prompt cards, and the copy button answers a t
   await btn.click(); await expect(btn).toHaveText(/Copied|Press Ctrl\+C/); await expect(page.locator('#p1')).toContainText('[level]');
   await expect.poll(() => btn.textContent()).toBe('Copy');
 });
+
+// 2027-01-02: the three 10-second mini tools and the /tools/ hub.
+const KST_DAY = 86400000, kstIso = t => new Date(t.getTime() + 9 * 3600000).toISOString().slice(0, 10);
+const isoOf = ms => new Date(ms).toISOString().slice(0, 10);
+const noonBase = (() => { const [y, m, d] = kstIso(NOON).split('-').map(Number); return Date.UTC(y, m - 1, d); })();
+
+test('the tools hub and the three tool pages read on a phone, fit 320, 360 and 1280, and lead to each other', async ({ page, site }) => {
+  for (const p of ['tools/', 'tools/arc-deadline/', 'tools/tax-refund/', 'tools/korea-holidays/']) {
+    await page.goto(site + p); await expect(page.locator('h1')).toHaveText(/\S{4}/); await expect(page.locator('#faq details').first()).toBeVisible();
+    await expect(page.locator('#sources')).toContainText(/checked 2 January 2027/i);
+    for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${p} at ${w}`); }
+    await page.setViewportSize({ width: 360, height: 760 });
+  }
+  await page.goto(site + 'tools/'); await expect(page.locator('.toolcards a.card')).toHaveCount(3);
+  await page.locator('a[href="arc-deadline/"]').first().click(); await expect(page).toHaveURL(/tools\/arc-deadline\/$/); await expect(page.locator('h1')).toContainText('ARC');
+  await page.goto(site + 'tools/'); await page.locator('a[href="tax-refund/"]').first().click(); await expect(page).toHaveURL(/tools\/tax-refund\/$/);
+  await page.goto(site + 'tools/'); await page.locator('a[href="korea-holidays/"]').first().click(); await expect(page).toHaveURL(/tools\/korea-holidays\/$/);
+});
+
+test('ARC deadline tool: 90 days from arrival, the days left, a booking date 60 days before it, a weekend warning and a past-deadline warning', async ({ page, site }) => {
+  await page.goto(site + 'tools/arc-deadline/'); await expect(page.locator('#out')).toContainText('Choose your arrival date');
+  await page.fill('#arrival', isoOf(noonBase - 30 * KST_DAY));
+  await expect(page.locator('#dday')).toContainText('D-60'); await expect(page.locator('#dday')).toContainText('60 days left');
+  await expect(page.locator('#out')).toContainText(isoOf(noonBase + 60 * KST_DAY)); await expect(page.locator('#deadline-date')).toHaveText(/\w+day, \d+ \w+ 20\d\d/);
+  await expect(page.locator('#booking-date')).toContainText(isoOf(noonBase));   // 60 days before the deadline
+  await expect(page.locator('#arrival-echo')).toContainText(isoOf(noonBase - 30 * KST_DAY));
+  let sat = noonBase + 61 * KST_DAY; while (new Date(sat).getUTCDay() !== 6) sat += KST_DAY;
+  await page.fill('#arrival', isoOf(sat - 90 * KST_DAY)); await expect(page.locator('#dday')).toContainText('D-'); await expect(page.locator('#out')).toContainText(/The deadline falls on a weekend/);
+  await page.fill('#arrival', isoOf(noonBase + 10 * KST_DAY)); await expect(page.locator('#out')).toContainText(/in the future/);
+  await page.fill('#arrival', '2020-01-01'); await expect(page.locator('#dday')).toContainText(/Deadline passed/); await expect(page.locator('#out')).toContainText(/This deadline has passed/);
+});
+
+test('tax refund calculator: under 15,000 won is not eligible, the table bands pay the stated amount, and 1,000,000 won leaves the store limit', async ({ page, site }) => {
+  await page.goto(site + 'tools/tax-refund/'); await expect(page.locator('#out')).toContainText('Enter a receipt total');
+  await page.fill('#amount', '14999'); await expect(page.locator('#refund-amount')).toHaveText('Not eligible'); await expect(page.locator('#eligibility')).toContainText('Under 15,000 won');
+  await page.fill('#amount', '15000'); await expect(page.locator('#refund-amount')).toHaveText('1,000 won'); await expect(page.locator('#band')).toHaveText('15,000–29,999 won'); await expect(page.locator('#immediate')).toContainText('yes');
+  await page.fill('#amount', '100,000'); await expect(page.locator('#refund-amount')).toHaveText('7,000 won'); await expect(page.locator('#rate')).toContainText('7.0%'); await expect(page.locator('#vat')).toHaveText('9,091 won');
+  await page.fill('#amount', '1000000'); await expect(page.locator('#refund-amount')).toHaveText('75,000 won'); await expect(page.locator('#immediate')).toContainText('no'); await expect(page.locator('#immediate-detail')).toContainText('under 1,000,000 won'); await expect(page.locator('#downtown')).toContainText('Possible');
+  await page.fill('#amount', '5999999'); await expect(page.locator('#refund-amount')).toHaveText('480,000 won'); await expect(page.locator('#downtown')).toContainText('Possible');
+  await page.fill('#amount', '6000000'); await expect(page.locator('#refund-amount')).toHaveText('490,900 won'); await expect(page.locator('#band')).toContainText('90% of VAT'); await expect(page.locator('#downtown')).toContainText('Possible');
+  await page.fill('#amount', '7000000'); await expect(page.locator('#refund-amount')).toHaveText('572,700 won'); await expect(page.locator('#downtown')).toContainText('Not for this receipt');
+  await page.fill('#amount', 'abc'); await expect(page.locator('#out')).toContainText('as a number');
+  await page.locator('#full-table summary').click(); await expect(page.locator('#full-table tbody tr')).toHaveCount(80); await expect(page.locator('#full-table')).toContainText('5,900,000–5,999,999');
+});
+
+test('2027 holiday check: a holiday, a substitute holiday, a business day, the next business day and the next holiday; the default is today in Korea time', async ({ page, site }) => {
+  await page.goto(site + 'tools/korea-holidays/'); await expect(page.locator('#date')).toHaveValue(kstIso(NOON));
+  await page.fill('#date', '2027-01-01'); await expect(page.locator('#day-status')).toHaveText('Public holiday'); await expect(page.locator('#day-name')).toHaveText("New Year's Day");
+  await expect(page.locator('#banks')).toContainText('Usually closed'); await expect(page.locator('#offices')).toContainText('Closed'); await expect(page.locator('#next-business')).toContainText('2027-01-04'); await expect(page.locator('#next-holiday')).toContainText('Seollal'); await expect(page.locator('#next-holiday')).toContainText('2027-02-06');
+  await page.fill('#date', '2027-01-02'); await expect(page.locator('#day-status')).toHaveText('Saturday (weekend)'); await expect(page.locator('#banks')).toContainText('Most branches closed'); await expect(page.locator('#next-business')).toContainText('2027-01-04');
+  await page.fill('#date', '2027-01-04'); await expect(page.locator('#day-status')).toHaveText('Business day'); await expect(page.locator('#banks')).toContainText('Usually open'); await expect(page.locator('#next-business')).toContainText('2027-01-05'); await expect(page.locator('#next-holiday')).toContainText('in 33 days');
+  await page.fill('#date', '2027-02-09'); await expect(page.locator('#day-status')).toHaveText('Substitute public holiday'); await expect(page.locator('#next-business')).toContainText('2027-02-10');
+  await page.fill('#date', '2027-05-13'); await expect(page.locator('#day-name')).toContainText("Buddha's Birthday"); await expect(page.locator('#next-business')).toContainText('2027-05-14');
+  await page.fill('#date', '2027-06-06'); await expect(page.locator('#day-status')).toHaveText('Public holiday'); await expect(page.locator('#day-name')).toContainText('Memorial Day'); await expect(page.locator('#next-business')).toContainText('2027-06-07');
+  await page.fill('#date', '2027-09-15'); await expect(page.locator('#day-name')).toContainText('Chuseok'); await expect(page.locator('#next-business')).toContainText('2027-09-17');
+  await page.fill('#date', '2027-12-31'); await expect(page.locator('#day-status')).toHaveText('Business day'); await expect(page.locator('#next-business')).toContainText('2028-01-03'); await expect(page.locator('#next-holiday')).toContainText('No more public holidays');
+  await expect(page.locator('#list tbody tr')).toHaveCount(24);
+  const seol = Math.round((Date.UTC(2027, 1, 6) - noonBase) / KST_DAY); await expect(page.locator('#seollal-count')).toHaveText(seol > 1 ? `In ${seol} days` : seol === 1 ? 'Tomorrow' : seol === 0 ? 'Today' : `Ended ${-seol} days ago`);
+});

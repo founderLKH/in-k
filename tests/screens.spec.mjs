@@ -340,6 +340,11 @@ test('the real map in the app opens at the chosen region, and a map that does no
   await page.unroute(SDK.kakao[0]); await page.route(SDK.kakao[0], r => r.abort()); await live.getByRole('button', { name: 'KakaoMap' }).click(); const out = page.frameLocator('iframe.live').getByRole('link', { name: 'KakaoMap' }); await expect(out).toBeVisible(); await expect(out).toHaveAttribute('href', 'https://map.kakao.com/');
 });
 
+test('the app opens without waiting for its letters: a font service that never answers does not hold the screen, and the fonts are used when they come', async ({ page, site }) => {
+  const held = []; let hold = true; await page.route('**/_fonts/**', r => hold ? void held.push(r) : r.fulfill({ contentType: 'text/css', body: '' }));
+  await page.goto(`${site}app/`, { waitUntil: 'commit' }); await expect(page.locator('#quick')).toBeVisible(); await expect.poll(() => held.length, { message: 'the app did ask for its fonts' }).toBeGreaterThan(0);
+  hold = false; for (const r of held) await r.fulfill({ contentType: 'text/css', body: '' }); await expect(page.locator('head link[href*="Song+Myung"]')).toHaveJSProperty('media', 'all');
+});
 test('without internet the app says what still works, and says nothing when it is back', async ({ page, site, context }) => {
   await page.goto(site + 'app/'); const p = page.locator('#off'); await expect(p).toBeHidden(); await context.setOffline(true); await expect(p).toBeVisible(); await expect(p).toContainText('offline'); await fits(page, 'the offline line'); await page.selectOption('#lang', 'ko'); await expect(p).toContainText('인터넷'); await context.setOffline(false); await expect(p).toBeHidden();
 });

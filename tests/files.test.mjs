@@ -401,6 +401,11 @@ test('first home essentials has its own way in from the first screen, and the af
   const p = read('privacy.html'); for (const w of ['제휴 페이지', 'affiliate page', 'ទំព័រដៃគូ', 'မိတ်ဖက်စာမျက်နှာ']) assert.ok(p.includes(w), w);
 });
 
+test('the app does not wait for the font service: its font stylesheet never holds the first screen', () => {
+  const links = read('app/index.html').match(/<link rel="stylesheet"[^>]*>/g) ?? []; assert.ok(links.length, 'the app has a stylesheet link');
+  for (const l of links) assert.match(l, / media="print" onload="this\.media='all'">$/, `app/index.html: this stylesheet holds the first screen until it arrives: ${l.slice(0, 90)}`);
+});
+
 test('the Korean fonts load only on the Korean page: other languages load a small Song Myung subset that covers every word of the day, and numbers use the page\'s own heading font', () => {
   const full = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Song+Myung&display=swap">';
   assert.ok(read('ko/index.html').includes(full), 'the Korean page keeps the full Korean fonts');

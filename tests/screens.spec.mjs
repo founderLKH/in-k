@@ -646,7 +646,7 @@ test('first home essentials: both official affiliate disclosures sit right under
 });
 
 test('the guide pages for search read on a phone, fit 320, 360 and 1280, and lead into the app', async ({ page, site }) => {
-  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai', 'apps-without-arc', 'embassies-korea']) {
+  for (const g of ['arrival-card', 'bank-account-without-arc', 'trash-recycling-korea', 'regional-visa-2027', 'transit-cards-korea', 'learn-korean-with-ai', 'apps-without-arc', 'embassies-korea', 'how-to-read-korean-bills']) {
     await page.goto(`${site}guides/${g}/`); await expect(page.locator('h1')).toHaveText(/\S{4}/); await expect(page.locator('#faq details').first()).toBeVisible(); await expect(page.locator('a[href*="app/#"]').first()).toBeVisible();
     await expect(page.locator('#sources')).toContainText(/checked \d+ \w+ 202\d/i); for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${g} at ${w}`); }
   }
@@ -763,4 +763,20 @@ test('the foreign embassies directory: 127 missions, a live search by English or
   await page.fill('#q', ''); await expect(page.locator('#count')).toHaveText('Showing 127 of 127 missions'); await expect(page.locator('#consulates')).toBeVisible(); await expect(page.locator('#list')).toBeVisible(); await expect(page.locator('#emb tbody tr:visible')).toHaveCount(116);
   await fits(page, 'embassies after searching');
   await page.locator('.more a[href="../"]').click(); await expect(page).toHaveURL(/guides\/$/); await expect(page.locator('a[href="embassies-korea/"]')).toBeVisible();
+});
+
+// 2027-01-02: the Korean utility bills guide — four bill tabs, tappable lines, a 1·2·3 checklist, and no sideways scroll at 320, 360 and 1280.
+test('the Korean utility bills guide: the four bill tabs switch panels, the lines open, and it fits 320, 360 and 1280', async ({ page, site }) => {
+  await page.goto(site + 'guides/how-to-read-korean-bills/'); await expect(page.locator('h1')).toContainText('Korean Utility Bills');
+  await expect(page.locator('.tabs [role="tab"]')).toHaveCount(4); await expect(page.locator('.billpanel')).toHaveCount(4);
+  await expect(page.locator('#panel-elec')).toBeVisible(); await expect(page.locator('#panel-gas')).toBeHidden();
+  for (const [id, show, hide] of [['gas', 'City gas', 'elec'], ['water', 'Water', 'gas'], ['maint', 'Maintenance fee', 'water'], ['elec', 'Electricity', 'maint']]) {
+    await page.locator(`.tabs [data-bill="${id}"]`).click(); await expect(page.locator(`.tabs [data-bill="${id}"]`)).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator(`#panel-${id}`)).toBeVisible(); await expect(page.locator(`#panel-${hide}`)).toBeHidden(); await expect(page.locator(`#panel-${id} .billhead`)).toContainText('Example layout · illustrative numbers');
+  }
+  const first = page.locator('#panel-elec details.brow').first(); await expect(first).not.toHaveAttribute('open', ''); await first.locator('summary').click(); await expect(first).toHaveAttribute('open', ''); await expect(first).toContainText('10-digit KEPCO account number');
+  await expect(page.locator('#pay ol.steps > li')).toHaveCount(3); await expect(page.locator('#faq details')).toHaveCount(8); await expect(page.locator('#sources')).toContainText(/checked 2 January 2027/i);
+  for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `utility bills at ${w}`); }
+  await page.setViewportSize({ width: 320, height: 760 }); await page.locator('.tabs [data-bill="maint"]').click(); await fits(page, 'utility bills maint at 320');
+  await page.locator('.more a[href="../"]').click(); await expect(page).toHaveURL(/guides\/$/); await expect(page.locator('a[href="how-to-read-korean-bills/"]')).toBeVisible();
 });

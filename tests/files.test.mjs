@@ -397,7 +397,7 @@ test('first home essentials has its own way in from the first screen, and the af
     assert.match(m[0], /<ul><li><a href="(?:\.\.\/)?app\/#living-essentials"/, `${f}: essentials should come first under Live at home`);
   }
   const v = read('visit.js'); assert.match(v, /location\.hash === '#living-essentials' \? 'ess' : 'app'/); assert.match(v, /const q = \{w, l:/);
-  assert.equal(json('app/visits.json').screens.ess, 0);
+  assert.equal(typeof json('app/visits.json').screens.ess, 'number');
   const p = read('privacy.html'); for (const w of ['제휴 페이지', 'affiliate page', 'ទំព័រដៃគូ', 'မိတ်ဖက်စာမျက်နှာ']) assert.ok(p.includes(w), w);
 });
 

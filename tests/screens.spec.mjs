@@ -735,6 +735,27 @@ test('the apps without ARC matrix: 22 rows, the table scrolls inside its own str
   await expect(page.locator('h1')).toContainText('Korea Apps Without ARC'); await expect(page.locator('#summary .card')).toHaveCount(2);
 });
 
+// 2027-01-02: the same apps-without-ARC guide in Spanish, Japanese and Simplified Chinese — fits 320, 360 and 1280, and the language switch moves between the four copies.
+test('the apps without ARC guide in Spanish, Japanese and Chinese fits the phone and switches language', async ({ page, site }) => {
+  for (const [code, h1re, day] of [['es', /Apps de Corea sin ARC/, '2 de enero de 2027'], ['ja', /ARCなしで使える韓国のアプリ/, '2027年1月2日'], ['zh', /韩国没有ARC能用的App/, '2027年1月2日']]) {
+    await page.goto(`${site}guides/apps-without-arc/${code}/`);
+    await expect(page.locator('html')).toHaveAttribute('lang', code === 'zh' ? 'zh-Hans' : code);
+    await expect(page.locator('h1')).toHaveText(h1re);
+    await expect(page.locator('table.matrix tbody tr')).toHaveCount(22);
+    await expect(page.locator('#faq details').first()).toBeVisible();
+    await expect(page.locator('#sources')).toContainText(day);
+    await expect(page.locator('a[href*="app/#"]').first()).toBeVisible();
+    await expect(page.locator('nav.langs a')).toHaveCount(4); await expect(page.locator('nav.langs a[aria-current="page"]')).toHaveCount(1);
+    for (const w of [320, 360, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await fits(page, `${code} apps guide at ${w}`); }
+    await page.setViewportSize({ width: 360, height: 760 });
+  }
+  await page.goto(site + 'guides/apps-without-arc/');
+  await page.locator('nav.langs a', { hasText: 'JA' }).click(); await expect(page).toHaveURL(/guides\/apps-without-arc\/ja\/$/); await expect(page.locator('h1')).toContainText('ARCなしで使える韓国のアプリ');
+  await page.locator('nav.langs a', { hasText: 'ZH' }).click(); await expect(page).toHaveURL(/guides\/apps-without-arc\/zh\/$/); await expect(page.locator('h1')).toContainText('韩国没有ARC能用的App');
+  await page.locator('nav.langs a', { hasText: 'ES' }).click(); await expect(page).toHaveURL(/guides\/apps-without-arc\/es\/$/); await expect(page.locator('h1')).toContainText('Apps de Corea sin ARC');
+  await page.locator('nav.langs a', { hasText: 'EN' }).click(); await expect(page).toHaveURL(/guides\/apps-without-arc\/$/); await expect(page.locator('h1')).toContainText('Korea Apps Without ARC');
+});
+
 // 2027-01-02: the free KML station map page — reads on a phone, fits 320, 360 and 1280, and its download button serves the KML file.
 test('the free KML station map page: three import steps, a working download link to the KML file, and no sideways scroll at 320, 360 and 1280', async ({ page, site }) => {
   await page.goto(site + 'free/'); await expect(page.locator('h1')).toHaveText(/KML/i);

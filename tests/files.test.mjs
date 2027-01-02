@@ -552,7 +552,7 @@ test('the Korea apps without ARC guide: 22 app rows, four steps, unchecked cells
   assert.ok(h.includes('href="../bank-account-without-arc/"') && h.includes('href="../transit-cards-korea/"'), 'links to the related guides');
   assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, 'visit.js'); assert.ok(h.includes('<a href="../">All IN-K guides'), 'the list of guides');
   assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02');
-  assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length, 38, 'the site map has 38 pages (34 + the apps guide + the free KML map + the embassies directory + the utility bills guide)');
+  assert.equal([...read('sitemap.xml').matchAll(/<loc>/g)].length, 41, 'the site map has 41 pages (38 + the es, ja and zh copies of the apps guide)');
   assert.ok(h.includes('Rules vary by branch, carrier, and card issuer. Check the official app before signing up.'), 'the honest line at the top');
   assert.ok(h.includes('First week vs after the ARC') && h.includes('Works in your first week') && h.includes('Opens after the ARC'), 'the first-week / after-ARC summary');
   // the matrix: five columns, 22 app rows, every cell filled, unchecked conditions said as such
@@ -613,7 +613,7 @@ test('the mini tools and their hub: own title, description, canonical, structure
   const hub = read('tools/index.html'); for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) assert.ok(hub.includes(`href="${s}"`), `tools hub does not link to ${s}`);
   assert.ok(hub.includes('href="../guides/"') && hub.includes('href="../app/"'), 'hub links to the guides and the app');
   for (const s of ['arc-deadline/', 'tax-refund/', 'korea-holidays/']) { const h = read(`tools/${s}index.html`); assert.ok(h.includes('href="../"'), `${s}: a way back to the hub`); assert.ok(h.includes('href="../../"'), `${s}: a way to the site`); }
-  assert.equal([...sm.matchAll(/<loc>/g)].length, 38, 'site map has 38 addresses (30 + hub + three tools + apps guide + free KML map + embassies directory + utility bills guide)');
+  assert.equal([...sm.matchAll(/<loc>/g)].length, 41, 'site map has 41 addresses (38 + the es, ja and zh copies of the apps guide)');
   const src = read('docs/SOURCES.md'); assert.ok(src.includes('## 10초 미니 도구'), 'docs/SOURCES.md lists the tools'); for (const host of ['hikorea.go.kr', 'law.go.kr', 'visitkorea.or.kr', 'gtfetrs.com', 'kasa.go.kr', 'astro.kasi.re.kr']) assert.ok(src.includes(host), `SOURCES.md: ${host}`);
 });
 
@@ -713,7 +713,7 @@ test('the free KML station map: well-formed KML built only from app/rail station
   assert.ok(h.includes('href="in-k-korea-spots.kml" download'), 'a direct download button'); assert.ok(h.includes(kmlUrl), 'the full KML address is written on the page'); assert.ok(fs.existsSync(path.join(ROOT, 'free/in-k-korea-spots.kml')), 'the KML file exists');
   const steps = h.match(/<ol class="steps">([\s\S]*?)<\/ol>/); assert.ok(steps, 'a numbered list'); assert.equal([...steps[1].matchAll(/<li><h3>/g)].length, 3, 'three steps');
   for (const t of ['google.com/mymaps', 'Create a new map', 'Import', 'Download']) assert.ok(h.includes(t), `the steps mention ${t}`);
-  assert.ok(h.includes('1,152'), 'the page says 1,152 stations'); assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 38, 'the site map has 38 pages');
+  assert.ok(h.includes('1,152'), 'the page says 1,152 stations'); assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 41, 'the site map has 41 pages');
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
   const ds = ld.find(x => x['@type'] === 'Dataset'); assert.ok(ds && ds.description === desc && ds.url === url && ds.isAccessibleForFree === true && ds.dateModified === '2027-01-02', 'Dataset');
   assert.equal(ds.distribution[0].contentUrl, kmlUrl, 'Dataset points at the KML file'); assert.match(ds.distribution[0].encodingFormat, /kml/, 'Dataset encoding is KML');
@@ -762,7 +762,7 @@ test('the foreign embassies directory: every one of the 127 MOFA missions has it
   assert.ok(h.includes(`<meta property="og:url" content="${url}">`), 'og:url'); assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image">'), 'twitter card');
   for (const to of ['href="../../"', 'href="../"', 'href="../../tools/"', 'href="../../free/"', 'href="../../app/#numbers"']) assert.ok(h.includes(to), `no link to ${to}`);
   assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, 'visit.js'); assert.ok(h.includes('<a href="../">All IN-K guides'), 'the list of guides');
-  assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 38, 'the site map has 38 pages');
+  assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 41, 'the site map has 41 pages');
   // structured data says the same words as the page
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
   const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.description === desc && art.inLanguage === 'en' && art.datePublished === '2027-01-02' && art.dateModified === '2027-01-02' && art.mainEntityOfPage['@id'] === url, 'Article');
@@ -816,7 +816,7 @@ test('the Korean utility bills guide: four tabbed example bills, illustrative am
   assert.ok(h.includes('Nine guides for life in Korea'), 'the more-guides card counts nine guides');
   assert.ok(app.includes("{id:'utility'"), 'the #living-utility hash is a real guide id in app/app.js');
   assert.equal((h.match(/<img /g) || []).length, 1, 'only the logo image: the bill pictures are HTML and CSS');
-  assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 38, 'the site map has 38 pages');
+  assert.ok(sm.includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02'); assert.equal([...sm.matchAll(/<loc>/g)].length, 41, 'the site map has 41 pages');
 
   // structured data and the FAQ on the page say the same words
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
@@ -913,4 +913,64 @@ test('the quick search on the homepage and the hubs: the box, its clear button, 
   const app = read('app/app.js');
   for (const k of ["res:'Results: {n}', clr:'Clear the search'", "res:'결과 {n}개', clr:'검색어 지우기'", "res:'结果：{n}', clr:'清除搜索内容'"]) assert.ok(app.includes(k), `app UI words: ${k}`);
   assert.ok(app.includes("$('fclear').hidden = !$('find').value") && app.includes("t('res').replace('{n}', rows.length)") && app.includes("e.key === 'Escape'") && app.includes("$('fclear').onclick"), 'the app search: count, ×, Escape');
+});
+
+// 2027-01-02: the apps-without-ARC guide in Spanish, Japanese and Simplified Chinese — the same 22-app matrix and the same facts, linked to the English original with hreflang.
+test('the apps without ARC guide in Spanish, Japanese and Chinese: hreflang on all four pages, the same matrix and FAQ, and a way back to English', () => {
+  const slug = 'apps-without-arc', base = `https://in-k.guide/guides/${slug}/`, sm = read('sitemap.xml'), app = read('app/app.js'), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const langs = [['en', 'index.html', 'en', ''], ['es', 'es/index.html', 'es', 'es'], ['ja', 'ja/index.html', 'ja', 'ja'], ['zh', 'zh/index.html', 'zh-Hans', 'zh']];
+  const alternates = [`<link rel="alternate" hreflang="en" href="${base}">`, `<link rel="alternate" hreflang="es" href="${base}es/">`, `<link rel="alternate" hreflang="ja" href="${base}ja/">`, `<link rel="alternate" hreflang="zh-Hans" href="${base}zh/">`, `<link rel="alternate" hreflang="x-default" href="${base}">`].join('\n');
+  const titles = new Set();
+  for (const [code, rel, htmlLang, dir] of langs) {
+    const f = `guides/${slug}/${rel}`, h = read(f), url = dir ? `${base}${dir}/` : base;
+    assert.match(h, new RegExp(`^<!DOCTYPE html>\\n<html lang="${htmlLang}">`), `${code}: html lang`);
+    const title = h.match(/<title>([^<]+)<\/title>/)[1], desc = h.match(/<meta name="description" content="([^"]+)">/)[1];
+    assert.ok(title.length >= 15 && title.length <= 75, `${code}: title is ${title.length} letters`); assert.ok(desc.length >= 60 && desc.length <= 170, `${code}: description is ${desc.length} letters`);
+    titles.add(title);
+    assert.equal((h.match(/<link rel="canonical" /g) || []).length, 1, `${code}: one canonical`); assert.ok(h.includes(`<link rel="canonical" href="${url}">`), `${code}: canonical`);
+    assert.ok(h.includes(alternates), `${code}: the five hreflang links, the same on every copy`); assert.equal((h.match(/<link rel="alternate" /g) || []).length, 5, `${code}: no other alternates`);
+    for (const p of ['og:title', 'og:description', 'og:url', 'og:image']) assert.ok(h.includes(`<meta property="${p}" content="`), `${code}: ${p}`);
+    assert.ok(h.includes(`<meta property="og:url" content="${url}">`), `${code}: og:url`); assert.ok(h.includes('<meta name="twitter:card" content="summary_large_image">'), `${code}: twitter card`);
+    // the language switcher reaches the other copies and marks this page
+    const nav = h.match(/<nav class="langs"[^>]*>([\s\S]*?)<\/nav>/); assert.ok(nav, `${code}: language switcher`);
+    assert.equal((nav[1].match(/<a /g) || []).length, 4, `${code}: four language links`); assert.equal((nav[1].match(/ aria-current="page"/g) || []).length, 1, `${code}: one current language`);
+    for (const other of ['en', 'es', 'ja', 'zh-Hans']) assert.ok(nav[1].includes(`hreflang="${other}"`), `${code}: a language link to ${other}`);
+    assert.ok(h.includes(`hreflang="${htmlLang}" lang="${htmlLang}" aria-current="page"`), `${code}: the current language is marked on its own link`);
+    // the site map carries every copy, with the alternates and the date
+    assert.ok(sm.includes(`<url><loc>${url}</loc><lastmod>2027-01-02</lastmod>`), `${code}: in the site map`);
+    const blk = sm.slice(sm.indexOf(`<url><loc>${url}</loc>`), sm.indexOf('</url>', sm.indexOf(`<url><loc>${url}</loc>`)));
+    for (const l of ['en', 'es', 'ja', 'zh-Hans', 'x-default']) assert.ok(blk.includes(`hreflang="${l}"`), `${code}: sitemap alternate ${l}`);
+    assert.match(h, /<script defer src="(\.\.\/)*visit\.js"><\/script>/, `${code}: visit.js`);
+    // the matrix keeps 22 rows and the same app names people search for
+    const head = h.match(/<table class="matrix"[^>]*><thead><tr>(.*?)<\/tr><\/thead><tbody>([\s\S]*?)<\/tbody><\/table>/); assert.ok(head, `${code}: the matrix table`);
+    assert.equal([...head[1].matchAll(/<th scope="col">/g)].length, 5, `${code}: five columns`);
+    const rows = [...head[2].matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)];
+    assert.equal(rows.length, 22, `${code}: ${rows.length} app rows`);
+    for (const [, name, ...cells] of rows) for (const c of cells) assert.ok(c.replace(/<[^>]+>/g, '').trim().length >= 2, `${code}: ${name} has an empty cell`);
+    const names = rows.map(r => r[1]).join(' | '); for (const want of ['Naver Map', 'KakaoMap', 'Google Maps', 'Papago', 'KakaoTalk', 'Kakao T', 'Uber', 'T-money', 'WOWPASS', 'KORAIL+', 'CatchTable Global', 'Baemin', 'Shuttle Delivery', 'Coupang Eats', 'Yogiyo', 'Coupang', 'PASS', 'Toss Bank', 'KakaoBank', 'Kakao Pay', 'Naver Pay', 'Gov24', 'HiKorea']) assert.ok(names.includes(want), `${code}: the matrix mentions ${want}`);
+    const stepList = h.match(/<ol class="steps">([\s\S]*?)<\/ol>/); assert.ok(stepList, `${code}: the numbered steps`); assert.equal([...stepList[1].matchAll(/<li><h3>/g)].length, 4, `${code}: four steps`);
+    // every app hash linked exists in app/app.js
+    const hashes = [...new Set([...h.matchAll(/href="(?:\.\.\/)*app\/#(\w[\w-]*)"/g)].map(m => m[1]))]; assert.ok(hashes.length >= 8, `${code}: ${hashes.length} app links`);
+    for (const id of hashes) { const g = /^(travel|living|study|need)-(.+)$/.exec(id); if (g) assert.ok(app.includes(`{id:'${g[2]}'`), `${code}: #${id} is not in app/app.js`); else assert.ok(['words', 'airport'].includes(id) || !/^[a-z]+$/.test(id), `${code}: odd hash #${id}`); }
+    // structured data says the same words as the page
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), `${code}: structured data is a list`);
+    const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.description === desc && art.inLanguage === htmlLang && art.datePublished === '2027-01-02' && art.dateModified === '2027-01-02' && art.mainEntityOfPage['@id'] === url, `${code}: Article`);
+    const h1 = h.match(/<h1>([^<]+)<\/h1>/)[1].replace(/&amp;/g, '&'); assert.equal(art.headline, h1, `${code}: the Article headline is the heading on the page`);
+    const faq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(faq && faq.mainEntity.length === 6, `${code}: FAQPage`);
+    for (const q of faq.mainEntity) { assert.ok(h.includes(`<details><summary>${esc(q.name)}</summary><p>${esc(q.acceptedAnswer.text)}</p></details>`), `${code}: the question "${q.name}" is not written the same on the page`); assert.ok(!/[<>]/.test(q.name + q.acceptedAnswer.text), `${code}: no markup inside an answer`); }
+    // official pages, checked dates and the numbers stay the same in every language
+    const src = h.match(/<section class="sources" id="sources">([\s\S]*?)<\/section>/); assert.ok(src, `${code}: a sources section`);
+    for (const host of ['https://www.hikorea.go.kr', 'https://www.studyinkorea.go.kr', 'https://www.airportrailroad.com/']) assert.ok(src[1].includes(host), `${code}: source ${host}`);
+    for (const n of ['15,000', '10,000', '35,000', '5,000', '3,000', '8,000', '20,000', '13,000', '4,750', '5,350', '90', '114', '010']) assert.ok(h.includes(n), `${code}: the number ${n} is missing`);
+    for (const w of ['4.95', '파메스테틱', 'ESNAV', 'SJ 트레이딩', 'AI로 만든']) assert.ok(!h.includes(w), `${code}: forbidden words ${w}`);
+  }
+  assert.equal(titles.size, 4, 'every language has its own title');
+  // each copy is really written in its language, and the checked date is in its own words
+  for (const [code, re, day] of [['es', /[¿¡áéíóúñ]/, '2 de enero de 2027'], ['ja', /[ぁ-んァ-ヶ]/, '2027年1月2日'], ['zh', /[这为个们说韩国登录证不需要]/, '2027年1月2日']]) {
+    const h = read(`guides/${slug}/${code}/index.html`); assert.match(h, re, `${code}: the page does not look like ${code}`); assert.ok(h.includes(day), `${code}: the checked date "${day}" is missing`);
+    const hub = h.match(/<a href="\.\.\/\.\.\/">([^<]+)<\/a>/); assert.ok(hub, `${code}: a way back to the guides hub`);
+  }
+  // the English original keeps its words and points to the three copies
+  const en = read(`guides/${slug}/index.html`); for (const s of ['Korea Apps Without ARC (2027): Phone, ID & Card Matrix', 'First week vs after the ARC', 'The matrix: 22 apps', 'Four steps that work in order', 'What is not checked yet']) assert.ok(en.includes(s), `English original: ${s}`);
+  assert.ok(en.includes('<a href="es/" hreflang="es" lang="es">ES</a>') && en.includes('<a href="ja/" hreflang="ja" lang="ja">JA</a>') && en.includes('<a href="zh/" hreflang="zh-Hans" lang="zh-Hans">ZH</a>'), 'English original: the language links');
 });

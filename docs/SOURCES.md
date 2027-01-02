@@ -230,6 +230,8 @@ IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 �
 
 `/guides/apps-without-arc/`의 앱 22개 중 Toss Bank·KakaoBank, Kakao Pay·Naver Pay, Yogiyo, Coupang 쇼핑 앱은 공식 페이지를 아직 확인하지 않아 조건 칸을 `Check before sign-up`·`Varies by carrier/issuer`로 적고 본문에도 그렇다고 밝힘. 확인하게 되면 `app/app.js`·위 표에 출처를 먼저 넣고 페이지를 고칩니다.
 
+같은 페이지의 스페인어(`/guides/apps-without-arc/es/`)·일본어(`/guides/apps-without-arc/ja/`)·중국어 간체(`/guides/apps-without-arc/zh/`) 사본은 2027-01-02에 원문의 같은 사실(22개 앱 표, 4단계, 확인한 날, 공식 페이지 `hikorea.go.kr`·`studyinkorea.go.kr`·`airportrailroad.com`)만 옮겨 만들었습니다. 새 사실은 더하지 않았고, 스페인어·일본어·중국어는 모국어 사용자의 감수 전 번역입니다. 원문을 고치면 세 사본도 함께 고칩니다.
+
 `/guides/transit-cards-korea/`의 iPhone 구간(`#iphone`)은 Tmoney 공식 자료만으로 씁니다. App Store `MobileTmoney`(id1470361790) 소개문(기기 요건 iPhone XS/XR 이상·iOS 17.2+, Apple Watch Series 6·SE(2세대) 이상·watchOS 10.2+, 충전 카드 Mastercard·AMEX·UnionPay·JCB)과 Tmoney 개발자 답변(2026-06-10~2026-11-06, Visa는 현재 미지원), Korea JoongAng Daily(2026-03-19, `Foreigner` 버튼·한국 번호와 본인확인 불필요·Apple Wallet 직접 충전은 한국 발급 현대카드만), Tmoney 뉴스(2026-09-17, EMV 오픈 루프 — 2027년 서울 시내버스부터 인천 버스·공항버스 순 단계 도입 예정, 개시일 미발표), Tmoney 블로그(2026-07-30, 2026-12-18 수정)로 확인했습니다. 충전 수수료율(예: 4.5%)은 공식 자료에 없어 쓰지 않고 "Apple Pay 결제 화면에서 금액을 확인"으로만 안내합니다. 서울시나 티머니가 버스 외국 카드 결제 개시를 공지하면 `docs/facts.json`의 `bus-card`, 앱 안내, 이 페이지 문장을 함께 고칩니다.
 
 ## 10초 미니 도구 (`/tools/…`, 2027년 1월 2일 확인)

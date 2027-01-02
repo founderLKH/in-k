@@ -434,7 +434,7 @@ test('the Korean fonts load only on the Korean page: other languages load a smal
 // 2027-01-01: five static guide pages for search (one topic per URL), plus the /guides/ hub. Each page keeps its own facts in step with the app guides.
 test('the five guide pages for search: own title, description, canonical, structured data that matches the page, and a way into the app', () => {
   const guides = { 'arrival-card': 'travel-entry', 'bank-account-without-arc': 'living-money', 'trash-recycling-korea': 'trash', 'regional-visa-2027': 'study-visa', 'transit-cards-korea': 'travel-card' };
-  const sm = read('sitemap.xml'), titles = new Set(), descs = new Set(), changed = { 'arrival-card': '2027-01-02' };
+  const sm = read('sitemap.xml'), titles = new Set(), descs = new Set(), changed = { 'arrival-card': '2027-01-02', 'bank-account-without-arc': '2027-01-02', 'trash-recycling-korea': '2027-01-02', 'regional-visa-2027': '2027-01-02', 'transit-cards-korea': '2027-01-02' };
   for (const [slug, to] of Object.entries(guides)) {
     const f = `guides/${slug}/index.html`, h = read(f), url = `https://in-k.guide/guides/${slug}/`, day = changed[slug] || '2027-01-01';
     const title = h.match(/<title>([^<]+)<\/title>/)[1], desc = h.match(/<meta name="description" content="([^"]+)">/)[1];
@@ -471,9 +471,9 @@ test('the Korean AI tutor guide: 7 copyable prompts with brackets, a FAQ that ma
   assert.ok(h.includes('href="../../"'), 'a way home'); assert.ok(h.includes('href="../../app/#words"'), 'a way to the Everyday Korean screen (the real #words hash)');
   assert.ok(h.includes('href="../../app/#travel-card"'), 'a way into the app transit card guide'); assert.ok(!h.includes('#study-korean'), 'no hash that does not exist in the app');
   assert.match(h, /<script defer src="\.\.\/\.\.\/visit\.js"><\/script>/, 'visit.js'); assert.ok(h.includes('<a href="../">All IN-K guides'), 'the list of guides');
-  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2027-01-01</lastmod>`), 'in the site map for 2027-01-01');
+  assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc><lastmod>2027-01-02</lastmod>`), 'in the site map for 2027-01-02');
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); assert.ok(Array.isArray(ld), 'structured data is a list');
-  const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.description === desc && art.inLanguage === 'en' && art.dateModified === '2027-01-01' && art.mainEntityOfPage['@id'] === url, 'Article');
+  const art = ld.find(x => x['@type'] === 'Article'); assert.ok(art && art.description === desc && art.inLanguage === 'en' && art.dateModified === '2027-01-02' && art.mainEntityOfPage['@id'] === url, 'Article');
   const h1 = h.match(/<h1>([^<]+)<\/h1>/)[1]; assert.equal(art.headline, h1, 'the Article headline is the heading on the page');
   const faq = ld.find(x => x['@type'] === 'FAQPage'); assert.ok(faq && faq.mainEntity.length >= 4, 'FAQPage');
   for (const q of faq.mainEntity) assert.ok(h.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`), `the question "${q.name}" is not written the same on the page`);

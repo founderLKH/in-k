@@ -459,6 +459,52 @@ test('the five guide pages for search: own title, description, canonical, struct
   assert.ok([...sm.matchAll(/<loc>/g)].length >= 28, 'the site map has 23 pages plus the new guides');
 });
 
+// 2027-01-02: the transit card guide's iPhone section — the MobileTmoney brand table (Visa not supported), the Apple Wallet trap, the way out for Visa-only travellers, and a fee left to the payment screen.
+test('the transit card guide: iPhone top-up brands, Visa not supported, the Apple Wallet trap and what to do with only Visa', () => {
+  const h = read('guides/transit-cards-korea/index.html');
+  assert.ok(h.includes('<section id="iphone">') && h.includes('<section id="know">'), 'the iPhone section sits above Good to know');
+  const iphone = h.slice(h.indexOf('<section id="iphone">'), h.indexOf('<section id="know">'));
+  const table = iphone.match(/<table>([\s\S]*?)<\/table>/); assert.ok(table, 'the brand table is missing');
+  const rows = [...table[1].matchAll(/<tr><th>([^<]+)<\/th><td>([\s\S]*?)<\/td><td>([\s\S]*?)<\/td><\/tr>/g)].map(m => [m[1], m[2].replace(/<[^>]+>/g, '').trim(), m[3].replace(/<[^>]+>/g, '').trim()]);
+  const by = Object.fromEntries(rows.map(r => [r[0], r]));
+  for (const b of ['Mastercard', 'AMEX', 'UnionPay', 'JCB']) { assert.ok(by[b], `${b} row`); assert.equal(by[b][1], 'Works', `${b}: the app tops up`); assert.match(by[b][2], /Korean card only/i, `${b}: Apple Wallet does not take a foreign card`); }
+  assert.ok(by.Visa, 'Visa row'); assert.equal(by.Visa[1], 'Not supported', 'Visa is not supported in the app'); assert.match(by.Visa[2], /Korean card only/i, 'Visa in Wallet needs a Korean card');
+  assert.ok(rows.some(r => /issued in Korea/i.test(r[0]) && r[1] === 'Works' && r[2] === 'Works'), 'a card issued in Korea works in both places');
+  assert.ok(iphone.includes('MobileTmoney') && iphone.includes('Foreigner'), 'the app and its Foreigner button are named');
+  assert.match(iphone, /no Korean phone number/i, 'says a Korean phone number is not needed');
+  for (const w of ['iPhone XS', 'iOS 17.2', 'Apple Watch Series 6', 'watchOS 10.2']) assert.ok(iphone.includes(w), `device requirement: ${w}`);
+  for (const w of ['Plastic T-money', 'WOWPASS', 'Station machine']) assert.ok(iphone.includes(w), `Visa alternative: ${w}`);
+  assert.ok(iphone.includes('EMV') && iphone.includes('Seoul city buses') && /No start date has been announced/i.test(iphone), 'the 2027 open-loop plan says no start date is announced');
+  assert.ok(!iphone.replace(/<[^>]+>/g, '').includes('%'), 'no unverified fee percentage in the iPhone section');
+  assert.ok(!/4\.5\s*%/.test(h), 'the unverified 4.5% fee is not stated');
+  assert.ok(iphone.includes('Apple Pay payment screen'), 'tells the reader to check the amount on the payment screen');
+  // the FAQ on the page and the FAQPage structured data say the same words, including the Visa and Wallet questions
+  const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const faq = ld.find(x => x['@type'] === 'FAQPage'), qs = faq.mainEntity;
+  assert.ok(qs.length >= 7, `${qs.length} questions`);
+  assert.ok(qs.some(q => /Visa/i.test(q.name) && /not supported/i.test(q.acceptedAnswer.text)), 'a Visa question');
+  assert.ok(qs.some(q => /Apple Wallet/i.test(q.name) && /Korean card/i.test(q.acceptedAnswer.text)), 'an Apple Wallet question');
+  for (const q of qs) assert.ok(h.includes(`<summary>${q.name}</summary><p>${q.acceptedAnswer.text}</p>`), `FAQ text differs: ${q.name}`);
+  // the old "from January 2027" bus line is corrected to the official plan with no start date
+  assert.ok(!/from January 2027/.test(h), 'the old "from January 2027" bus claim is gone');
+  assert.ok(h.includes('No start date has been announced yet'), 'the bus plan says no start date yet');
+  // sources: the App Store replies, JoongAng Daily, Tmoney news and blog
+  const src = h.slice(h.indexOf('id="sources"'));
+  for (const u of ['https://apps.apple.com/us/app/mobiletmoney/id1470361790', 'koreajoongangdaily.com', 'tmoney.co.kr/aeb/cmnctn/news/readNewsView.dev?bdSeqNo=4292', 'blog.tmoney.co.kr']) assert.ok(src.includes(u), `source link: ${u}`);
+  const art = ld.find(x => x['@type'] === 'Article'); assert.equal(art.dateModified, '2027-01-02'); assert.ok(art.description.includes('Checked 2 January 2027'), 'the structured description carries the new checked date');
+  assert.ok(h.includes('Checked 2 January 2027'), 'the page shows the new checked date');
+  // the app's transit card guide says the same in 20 languages (English, Korean, Chinese inline; 16 more in app/lang)
+  const app = read('app/app.js'), card = app.slice(app.indexOf("{id:'card', n:['Transit cards'"), app.indexOf("\n {id:'taxi'"));
+  assert.ok(card.length > 1000, 'the transit card guide is in the app');
+  assert.ok(card.includes('Tap Foreigner under the sign-in button') && card.includes('Visa is not supported'), 'the app top-up card names the Foreigner route and the Visa limit');
+  assert.ok(card.includes('takes only a card issued in Korea') && card.includes('plastic T-money card topped up with cash'), 'the app says Wallet needs a Korean card and what to do with only Visa');
+  assert.ok(card.includes('No start date has been announced yet'), 'the app bus note follows the official plan');
+  assert.ok(!/from January 2027/.test(card), 'the app no longer says buses take foreign cards from January 2027');
+  assert.match(app, /'travel-card':\['2027-01-02','www\.tmoney\.co\.kr','www\.arex\.or\.kr'\]/, 'the app guide shows its checked date and official pages');
+  for (const k of ['iPhone: the free MobileTmoney app. Tap Foreigner under the sign-in button, then top up in the app with Apple Pay. Mastercard, AMEX, UnionPay and JCB work; Visa is not supported.', 'The top-up inside Apple Wallet itself takes only a card issued in Korea. If Visa is all you have, use a plastic T-money card topped up with cash.', 'Foreign bank cards cannot open subway gates yet. Tmoney plans to accept them directly on Seoul city buses first, in 2027, then on Incheon and airport buses. No start date has been announced yet. Tap again when you get off.'])
+    for (const l of ['ar', 'bn', 'es', 'fil', 'id', 'ja', 'km', 'mn', 'my', 'ne', 'ru', 'si', 'th', 'ur', 'uz', 'vi']) assert.ok(json(`app/lang/${l}.json`).d[k], `${l}: no translation for the transit card text`);
+});
+
 // 2027-01-01: the Korean AI tutor guide — seven copy-paste prompts, blanks marked in brackets, and facts that match the page.
 test('the Korean AI tutor guide: 7 copyable prompts with brackets, a FAQ that matches the page, and a way into the Korean screens of the app', () => {
   const slug = 'learn-korean-with-ai', f = `guides/${slug}/index.html`, h = read(f), url = `https://in-k.guide/guides/${slug}/`;

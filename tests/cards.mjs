@@ -3,7 +3,7 @@
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), root = process.env.SITE_DIR || path.join(here, '..');
 // 2026년 12월 28일에 이미 있던, 공식 주소가 없는 안내. 여기에는 더하지 않는다. 주소를 붙이면 지운다
-const KNOWN = ['travel-maps', 'travel-card', 'travel-taxi', 'travel-train', 'travel-wait', 'travel-deliv', 'travel-solo', 'travel-wear', 'travel-shop', 'travel-talk', 'travel-cash', 'travel-sim', 'living-pass', 'living-money', 'living-pals', 'study-room'];
+const KNOWN = ['travel-maps', 'travel-taxi', 'travel-train', 'travel-wait', 'travel-deliv', 'travel-solo', 'travel-wear', 'travel-shop', 'travel-talk', 'travel-cash', 'travel-sim', 'living-pass', 'living-money', 'living-pals', 'study-room'];
 const DAYS = 90, PHONE = /^\d[\d-]{2,}$/;
 export function cards(today = new Date()) {
   const s = fs.readFileSync(path.join(root, 'app/app.js'), 'utf8'), cut = (a, b) => { const i = s.indexOf(a); return s.slice(i + a.length, s.indexOf(b, i)); }, run = x => new Function(`return (${x})`)();

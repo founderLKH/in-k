@@ -77,11 +77,11 @@
 
 송금 주의, 방을 보기 전에 돈을 보내지 않기, 서류 공증은 학교와 대사관마다 달라 "먼저 물어보기"로만 썼습니다.
 
-## 입국 신고서 누리집 (`#travel-entry`, 2027년 1월 1일 확인)
+## 입국 신고서 누리집 (`#travel-entry`, 2027년 1월 2일 확인)
 
 | 내용 | 상태 | 출처 |
 | --- | --- | --- |
-| 전자입국신고 누리집(e-arrivalcard.go.kr) 접속 | 2026-12-30·12-31·2027-01-01·01-02 나흘 연속 오류 화면(`err/503_eac.html`) — 앱 배너에 확인일 2027-01-01과 종이 입국신고서 안내를 표시. 공지된 점검 기간은 2027년 1월 6일까지 | https://www.e-arrivalcard.go.kr |
+| 전자입국신고 누리집(e-arrivalcard.go.kr) 접속 | 점검 중. 공식 안내문의 점검 기간은 2026년 12월 14일 21:30부터 2027년 1월 25일까지이고 상황에 따라 바뀔 수 있음(전에는 1월 6일까지). 그동안은 비행기 안이나 공항·항만에서 종이 입국신고서. 한국관광공사 글(2026-12-17)은 아직 1월 6일 | https://www.e-arrivalcard.go.kr/portal/main/index.do?locale=EN , https://www.e-arrivalcard.go.kr/portal/guide/eacGuide.do?locale=E |
 
 ## 사기 예방, 공과금, 한국을 떠날 때 (`#living-scam`, `#living-utility`, `#living-leave`, 2026년 12월 28일 확인, `#living-leave` 하이코리아 공지는 12월 31일 확인)
 
@@ -219,7 +219,7 @@ IN-K는 위치를 묻거나 받지 않습니다. '내 주변'은 지도 앱이 �
 
 | 페이지 | 바탕이 된 앱 안내 | 확인한 날 | 공식 페이지 |
 | --- | --- | --- | --- |
-| `/guides/arrival-card/` | `#travel-entry` + 전자입국신고 503 안내 | 2027-01-01 (K-ETA·입국 규칙 2026-12-28) | https://www.e-arrivalcard.go.kr , https://www.k-eta.go.kr |
+| `/guides/arrival-card/` | `#travel-entry` + 전자입국신고 점검 안내 | 2027-01-02 (K-ETA·입국 규칙 2026-12-28) | https://www.e-arrivalcard.go.kr , https://www.k-eta.go.kr |
 | `/guides/bank-account-without-arc/` | `#study-first`, `#living-arc`, `#living-money`, `#living-start` | 2027-01-01 (앱 안내 2026-12-29·30) | https://www.hikorea.go.kr , https://www.studyinkorea.go.kr , https://www.easylaw.go.kr |
 | `/guides/trash-recycling-korea/` | `#trash` (230곳), `#travel-rules` | 2027-01-01 (지역 230곳 2026-12-26) | https://www.easylaw.go.kr , https://www.mois.go.kr |
 | `/guides/regional-visa-2027/` | `#study-visa` 광역형 비자 | 2027-01-01 | https://www.moj.go.kr/bbs/moj/182/609609/artclView.do , https://www.immigration.go.kr/bbs/immigration/214/498513/download.do , https://www.visa.go.kr |

@@ -155,7 +155,7 @@ test.describe('app', () => {
     await page.locator('#gtabs button', { hasText: 'Live' }).click(); await expect(page.locator('#hv-need')).toBeHidden(); await expect(page.locator('#hv-living')).toBeVisible(); await expect(page.locator('#hv-study')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Live'); await page.locator('#gtabs button', { hasText: 'Help' }).click(); await expect(page.locator('#hv-need')).toBeVisible(); await expect(page.locator('#gtabs [aria-current=page]')).toHaveText('Help');
   });
   test('the notice about the closed arrival card site goes away by itself', async ({ page, context, site }) => {
-    for (const [day, n] of [['2027-01-06T23:00:00+09:00', 1], ['2027-01-07T00:30:00+09:00', 0]]) { await context.clock.setFixedTime(new Date(day)); await page.goto('about:blank'); await page.goto(`${site}app/#travel-entry`); await expect(page.locator('#row-entry')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane').getByText('closed for maintenance')).toHaveCount(n); }
+    for (const [day, n] of [['2027-01-07T00:30:00+09:00', 1], ['2027-01-25T23:00:00+09:00', 1], ['2027-01-26T00:30:00+09:00', 0]]) { await context.clock.setFixedTime(new Date(day)); await page.goto('about:blank'); await page.goto(`${site}app/#travel-entry`); await expect(page.locator('#row-entry')).toHaveAttribute('aria-expanded', 'true'); await expect(page.locator('.pane').getByText('closed for maintenance')).toHaveCount(n); }
   });
   test('all languages load one after another', async ({ page, site }) => {
     await open(page, site, 'today'); const seen = new Set();

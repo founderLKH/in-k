@@ -19,7 +19,7 @@
 | 안내 아래의 확인한 날과 공식 페이지 | `app/app.js`의 `SRC`. 안내를 다시 확인하면 날짜를 고치고 `docs/SOURCES.md`도 고치기 |
 | 앱의 틀과 모양 | `app/index.html` |
 | 앱의 다른 언어 | `app/lang/*.json` (영어 문장이 열쇠, 번역이 값) |
-| 홈페이지 | `index.html`과 언어 폴더 15개의 `index.html` (글은 모든 파일의 `const T=` 안에도 있음) |
+| 홈페이지 | `index.html`과 언어 폴더 19개의 `index.html` (글은 모든 파일의 `const T=` 안에도 있음) |
 | 홈페이지의 '오늘' | 날씨는 `app/weather.json`, 오늘의 한국어는 `today/*.json` (앱의 `WORDS`와 순서가 같아야 함) |
 | 운영자가 만든 이유 | 홈페이지의 `story`. 운영자가 한 말이므로 뜻을 바꾸거나 보태지 않기 |
 | PDF 받는 페이지 | `cheatsheet/index.html` |
@@ -40,6 +40,7 @@
 - 회원 글쓰기, 사진 올리기, 위치, 결제, 상품 판매를 새로 넣는 일은 운영자에게 먼저 묻습니다.
 - 이메일 동의 칸은 늘 비어 있어야 하고, 가입의 조건이 되면 안 됩니다.
 - 제휴 링크에는 Partner 표시와 수수료 안내를 함께 둡니다.
+- 같은 실수가 나오면 "방금 뭐가 잘못됐는지랑 다음에 어떻게 할지"를 `.claude/rules/lessons-learned.md`에 2~3줄로 적습니다.
 
 ## 올리기 전에
 
@@ -56,4 +57,4 @@
 - `docs/DAILY.md`: 매일 보완할 목록과 한 일
 - `docs/SOURCES.md`: 안내의 출처, 상태, 확인한 날. 도움 안내의 전화나 주소를 바꾸면 여기도 고치기 (검사가 봄)
 - `node tests/history.mjs 7`: 지난 7일 자동 검사가 걸린 시간과 "됐다 안 됐다" 한 검사
-- `.claude/rules/lessons-learned.md`: 실제로 겪은 실수와 재발 방지 규칙(언어 추가·딥링크·번역·느린 검사·facts.json·도메인)
+- `.claude/rules/lessons-learned.md`: 실제로 겪은 실수와 재발 방지 규칙(언어 추가·딥링크·번역·느린 검사·facts.json·도메인·글꼴과 첫 화면·뒤로 버튼·큰 글자)

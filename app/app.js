@@ -1800,11 +1800,11 @@ Google Maps shows places and transit routes, but walking and driving directions 
 2. Quick Life Hacks Every Foreigner Should Know
 
 \u{1F4B3} Transit Cards & Payments
-\u2022 Grab a transit card at the airport: Foreign cards don\u2019t open subway gates yet (Seoul city buses plan to accept them from January 2027). Pick up a T-money card at a convenience store and load it with Korean won in cash, or top up a mobile T-money with your own card: Mobile Tmoney on iPhone, Korea Tour Card on Android.
+\u2022 Grab a transit card at the airport: Foreign cards don\u2019t open subway gates yet (Tmoney plans to accept them directly on Seoul city buses first, in 2027, then on Incheon and airport buses; no start date announced yet). Pick up a T-money card at a convenience store and load it with Korean won in cash, or top up a mobile T-money with your own card: on iPhone, the free MobileTmoney app, tap Foreigner, then pay with Apple Pay (Mastercard, AMEX, UnionPay, JCB; Visa is not supported); Korea Tour Card on Android.
 \u2022 Climate Card (기후동행카드): Staying inside Seoul for 1\u20137 days? The short-term pass gives unlimited subway and city bus rides (from 5,000 won a day). The 30-day pass ended in September 2026.
 \u2022 K-Pass (모두의카드): Living here with a residence card? Ride 15 times or more a month and get money back.
 
-Checked on 26 December 2026.`;
+Checked on 26 December 2026; transit card note updated 2 January 2027.`;
 const GIVE = {res:[['Fresh local tips','지금 통하는 현지 팁','最新的当地经验'],['Help with restaurant waitlists','맛집 웨이팅 도움','帮忙排队等位'],['Company at dinner','혼밥 대신 함께 먹기','一起吃饭，不用一个人']], trav:[['A small snack from home','고향 간식 하나','家乡的小零食'],['Fresh energy and new stories','새로운 활력과 이야기','新鲜的活力和故事'],['A friend for a few days','며칠 동안의 여행 친구','几天的旅行朋友']],
  q:[['Looking for a traveler to have dinner with in Hongdae or Seongsu this weekend!','이번 주말 홍대/성수 같이 저녁 먹을 여행자 구해요!','这个周末想找一位旅行者，一起在弘大或圣水吃晚饭！'],['I am flying from London / Tokyo / LA to Seoul next week. Is there a small snack from home you miss?','다음 주 런던/도쿄/LA에서 서울 가는데, 그리운 고향 간식 있나요?','我下周从伦敦／东京／洛杉矶飞首尔。有没有想念的家乡小零食？']],
  c:['Gifts only: small, sealed snacks that you bought yourself. Never carry a bag or package for someone else. It can hide drugs, and the person who carries it is punished. Meat products, fresh fruit and medicine are also not allowed.','내가 직접 산, 뜯지 않은 작은 간식만 선물로 줘요. 다른 사람의 가방이나 소포는 절대 대신 가져오지 마세요. 마약이 숨어 있을 수 있고, 가져온 사람이 처벌받아요. 고기 제품, 생과일, 약도 안 돼요.','只送自己买的、未开封的小零食。绝对不要替别人带包或包裹，里面可能藏有毒品，携带的人会受到处罚。肉制品、新鲜水果和药品也不可以。']};

@@ -499,6 +499,8 @@ test('the transit card guide: iPhone top-up brands, Visa not supported, the Appl
   assert.ok(card.includes('Tap Foreigner under the sign-in button') && card.includes('Visa is not supported'), 'the app top-up card names the Foreigner route and the Visa limit');
   assert.ok(card.includes('takes only a card issued in Korea') && card.includes('plastic T-money card topped up with cash'), 'the app says Wallet needs a Korean card and what to do with only Visa');
   assert.ok(card.includes('No start date has been announced yet'), 'the app bus note follows the official plan');
+  assert.ok(app.includes('on iPhone, the free MobileTmoney app, tap Foreigner, then pay with Apple Pay'), 'the copyable guide post carries the same iPhone note');
+  assert.ok(!/from January 2027/.test(app), 'no old January 2027 bus line is left in app.js');
   assert.ok(!/from January 2027/.test(card), 'the app no longer says buses take foreign cards from January 2027');
   assert.match(app, /'travel-card':\['2027-01-02','www\.tmoney\.co\.kr','www\.arex\.or\.kr'\]/, 'the app guide shows its checked date and official pages');
   for (const k of ['iPhone: the free MobileTmoney app. Tap Foreigner under the sign-in button, then top up in the app with Apple Pay. Mastercard, AMEX, UnionPay and JCB work; Visa is not supported.', 'The top-up inside Apple Wallet itself takes only a card issued in Korea. If Visa is all you have, use a plastic T-money card topped up with cash.', 'Foreign bank cards cannot open subway gates yet. Tmoney plans to accept them directly on Seoul city buses first, in 2027, then on Incheon and airport buses. No start date has been announced yet. Tap again when you get off.'])

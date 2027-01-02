@@ -860,3 +860,57 @@ test('the Korean utility bills guide: four tabbed example bills, illustrative am
   const doc = read('docs/SOURCES.md'); assert.ok(doc.includes('## 한국 고지서 읽는 법') && doc.includes('/guides/how-to-read-korean-bills/'), 'docs/SOURCES.md lists the guide');
   for (const u of ['online.kepco.co.kr', 'seoulgas.co.kr', 'i121.seoul.go.kr', 'law.go.kr']) assert.ok(doc.includes(u), `docs/SOURCES.md: ${u}`);
 });
+
+// 2027-01-02: quick search for the guides, the tools and the app's guides (find.js), on the homepage and on the /guides/ and /tools/ hubs.
+test('the quick search index: every row leads to a real page or a way the app opens, and the words the brief names are there', () => {
+  const js = read('find.js'), from = js.indexOf('const RAW = ['), part = js.slice(from, js.indexOf('\n  ];', from));
+  const rows = [...part.matchAll(/\['([gta])', '([^']+)', '([^']+)', '([^']+)', '([^']+)'(?:, '([^']+)')?\]/g)].map(m => ({ kind: m[1], url: m[2], title: m[3], sub: m[4], words: m[5], word: m[6] || '' }));
+  assert.ok(rows.length >= 45, `only ${rows.length} rows`);
+  assert.deepEqual(rows.filter((r, i) => rows.findIndex(x => x.url === r.url) !== i).map(r => r.url), [], 'the same address twice');
+  for (const r of rows) {
+    assert.ok(r.title.length > 8 && r.sub.length > 5 && r.words.length > 15, `${r.url}: too little to find it by`);
+    if (r.kind === 'a') assert.match(r.url, /^app\/#[a-z0-9-]+$/, r.url);
+    else assert.ok(fs.existsSync(path.join(ROOT, r.url, 'index.html')), `${r.url} has no page`);
+  }
+  for (const u of ['guides/arrival-card/', 'guides/bank-account-without-arc/', 'guides/apps-without-arc/', 'guides/trash-recycling-korea/', 'guides/regional-visa-2027/', 'guides/transit-cards-korea/', 'guides/learn-korean-with-ai/', 'guides/embassies-korea/', 'guides/how-to-read-korean-bills/', 'tools/arc-deadline/', 'tools/tax-refund/', 'tools/korea-holidays/']) assert.ok(rows.some(r => r.url === u), `${u} is not in the index`);
+  for (const w of ['t-money', 'visa', 'e-arrival', 'k-eta', 'trash', 'boiler', 'hospital', 'sim', 'bank', 'arc']) assert.ok(rows.some(r => r.words.split(' ').includes(w)), `no row has the word ${w}`);
+  const app = read('app/app.js');
+  for (const r of rows.filter(r => r.kind === 'a')) {
+    const id = r.url.slice(5), plain = ['today', 'words', 'haru', 'help', 'prep', 'bus', 'eat', 'airport', 'numbers', 'trash', 'rail', 'cards', 'map'].includes(id) || /^map-/.test(id);
+    const g = /^(travel|study|living|need)-(.+)$/.exec(id);
+    assert.ok(plain || (g && app.includes(`{id:'${g[2]}'`)), `${r.url} is not a way the app opens`);
+  }
+  // the homepage shows the app's guides with the words it already has for them, in every language
+  const home = read('index.html'), at = home.indexOf('const T=') + 8, t = JSON.parse(home.slice(at, home.indexOf(', LG=[["en"', at)));
+  assert.ok(rows.filter(r => r.word).length >= 30, 'the app rows with a homepage word');
+  for (const r of rows.filter(r => r.word)) for (const l of Object.keys(t)) assert.ok(typeof t[l][r.word] === 'string' && t[l][r.word].length > 1, `T.${l}.${r.word} for ${r.url}`);
+});
+
+test('the quick search on the homepage and the hubs: the box, its clear button, its list, and its words in all 20 languages', () => {
+  for (const [l, f] of [['en', 'index.html'], ...LANGS.map(l => [l, `${l}/index.html`])]) {
+    const h = read(f), up = l === 'en' ? '' : '../';
+    const at = h.indexOf('const T=') + 8, t = JSON.parse(h.slice(at, h.indexOf(', LG=[["en"', at)));
+    for (const k of ['fclr', 'fcnt', 'fapp', 'fnone', 'fgd', 'ftl']) assert.ok(typeof t[l][k] === 'string' && t[l][k].length > 1, `${f}: T.${l}.${k}`);
+    assert.ok(t[l].fcnt.includes('{n}') && t[l].fapp.includes('{q}'), `${f}: the count and the app line need their place for the word`);
+    assert.equal(new Set(Object.keys(t).map(x => t[x].fcnt)).size > 1, true, 'the words are really translated');
+    assert.match(h, /<form id="ask" role="search"><input [^>]*><button type="button" id="fclr" class="clr" hidden aria-label="[^"]+">×<\/button><button aria-label="[^"]+">/, `${f}: clear button inside the form`);
+    assert.ok(h.includes('</button></form><div id="hres" class="inkfind inkfind-panel" hidden></div>'), `${f}: the list under the box`);
+    assert.ok(h.includes(`<script src="${up}find.js"></script>`), `${f}: find.js`);
+    assert.ok(h.includes(`$('fclr').setAttribute('aria-label',t.fclr)`), `${f}: the clear button speaks the language`);
+    assert.ok(h.includes(`t.fcnt.split('{n}').join(rows.length)`) && h.includes(`APP+'#find/'+encodeURIComponent(v)`), `${f}: the instant list`);
+  }
+  for (const [hub, up] of [['guides/index.html', '../'], ['tools/index.html', '../']]) {
+    const h = read(hub);
+    assert.ok(h.includes('<div class="inkfind" data-find data-hide="#list" id="findbox"'), `${hub}: the search box`);
+    assert.ok(h.includes(`<script src="${up}find.js"></script>`), `${hub}: find.js`);
+    assert.ok(h.includes('id="list"'), `${hub}: the list it hides while searching`);
+  }
+  for (const f of files.filter(f => /^app\/lang\/.*\.json$/.test(f))) {
+    const d = json(f).d; if (!d) continue;
+    assert.ok(typeof d['@res'] === 'string' && d['@res'].includes('{n}'), `${f}: @res`);
+    assert.ok(typeof d['@clr'] === 'string' && d['@clr'].length > 3, `${f}: @clr`);
+  }
+  const app = read('app/app.js');
+  for (const k of ["res:'Results: {n}', clr:'Clear the search'", "res:'결과 {n}개', clr:'검색어 지우기'", "res:'结果：{n}', clr:'清除搜索内容'"]) assert.ok(app.includes(k), `app UI words: ${k}`);
+  assert.ok(app.includes("$('fclear').hidden = !$('find').value") && app.includes("t('res').replace('{n}', rows.length)") && app.includes("e.key === 'Escape'") && app.includes("$('fclear').onclick"), 'the app search: count, ×, Escape');
+});

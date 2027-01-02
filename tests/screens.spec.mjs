@@ -785,3 +785,92 @@ test('the Korean utility bills guide: the four bill tabs switch panels, the line
   await page.setViewportSize({ width: 320, height: 760 }); await page.locator('.tabs [data-bill="maint"]').click(); await fits(page, 'utility bills maint at 320');
   await page.locator('.more a[href="../"]').click(); await expect(page).toHaveURL(/guides\/$/); await expect(page.locator('a[href="how-to-read-korean-bills/"]')).toBeVisible();
 });
+
+// 2027-01-02: the search people asked for — faster, with a count, a × to clear it, Escape, and words in their own language.
+test('app search: a count of what it found, a × that clears it, Escape clears it, and the words for both in four languages', async ({ page, site }) => {
+  test.setTimeout(90000); await page.goto(site + 'app/#help');
+  for (const [l, word, clear, cnt] of [['en', 'visa', 'Clear the search', 'Results'], ['ko', '비자', '검색어 지우기', '결과'], ['ar', 'تأشيرة', 'مسح البحث', 'النتائج'], ['ur', 'ویزا', 'تلاش صاف کریں', 'نتائج']]) {
+    await page.selectOption('#lang', l); await expect(page.locator('html')).toHaveAttribute('lang', l); await expect(page.locator('html')).not.toHaveClass(/tl/);
+    await expect(page.locator('#fclear')).toBeHidden(); await expect(page.locator('#fout')).toBeHidden();
+    await page.fill('#find', word); const rows = page.locator('#fout .hits li'); await expect(rows.first(), l).toBeVisible();
+    const n = await rows.count(); expect(n, l).toBeGreaterThan(0);
+    const count = page.locator('#fout .fcount'); await expect(count, l).toBeVisible(); expect(await count.innerText(), l).toContain(cnt); expect(await count.innerText(), l).toContain(String(n));
+    await expect(page.locator('#fclear')).toBeVisible(); await expect(page.locator('#fclear')).toHaveAttribute('aria-label', clear);
+    await fits(page, `${l} search results`);
+    await page.locator('#fclear').click(); await expect(page.locator('#find')).toHaveValue(''); await expect(page.locator('#fout')).toBeHidden(); await expect(page.locator('#hbase')).toBeVisible(); await expect(page.locator('#fclear')).toBeHidden();
+    expect(await page.evaluate(() => document.activeElement && document.activeElement.id), `${l}: back in the box`).toBe('find');
+    await page.fill('#find', word); await expect(page.locator('#fout .hits li').first()).toBeVisible(); await page.locator('#find').press('Escape');
+    await expect(page.locator('#find')).toHaveValue(''); await expect(page.locator('#fout')).toBeHidden(); await expect(page.locator('#hbase')).toBeVisible(); await expect(page.locator('#fclear')).toBeHidden();
+    await page.fill('#find', 'zzqx'); await expect(page.locator('#fout .nohit')).toBeVisible(); await expect(page.locator('#fout .fcount')).toHaveCount(0); await expect(page.locator('#fclear')).toBeVisible(); await fits(page, `${l} no answer`);
+    await page.locator('#fclear').click(); await expect(page.locator('#hbase')).toBeVisible();
+  }
+  await page.goto(site + 'app/#find/visa'); await expect(page.locator('#fout .hits li').first()).toBeVisible(); await expect(page.locator('#find')).toHaveValue('visa');
+  await page.locator('#fclear').click(); await expect(page).toHaveURL(/#help$/); await expect(page.locator('#hbase')).toBeVisible();
+  await page.fill('#find', 'boiler'); await page.locator('#fout .hits button').first().click(); await expect(page.locator('.pane')).toBeVisible(); await expect(page).not.toHaveURL(/#find\//);
+});
+
+test('the guides and tools hubs: a quick search finds a guide, a tool or a word in the app, with a count, a × and Escape', async ({ page, site }) => {
+  test.setTimeout(120000);
+  for (const hub of ['guides/', 'tools/']) {
+    await page.goto(site + hub); const box = page.locator('#findbox input'); await expect(box).toBeVisible();
+    await expect(box).toHaveAttribute('aria-label', 'Search the IN-K guides and tools'); await expect(page.locator('#findbox .inkfind-clr')).toBeHidden();
+    const rows = page.locator('#findbox .inkfind-res li a'), stat = page.locator('#findbox .inkfind-stat');
+    for (const [w, want, kind] of [['T-money', /^http:.*\/guides\/transit-cards-korea\/$/, 'Guide'], ['visa', /\/guides\/regional-visa-2027\/$/, 'Guide'], ['e-arrival', /\/guides\/arrival-card\/$/, 'Guide'], ['K-ETA', /\/guides\/arrival-card\/$/, 'Guide'], ['trash', /\/guides\/trash-recycling-korea\/$/, 'Guide'], ['bank', /\/guides\/bank-account-without-arc\/$/, 'Guide'], ['ARC', /\/guides\/bank-account-without-arc\/$/, 'Guide'], ['boiler', /\/guides\/how-to-read-korean-bills\/$/, 'Guide'], ['hospital', /\/app\/#living-med$/, 'App guide'], ['SIM', /\/app\/#travel-sim$/, 'App guide'], ['holiday', /\/tools\/korea-holidays\/$/, 'Tool'], ['tax refund', /\/tools\/tax-refund\/$/, 'Tool'], ['deadline', /\/tools\/arc-deadline\/$/, 'Tool'], ['비자', /\/guides\/regional-visa-2027\/$/, 'Guide'], ['쓰레기', /\/guides\/trash-recycling-korea\/$/, 'Guide']]) {
+      await box.fill(w); await expect(page.locator('#findbox .inkfind-out'), `${hub} ${w}`).toBeVisible();
+      await expect(rows.first(), `${hub} ${w}`).toBeVisible(); await expect(rows.first(), `${hub} ${w}`).toHaveAttribute('href', want); await expect(rows.first().locator('small'), `${hub} ${w}`).toHaveText(kind);
+      const shown = await page.locator('#findbox .inkfind-res li:not(.inkfind-app)').count(); expect(shown, `${hub} ${w}`).toBeGreaterThan(0);
+      await expect(stat, `${hub} ${w}`).toHaveText(`${shown === 1 ? '1 result' : shown + ' results'} for “${w}”`);
+      await expect(page.locator('#list'), `${hub}: the list steps aside`).toBeHidden();
+      await expect(page.locator('#findbox .inkfind-res .inkfind-app a'), `${hub} ${w}`).toHaveAttribute('href', new RegExp('/app/#find/' + encodeURIComponent(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+    }
+    await box.fill('T-money'); await fits(page, hub + ' search results');
+    await page.setViewportSize({ width: 320, height: 760 }); await fits(page, hub + ' search results at 320'); await page.setViewportSize({ width: 360, height: 760 });
+    // nothing matches: said plainly, and the app's own search is the way out
+    await box.fill('zzqx'); await expect(page.locator('#findbox .inkfind-none')).toBeVisible(); await expect(page.locator('#findbox .inkfind-none')).toContainText('No guide or tool here matches'); await expect(page.locator('#findbox .inkfind-stat')).toHaveCount(0); await fits(page, hub + ' no answer');
+    // Escape clears the box and brings the list back
+    await page.locator('#findbox input').press('Escape'); await expect(box).toHaveValue(''); await expect(page.locator('#findbox .inkfind-out')).toBeHidden(); await expect(page.locator('#list')).toBeVisible(); await expect(page.locator('#findbox .inkfind-clr')).toBeHidden();
+    // the × does the same
+    await box.fill('trash'); await expect(page.locator('#findbox .inkfind-clr')).toBeVisible(); await expect(page.locator('#findbox .inkfind-clr')).toHaveAttribute('aria-label', 'Clear the search');
+    await page.locator('#findbox .inkfind-clr').click(); await expect(box).toHaveValue(''); await expect(page.locator('#list')).toBeVisible(); await expect(page.locator('#findbox .inkfind-clr')).toBeHidden();
+    expect(await page.evaluate(() => document.activeElement && document.activeElement.className)).toContain('inkfind-in');
+  }
+  // a guide opens from the hub's own search
+  await page.goto(site + 'guides/'); await page.fill('#findbox input', 'T-money'); await page.locator('#findbox .inkfind-res li a').first().click(); await expect(page).toHaveURL(/guides\/transit-cards-korea\/$/); await expect(page.locator('h1')).toContainText('T-money');
+  // a tool opens from the guides hub, and a guide from the tools hub
+  await page.goto(site + 'guides/'); await page.fill('#findbox input', 'holiday'); await page.locator('#findbox .inkfind-res li a').first().click(); await expect(page).toHaveURL(/tools\/korea-holidays\/$/); await expect(page.locator('h1')).toContainText('Holiday');
+  await page.goto(site + 'tools/'); await page.fill('#findbox input', 'embassy'); await page.locator('#findbox .inkfind-res li a').first().click(); await expect(page).toHaveURL(/guides\/embassies-korea\/$/); await expect(page.locator('h1')).toContainText('Embassies');
+  // a word in the app opens the app's guide
+  await page.goto(site + 'guides/'); await page.fill('#findbox input', 'hospital'); await page.locator('#findbox .inkfind-res li a').first().click(); await expect(page).toHaveURL(/app\/#living-med$/); await expect(page.locator('.pane')).toBeVisible();
+  // no answer: the app link carries the word; Enter on the box does the same
+  await page.goto(site + 'guides/'); await page.fill('#findbox input', 'zzqx'); await page.locator('#findbox .inkfind-app a').click(); await expect(page.locator('#find')).toHaveValue('zzqx'); await expect(page.locator('#fout .nohit')).toBeVisible();
+  await page.goto(site + 'tools/'); await page.fill('#findbox input', 'trash'); await page.locator('#findbox input').press('Enter'); await expect(page).toHaveURL(/app\/#find\/trash$/); await expect(page.locator('#find')).toHaveValue('trash'); await expect(page.locator('#fout .hits li').first()).toBeVisible();
+});
+
+test('homepage quick search: typing shows guides and tools at once, × and Escape clear it, and Enter still opens the app search', async ({ page, site }) => {
+  test.setTimeout(120000);
+  for (const [l, path, word, want, clear] of [['en', '', 'trash', 'Korea Trash and Recycling Guide', 'Clear the search'], ['ko', 'ko/', 'visa', 'Korea Regional Visa', '검색어 지우기'], ['ar', 'ar/', 'trash', 'Korea Trash and Recycling Guide', 'مسح البحث'], ['ur', 'ur/', 'bank', 'Opening a Bank Account', 'تلاش صاف کریں']]) {
+    await page.goto(site + path); const box = page.locator('#ask input'), panel = page.locator('#hres');
+    await expect(panel, l).toBeHidden(); await expect(page.locator('#fclr'), l).toBeHidden(); await expect(page.locator('#ask input'), l).toHaveAttribute('placeholder', /\S/);
+    await box.fill(word); await expect(panel, l).toBeVisible(); await expect(panel.locator('.inkfind-stat'), l).toContainText(/esult|결과|النتائج|نتائج/);
+    await expect(panel.locator('.inkfind-res li a').first(), l).toContainText(want);
+    await expect(page.locator('#fclr'), l).toBeVisible(); await expect(page.locator('#fclr'), l).toHaveAttribute('aria-label', clear);
+    await expect(panel.locator('.inkfind-res .inkfind-app a'), l).toHaveAttribute('href', new RegExp('#find/' + word + '$'));
+    await fits(page, `${l} homepage quick search`);
+    await page.setViewportSize({ width: 320, height: 760 }); await fits(page, `${l} homepage quick search at 320`); await page.setViewportSize({ width: 360, height: 760 });
+    // the × clears the box and closes the list
+    await page.locator('#fclr').click(); await expect(box, l).toHaveValue(''); await expect(panel, l).toBeHidden(); await expect(page.locator('#fclr'), l).toBeHidden();
+    // Escape does the same
+    await box.fill(word); await expect(panel, l).toBeVisible(); await box.press('Escape'); await expect(box, l).toHaveValue(''); await expect(panel, l).toBeHidden();
+    // a word nobody has: said plainly, with the way into the app
+    await box.fill('zzqx'); await expect(panel.locator('.inkfind-none'), l).toBeVisible(); await expect(panel.locator('.inkfind-res .inkfind-app a'), l).toHaveAttribute('href', /#find\/zzqx$/); await expect(panel.locator('.inkfind-res li')).toHaveCount(1); await fits(page, `${l} homepage no answer`);
+    await box.fill(''); await expect(panel, l).toBeHidden();
+  }
+  // a guide opens from the list under the box
+  await page.goto(site); await page.fill('#ask input', 'T-money'); await page.locator('#hres .inkfind-res li a').first().click(); await expect(page).toHaveURL(/guides\/transit-cards-korea\/$/); await expect(page.locator('h1')).toContainText('T-money');
+  // a word in the app opens the app guide
+  await page.goto(site); await page.fill('#ask input', 'hospital'); await page.locator('#hres .inkfind-res li a').first().click(); await expect(page).toHaveURL(/app\/#living-med$/); await expect(page.locator('.pane')).toBeVisible();
+  // Enter still takes the word to the app's own search
+  await page.goto(site); await page.fill('#ask input', 'visa'); await page.locator('#ask input').press('Enter'); await expect(page.locator('#find')).toHaveValue('visa'); await expect(page.locator('#fout .hits li').first()).toBeVisible();
+  // the app line in the list does the same
+  await page.goto(site + 'ko/'); await page.fill('#ask input', 'visa'); await page.locator('#hres .inkfind-app a').click(); await expect(page).toHaveURL(/\/app\/#find\/visa$/); await expect(page.locator('#find')).toHaveValue('visa');
+});

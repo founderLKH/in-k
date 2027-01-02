@@ -2052,9 +2052,9 @@ ICON.help = '<circle cx="12" cy="12" r="8.500"/><path d="m15.700 8.300-2.200 5.2
 ICON.rail = '<rect x="6" y="3.500" width="12" height="13" rx="3"/><path d="M6 10.500h12M9.500 16.500 8 20M14.500 16.500 16 20M9 13.500h.01M15 13.500h.01"/>';
 ICON.air = '<path d="M12 3c1 0 1.500 1 1.500 2.200v4.300l6.500 4v2l-6.500-2v4l2 1.500v1.500L12 19.700l-3.500.8V19l2-1.500v-4L4 15.500v-2l6.500-4V5.200C10.500 4 11 3 12 3z"/>';
 ICON.tr = '<path d="M4 6h9M8.500 4v2M6 6c.6 3.300 2.800 5.800 6 7M11 6c-.6 3.500-3.200 6-6.500 7.500M12.500 20l3.700-9 3.800 9M13.800 17h5"/>';
-Object.assign(UI.en, {help:'Find it in Korea', helpn:'Guide', findp:'Lost wallet, clinic…', findn:'Search the app', back:'Guide', tfood:'Rule of thumb: food waste is what animals can eat. Bones, shells, big seeds, onion skins and tea leaves go in the official bag.', quick:'Shortcuts', qtrash:'Trash', qtr:'Translate', qcards:'Food cards'});
-Object.assign(UI.ko, {help:'한국 안내', helpn:'안내', findp:'지갑 분실, 병원…', findn:'앱에서 찾기', back:'안내', tfood:'쉽게 기억하기: 음식물 쓰레기는 동물이 먹을 수 있는 것이에요. 뼈, 껍데기, 큰 씨, 양파 껍질, 찻잎은 종량제 봉투에 버려요.', quick:'바로가기', qtrash:'쓰레기', qtr:'번역', qcards:'식당 카드'});
-Object.assign(UI.zh, {help:'韩国指南', helpn:'指南', findp:'钱包丢了、诊所…', findn:'在应用里搜索', back:'指南', tfood:'简单记法：厨余是动物能吃的东西。骨头、贝壳、大果核、洋葱皮、茶叶放进计量垃圾袋。', quick:'快捷入口', qtrash:'扔垃圾', qtr:'翻译', qcards:'餐厅卡片'});
+Object.assign(UI.en, {help:'Find it in Korea', helpn:'Guide', findp:'Lost wallet, clinic…', findn:'Search the app', res:'Results: {n}', clr:'Clear the search', back:'Guide', tfood:'Rule of thumb: food waste is what animals can eat. Bones, shells, big seeds, onion skins and tea leaves go in the official bag.', quick:'Shortcuts', qtrash:'Trash', qtr:'Translate', qcards:'Food cards'});
+Object.assign(UI.ko, {help:'한국 안내', helpn:'안내', findp:'지갑 분실, 병원…', findn:'앱에서 찾기', res:'결과 {n}개', clr:'검색어 지우기', back:'안내', tfood:'쉽게 기억하기: 음식물 쓰레기는 동물이 먹을 수 있는 것이에요. 뼈, 껍데기, 큰 씨, 양파 껍질, 찻잎은 종량제 봉투에 버려요.', quick:'바로가기', qtrash:'쓰레기', qtr:'번역', qcards:'식당 카드'});
+Object.assign(UI.zh, {help:'韩国指南', helpn:'指南', findp:'钱包丢了、诊所…', findn:'在应用里搜索', res:'结果：{n}', clr:'清除搜索内容', back:'指南', tfood:'简单记法：厨余是动物能吃的东西。骨头、贝壳、大果核、洋葱皮、茶叶放进计量垃圾袋。', quick:'快捷入口', qtrash:'扔垃圾', qtr:'翻译', qcards:'餐厅卡片'});
 const TOOLS = {map:['map','vmap'], rail:['rail','vrail'], bus:['bus','vbus'], eat:['eat','veat'], air:['airport','vair'], trash:['trash','vtrash'], cards:['cards','scards'], tr:['words','tr']}, TICON = {trash:'gen', cards:'food'};
 function tiles(box, list, short) { box.replaceChildren(...list.map(k => { const b = el('button'); b.innerHTML = svg(TICON[k] || k); b.append(el('span', '', t(short && UI.en['q' + k] ? 'q' + k : TOOLS[k][1]))); b.onclick = () => { found = ''; gOpen = ''; visit(TOOLS[k][0]); }; return b; })); }
 const names3 = k => ['en','ko','zh'].map(l => UI[l][k]);
@@ -2142,14 +2142,15 @@ function lookup(q) { if (RTL.includes(S.lang)) q = arab(q);
   return rows.filter(([v, x]) => (v >= 6 || top < 6 || rows.indexOf(rows.find(r => r[1] === x)) < 6) && (seen[x.kind[0]] = (seen[x.kind[0]] || 0) + 1) <= 5).slice(0, 14).map(r => r[1]);
 }
 function drawFind() {
+  $('fclear').hidden = !$('find').value;
   const q = $('find').value.trim(), on = q.length > 1 || /[^\x00-\x7f]/.test(q); $('fout').hidden = !on; $('hbase').hidden = on; if (!on) return;
   const rows = lookup(q), ul = el('ul', 'hits'), go2 = f => () => { found = $('find').value; f(); };
   for (const x of rows) { const li = el('li'), b = x.q ? mapLink(x.q, '') : el(x.tel ? 'a' : 'button'); if (x.tel) b.href = 'tel:' + x.tel; else if (!x.q) b.onclick = go2(x.go); b.append(el('small', '', tri(...x.kind)), el('b', '', tri(...x.n))); if (x.s) b.append(el('span', '', tri(...x.s))); li.append(b); ul.append(li); }
   const none = el('div'); if (!rows.length) { const r = el('div', 'row'), a = el('button', 'main', tri('Ask in Community', '커뮤니티에 물어보기', '去社区提问')), c = el('a', 'abtn', tri('Call 1330 (travel help)', '1330 전화 (관광 통역)', '拨打1330（旅游咨询）')); c.href = 'tel:1330'; a.onclick = go2(() => { S.cd.ask = q + ' '; keep(); follow('club'); clubOpen = 'ask'; go('club', 'club', 'crow-ask'); }); const m = mapLink(q, 'abtn main', tri('Look for it on the map', '지도에서 찾아보기', '在地图上找')), i = el('a', 'abtn', '1345 · ' + tri('Visa and daily life', '비자와 생활', '签证和生活')), g = el('button', '', tri('All guides', '모든 안내 보기', '全部指南')); i.href = 'tel:1345'; g.onclick = () => { found = whoTab = gOpen = ''; visit('help'); }; r.append(m, ...(OPEN ? [a] : []), c, i, g); none.className = 'nohit'; none.append(el('p', '', tri('Nothing here yet. Try a shorter word, or look for it on the map.', '아직 없어요. 더 짧은 말로 찾아보거나, 지도에서 찾아보세요.', '这里还没有。换个更短的词试试，或在地图上找。')), r); none.style.paddingBottom = '40px'; none.style.paddingTop = '18px'; }
-  $('fout').replaceChildren(rows.length ? ul : none);
+  $('fout').replaceChildren(...rows.length ? [el('p', 'fcount', t('res').replace('{n}', rows.length)), ul] : [none]);
 }
 function drawHome() {
-  const b = $('find'); b.placeholder = t('findp'); b.setAttribute('aria-label', t('findn')); $('seek').setAttribute('aria-label', t('findn')); $('hback').textContent = (RTL.includes(S.lang) ? '\u2192 ' : '\u2190 ') + t('back');
+  const b = $('find'); b.placeholder = t('findp'); b.setAttribute('aria-label', t('findn')); $('seek').setAttribute('aria-label', t('findn')); $('fclear').setAttribute('aria-label', t('clr')); $('hback').textContent = (RTL.includes(S.lang) ? '\u2192 ' : '\u2190 ') + t('back');
   const call = (n, w) => { const a = el('a'); a.href = 'tel:' + n; a.append(el('b', '', n), el('span', '', w)); return a; }, more = el('button', '', tri('All help numbers', '도움 전화 모두 보기', '全部求助电话')); more.onclick = () => visit('numbers');
   $('sos').replaceChildren(call('119', tri('Fire, ambulance', '불, 구급차', '火警、急救')), call('112', tri('Police', '경찰', '报警')), call('1330', tri(...['Travel help','관광 통역','旅游咨询'])), call('1345', tri(...['Visas and daily life','비자와 생활','签证和生活'])), more); tiles($('tools'), ['rail','bus','air','eat','trash','cards']); $('quick').setAttribute('aria-label', t('quick')); tiles($('quick').firstElementChild, ['rail','eat','trash','tr'], true); $('essg').textContent = tri('First home essentials: what to buy','한국 정착 첫 필수품: 사야 할 것','韩国安家第一批必需品：该买什么'); $('essg').onclick = () => { found = ''; gOpen = ''; visit('living-essentials'); }; $('allg').textContent = tri('All guides','모든 안내 보기','全部指南'); $('allg').onclick = () => { found = whoTab = gOpen = ''; visit('help'); };
   const G = [['need','gneed','gtneed'],['travel','gtravel','gttravel'],['live','glive','gtlive'],['map','gmap','gtmap']];
@@ -2499,7 +2500,9 @@ $('save').onclick = () => {
 addEventListener('hashchange', () => { const h = location.hash.slice(1), own = quiet || h === ownHash, was = gOpen; ownHash = null; quiet = false; if (!own && follow(h || 'today')) { if (!gOpen && was && tab === 'help' && view === 'home') jump = 'row-' + was;  drawView(); if (tab === 'club') drawClub(); route(); land(); } });
 let loaded = false; addEventListener('load', () => requestAnimationFrame(() => { loaded = true; land(); }));
 $('seek').onclick = () => { found = gOpen = ''; visit('help'); $('find').focus(); };
-$('find').oninput = drawFind; $('find').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('find').blur(); };
+const clearFind = () => { $('find').value = ''; found = ''; drawFind(); try { if (/^#find\//.test(location.hash)) history.replaceState(null, '', '#help'); } catch (x) {} };
+$('fclear').onclick = () => { clearFind(); $('find').focus(); };
+$('find').oninput = drawFind; $('find').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) $('find').blur(); else if (e.key === 'Escape') { e.preventDefault(); if ($('find').value) clearFind(); else $('find').blur(); } };
 $('hback').onclick = () => { const open = !found && ({living:LIVING, need:NEED, study:STUDY}[whoNow()] || TRAVEL).some(x => x.id === gOpen); $('find').value = found; view = 'home'; go('help', open ? whoNow() + '-' + gOpen : found ? 'find/' + encodeURIComponent(found) : whoTab || 'help', open ? 'row-' + gOpen : ''); };
 $('tojoin').onclick = () => visit('join');
 $('tsearch').oninput = drawTrash;

@@ -18,6 +18,7 @@
 | 바뀔 수 있는 규칙과 금액 | `docs/facts.json`. `node tests/facts.mjs`가 오늘 확인할 것을 알려 줌. 앱에 새 금액, 비율, 연도를 넣으면 여기에도 넣기(검사가 봄) |
 | 안내 아래의 확인한 날과 공식 페이지 | `app/app.js`의 `SRC`. 안내를 다시 확인하면 날짜를 고치고 `docs/SOURCES.md`도 고치기 |
 | 앱의 틀과 모양 | `app/index.html` |
+| 가이드·도구·앱 안내 검색 | `find.js`(검색어와 주소), 홈페이지 스크립트의 `askOut`, `app/app.js`의 `drawFind`·`KEYS`(앱 안의 검색어) |
 | 앱의 다른 언어 | `app/lang/*.json` (영어 문장이 열쇠, 번역이 값) |
 | 홈페이지 | `index.html`과 언어 폴더 19개의 `index.html` (글은 모든 파일의 `const T=` 안에도 있음) |
 | 홈페이지의 '오늘' | 날씨는 `app/weather.json`, 오늘의 한국어는 `today/*.json` (앱의 `WORDS`와 순서가 같아야 함) |

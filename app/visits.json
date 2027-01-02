@@ -1,19 +1,15 @@
 {
-  "date": "2026-12-31",
-  "people": 40,
+  "date": "2027-01-01",
+  "people": 8,
   "screens": {
-    "home": 33,
-    "app": 7,
-    "pdf": 4,
+    "home": 7,
+    "app": 2,
+    "pdf": 1,
     "ess": 0
   },
   "languages": {
-    "en": 73,
-    "ko": 25,
-    "my": 3,
-    "th": 1,
-    "ru": 1,
-    "ja": 1
+    "en": 11,
+    "ko": 1
   },
-  "checked": "2027-01-01"
+  "checked": "2027-01-02"
 }
